@@ -1,0 +1,115 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+  lang?: "tr" | "en";
+}
+const { title, description, lang = "tr" } = Astro.props;
+const isEn = lang === "en";
+const nav = isEn
+  ? [
+      { href: "/en/about/", label: "About" },
+      { href: "/en/practice-areas/", label: "Practice Areas" },
+      { href: "/en/contact/", label: "Contact" },
+      { href: "/", label: "Türkçe" },
+    ]
+  : [
+      { href: "/hakkimizda/", label: "Hakkımızda" },
+      { href: "/uzmanlik-alanlari/", label: "Çalışma Alanları" },
+      { href: "/iletisim/", label: "İletişim" },
+      { href: "/en/", label: "English" },
+    ];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="description"
+      content={description ||
+        (isEn
+          ? "Av. Mustafa Turgut Law Office — Informational legal overview for Istanbul and Fethiye."
+          : "Av. Mustafa Turgut Hukuk Bürosu — İstanbul ve Fethiye için bilgilendirme odaklı hukuk sitesi.")}
+    />
+    <title>{title} | Av. Mustafa Turgut</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a href={isEn ? "/en/" : "/"} class="brand">
+          <svg class="emblem-svg" viewBox="0 0 36 40" width="36" height="40" aria-hidden="true">
+            <path d="M18 2L33 8v12c0 9.5-6.4 15.8-15 18-8.6-2.2-15-8.5-15-18V8l15-6z" fill="none" stroke="#c5a059" stroke-width="1.6" />
+            <path d="M10 13h16M18 13v17M14 30h8" stroke="#f5f3ee" stroke-width="2" stroke-linecap="square" />
+          </svg>
+          <span class="brand-text">Av. Mustafa Turgut</span>
+        </a>
+        <div class="links">
+          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+        </div>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <div class="float-cta" aria-label="Direct messaging">
+      <a href="https://wa.me/905000000000" target="_blank" rel="noopener" class="cta-wa">WhatsApp</a>
+      <a href="https://t.me/avmustafaturgut" target="_blank" rel="noopener" class="cta-tg">Telegram</a>
+    </div>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>&copy; {new Date().getFullYear()} Av. Mustafa Turgut</p>
+        <p class="disc">
+          {isEn
+            ? "Provided for general informational purposes only in accordance with Turkish Bar Association regulations; does not constitute legal advice or a client relationship."
+            : "Bu sitedeki içerikler Türkiye Barolar Birliği mevzuatı çerçevesinde yalnızca genel bilgilendirme amaçlıdır; hukuki mütalaa veya vekalet ilişkisi doğurmaz."}
+        </p>
+      </div>
+    </footer>
+    <script>
+      const items = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("is-visible");
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        items.forEach((el) => io.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add("is-visible"));
+      }
+    </script>
+    <style is:global>
+      :root { --ink: #151c24; --paper: #faf9f6; --gold: #b8924a; --line: #e5e1d8; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter", system-ui, sans-serif; line-height: 1.65; }
+      .site-header { position: sticky; top: 0; z-index: 20; background: rgba(21, 28, 36, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(184, 146, 74, 0.25); }
+      .nav { max-width: 1160px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+      .brand { display: flex; align-items: center; gap: 0.75rem; color: #fff; text-decoration: none; font-family: "Georgia", serif; font-size: 1.15rem; }
+      .links { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; }
+      .links a { position: relative; color: #e8e6e1; text-decoration: none; font-size: 0.92rem; padding: 0.25rem 0; }
+      .links a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px; background: var(--gold); transition: width 0.28s ease; }
+      .links a:hover::after { width: 100%; }
+      [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--delay, 0ms); }
+      [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+      .float-cta { position: fixed; right: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.55rem; z-index: 30; }
+      .float-cta a { padding: 0.65rem 1rem; border-radius: 999px; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 600; box-shadow: 0 8px 24px rgba(21, 28, 36, 0.16); transition: transform 0.22s ease, box-shadow 0.22s ease; }
+      .float-cta a:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(21, 28, 36, 0.24); }
+      .cta-wa { background: #1f7a4c; }
+      .cta-tg { background: #1d5f8a; }
+      .site-footer { border-top: 1px solid var(--line); background: #f2efe8; padding: 2.5rem 1.5rem; margin-top: 4rem; }
+      .footer-inner { max-width: 1160px; margin: 0 auto; font-size: 0.85rem; color: #4a525d; }
+      .disc { max-width: 78ch; margin-top: 0.5rem; }
+      @media (prefers-reduced-motion: reduce) {
+        [data-reveal] { opacity: 1; transform: none; transition: none; }
+        .links a::after, .float-cta a { transition: none; }
+      }
+    </style>
+  </body>
+</html>

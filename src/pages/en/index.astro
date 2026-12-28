@@ -1,0 +1,91 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Home" lang="en">
+	<section class="hero">
+		<h1>Law Office of Mustafa Turgut</h1>
+		<p>Reliable and solution-oriented legal services in Istanbul and Fethiye.</p>
+	</section>
+
+	<section class="focus-areas">
+		<h2>Our Expertise & Focus Areas</h2>
+		<div class="grid">
+			<div class="card">
+				<h3>Property Law & Partition Lawsuits</h3>
+				<p>Management of shared property division and forced sale processes.</p>
+			</div>
+			<div class="card">
+				<h3>Real Estate & Agriculture Law</h3>
+				<p>Shared agricultural lands, ownership disputes, and title deed cases.</p>
+			</div>
+			<div class="card">
+				<h3>Labor & Employment Law</h3>
+				<p>Employee claims, notice, and severance pay processes.</p>
+			</div>
+			<div class="card">
+				<h3>Tourism & Rental Law</h3>
+				<p>Summer house rentals, eviction processes, and legal consultancy for foreign owners.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="relocation-note">
+		<div class="info-box">
+			<h3>Important Notice: Fethiye Services</h3>
+			<p>Our physical office in Fethiye will be operational starting April 2027. We currently manage cases throughout Turkey from our Istanbul headquarters.</p>
+			<p>For international clients, we provide preliminary assessments via WhatsApp and Telegram.</p>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.hero {
+		text-align: center;
+		padding: 4rem 0;
+		background: #fcfcfc;
+		border-bottom: 1px solid #eee;
+	}
+	.hero h1 {
+		font-size: 2.5rem;
+		color: var(--primary);
+		font-family: var(--font-serif);
+	}
+	.focus-areas {
+		padding: 4rem 0;
+	}
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+		gap: 2rem;
+		margin-top: 2rem;
+	}
+	.card {
+		padding: 1.5rem;
+		border: 1px solid #ddd;
+		border-radius: 8px;
+		transition: transform 0.2s;
+	}
+	.card:hover {
+		transform: translateY(-5px);
+		border-color: var(--secondary);
+	}
+	.card h3 {
+		color: var(--primary);
+		font-size: 1.2rem;
+		margin-bottom: 1rem;
+	}
+	.relocation-note {
+		margin: 4rem 0;
+	}
+	.info-box {
+		background: var(--primary);
+		color: #fff;
+		padding: 2rem;
+		border-radius: 12px;
+		border-left: 8px solid var(--secondary);
+	}
+	.info-box h3 {
+		margin-top: 0;
+	}
+</style>

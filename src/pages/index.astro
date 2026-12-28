@@ -1,0 +1,110 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const areas = [
+  {
+    code: "01 / PROPERTY & PARTITION",
+    title: "Gayrimenkul, Tarla ve İzale-i Şuyu",
+    desc: "Hisseli taşınmaz, tarım arazisi, tapu uyuşmazlıkları ve ortaklığın giderilmesi süreçleri.",
+  },
+  {
+    code: "02 / ENFORCEMENT & AUCTION",
+    title: "İcra Dosyaları, Tahsilat ve İhalenin Feshi",
+    desc: "Alacak takibi, haciz/tahsilat stratejileri, kıymet takdiri itirazları ve ihale feshi incelemeleri.",
+  },
+  {
+    code: "03 / LABOR & RENTAL",
+    title: "İş Hukuku, Kira ve Turizm Uyuşmazlıkları",
+    desc: "İşçilik alacakları, tahliye, sezonluk kiralamalar ve yabancı mülk sahipleri yazışmaları.",
+  },
+];
+---
+
+<Layout title="Ana Sayfa" lang="tr">
+  <section class="hero">
+    <div class="container">
+      <div class="meta-bar">
+        <span>IST 41.0082° N, 28.9784° E</span>
+        <span>FETHIYE 36.6213° N, 29.1164° E</span>
+        <span>ASTRO + EDGE</span>
+      </div>
+      <h1>Turgut Avukatlık Bürosu</h1>
+      <p class="lead">
+        İstanbul merkezli, Nisan 2027 itibarıyla Fethiye odağını genişleten hukuk pratiği;
+        dosya analizi, müzakere ve çok dilli ilk temas altyapısı.
+      </p>
+      <div class="actions">
+        <a href="/uzmanlik-alanlari/" class="btn-primary">Çalışma Alanları</a>
+        <a href="/iletisim/" class="btn-ghost">Ön Değerlendirme</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="areas container">
+    <div class="section-head">
+      <span class="eyebrow">MODÜLER PRATİK</span>
+      <h2>Odak Başlıkları</h2>
+    </div>
+    <div class="bento">
+      {areas.map((item, i) => (
+        <article class="bento-card" data-reveal style={`--delay:${i * 75}ms`}>
+          <span class="code">{item.code}</span>
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".bento-card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+</script>
+
+<style>
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
+  .hero {
+    padding: 5.5rem 0 4rem;
+    background:
+      radial-gradient(circle at 80% 15%, rgba(184, 146, 74, 0.14), transparent 45%),
+      linear-gradient(180deg, #0b0f17 0%, #121926 100%);
+    color: #f4f2ec;
+    border-bottom: 1px solid rgba(184, 146, 74, 0.22);
+  }
+  .meta-bar {
+    display: flex; gap: 1.25rem; flex-wrap: wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem; color: #c5a059; letter-spacing: 0.06em; margin-bottom: 1.5rem;
+  }
+  h1 { font-family: "Georgia", serif; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.08; margin: 0 0 1.25rem; }
+  .lead { max-width: 62ch; color: #c7ced9; font-size: 1.08rem; margin: 0 0 2.2rem; }
+  .actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary, .btn-ghost {
+    padding: 0.85rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.92rem;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary { background: #c5a059; color: #0b0f17; }
+  .btn-ghost { border: 1px solid rgba(244, 242, 236, 0.28); color: #f4f2ec; }
+  .btn-primary:hover, .btn-ghost:hover { transform: translateY(-2px); }
+  .areas { padding: 4.5rem 1.5rem 2rem; }
+  .eyebrow { font-family: ui-monospace, monospace; font-size: 0.78rem; color: #9c7a3c; letter-spacing: 0.12em; }
+  .section-head h2 { font-family: "Georgia", serif; font-size: 2rem; margin: 0.4rem 0 2rem; }
+  .bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.15rem; }
+  .bento-card {
+    position: relative; overflow: hidden; padding: 1.6rem; border-radius: 12px;
+    background: #111622; color: #eef1f6; border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+  .bento-card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(197, 160, 89, 0.16), transparent 65%);
+  }
+  .code { font-family: ui-monospace, monospace; font-size: 0.74rem; color: #c5a059; }
+  .bento-card h3 { margin: 0.65rem 0 0.5rem; font-size: 1.12rem; }
+  .bento-card p { margin: 0; color: #b5becc; font-size: 0.93rem; }
+</style>
