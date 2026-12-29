@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://mustafaturgut.av.tr/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mustafaturgut.av.tr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mustafaturgut.av.tr/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mustafaturgut.av.tr/" />
+  </url>
+  <url>
+    <loc>https://mustafaturgut.av.tr/icra-ve-ihalenin-feshi/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mustafaturgut.av.tr/gayrimenkul-ve-izale-i-suyu/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mustafaturgut.av.tr/is-kira-ve-turizm-uyusmazliklari/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://mustafaturgut.av.tr/iletisim/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mustafaturgut.av.tr/en/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://mustafaturgut.av.tr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mustafaturgut.av.tr/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mustafaturgut.av.tr/" />
+  </url>
+</urlset>

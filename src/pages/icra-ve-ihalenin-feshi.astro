@@ -1,0 +1,1134 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactCta from "../components/ContactCta.astro";
+import { CONTACT, WHATSAPP_MESSAGES, getTelegramLink, getWhatsAppLink } from "../config/contact";
+
+const pageUrl = "https://mustafaturgut.av.tr/icra-ve-ihalenin-feshi/";
+const pageTitle = "İcra ve İhalenin Feshi (Fethiye/Muğla)";
+const pageDescription =
+  "Fethiye, Bodrum, Marmaris ve Muğla adliyeleri ile İstanbul hattında icra takibi, kıymet takdiri itirazı, UYAP e-Satış ve İİK m. 134 ihalenin feshi rehberi.";
+const publishedDate = "2026-12-29";
+
+const faqs = [
+  {
+    q: "İhalenin feshi davası hangi sürede ve hangi mahkemede açılmalıdır?",
+    a: "İcra ve İflas Kanunu (İİK) m. 134 uyarınca ihalenin feshi talebi, kural olarak ihale tarihinden itibaren 7 gün içinde icra dairesinin bağlı bulunduğu İcra Hukuk Mahkemesine şikayet yoluyla iletilmelidir. Satış ilanı tebliğ edilmemişse veya fesih sebebi sonradan öğrenilmişse 7 günlük süre öğrenme tarihinden başlar; ancak her halükarda ihale tarihinden itibaren 1 yıl geçmekle talep hakkı düşer.",
+  },
+  {
+    q: "İhalenin feshi talebinin reddi halinde para cezası veya teminat uygulanır mı?",
+    a: "Evet. İİK m. 134 düzenlemeleri kapsamında, ihalenin feshi talebinin esastan reddedilmesi durumunda talep eden aleyhine ihale bedelinin %10'una kadar para cezasına hükmedilebilir. Ayrıca başvuranın sıfatına göre nispi harç ve teminat yatırma yükümlülüğü gündeme gelebildiğinden, başvuru öncesi dosya incelemesi büyük önem taşır.",
+  },
+  {
+    q: "İzale-i şuyu (ortaklığın giderilmesi) satışlarında ihalenin feshi hangi mahkemede açılır?",
+    a: "Ortaklığın giderilmesi kararının infazı için satış memurluğu tarafından yapılan ihalelere karşı fesih talebi, icra mahkemesinde değil, satış memurluğunun bağlı olduğu Sulh Hukuk Mahkemesi (örneğin Fethiye Sulh Hukuk Mahkemesi veya Bodrum Sulh Hukuk Mahkemesi) nezdinde ileri sürülür.",
+  },
+  {
+    q: "Kıymet takdirine süresinde itiraz edilmeden ihalenin feshi istenebilir mi?",
+    a: "Usulüne uygun tebliğ edilen kıymet takdiri raporuna karşı tebliğden itibaren 7 gün içinde şikayet yoluna başvurulmamışsa, tek başına değer düşüklüğü iddiasıyla ihalenin feshi talep edilemez. Ancak kıymet takdirinin tebliğ edilmemesi veya 2 yıllık geçerlilik süresinin dolmasına rağmen yeni tespit yapılmaması gibi usuli eksiklikler fesih sebebi oluşturabilir.",
+  },
+  {
+    q: "Şehir dışında veya yurt dışında yaşayan taraflar icra ve ihale süreçlerini nasıl takip edebilir?",
+    a: "Şehir dışında veya yurt dışında yerleşik taşınmaz sahipleri, mirasçılar ya da alacaklılar; noter veya konsolosluk vekaletnamesi aracılığıyla Türkiye'deki icra dosyalarının UYAP üzerinden incelenmesini, tebligat kontrolünü ve süreli itirazların yürütülmesini sağlayabilir.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "İcra Hukuku, Etkin Tahsilat Süreçleri ve İhalenin Feshi",
+  description: pageDescription,
+  inLanguage: "tr-TR",
+  url: pageUrl,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": pageUrl,
+  },
+  author: {
+    "@type": "Person",
+    name: CONTACT.lawyerName,
+    url: "https://mustafaturgut.av.tr/",
+  },
+  publisher: {
+    "@type": "LegalService",
+    name: CONTACT.officeName,
+    url: "https://mustafaturgut.av.tr/",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
+    },
+  },
+  datePublished: publishedDate,
+  dateModified: publishedDate,
+};
+
+const legalServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": "https://mustafaturgut.av.tr/#legalservice",
+  name: CONTACT.officeName,
+  url: pageUrl,
+  logo: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
+  image: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
+  description: pageDescription,
+  telephone: [CONTACT.landlineSchema, CONTACT.mobileSchema],
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Göcek" },
+    { "@type": "City", name: "Seydikemer" },
+    { "@type": "City", name: "Dalaman" },
+    { "@type": "City", name: "Ortaca" },
+    { "@type": "City", name: "Köyceğiz" },
+    { "@type": "City", name: "Menteşe" },
+    { "@type": "City", name: "Ula" },
+    { "@type": "City", name: "Yatağan" },
+    { "@type": "City", name: "Milas" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Datça" },
+    { "@type": "City", name: "Kavaklıdere" },
+    { "@type": "City", name: "İstanbul" },
+  ],
+  availableLanguage: ["Turkish", "English"],
+  serviceType: [
+    "İcra ve İflas Hukuku",
+    "Alacak Tahsilatı ve Haciz Takibi",
+    "Kıymet Takdirine İtiraz (İİK m. 128/a)",
+    "İhalenin Feshi Davası (İİK m. 134)",
+    "UYAP e-Satış ve İhale Hukuku İncelemesi",
+  ],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: CONTACT.address.streetAddress,
+    addressLocality: CONTACT.address.locality,
+    addressRegion: CONTACT.address.region,
+    addressCountry: CONTACT.address.country,
+  },
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: CONTACT.mobileSchema,
+      contactType: "office",
+      availableLanguage: ["Turkish", "English"],
+      url: getWhatsAppLink(),
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "Telegram Contact",
+      availableLanguage: ["Turkish", "English"],
+      url: getTelegramLink(),
+    },
+  ],
+};
+
+const faqPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Ana Sayfa",
+      item: "https://mustafaturgut.av.tr/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "İcra Hukuku ve İhalenin Feshi",
+      item: pageUrl,
+    },
+  ],
+};
+
+const summaryTable = [
+  {
+    code: "İİK m. 62",
+    action: "İlamsız Takipte Ödeme Emrine İtiraz",
+    period: "7 Gün",
+    court: "Takibi Yürüten İcra Dairesi (ör. Fethiye İcra Dairesi)",
+    docs: "Ödeme emri, tebligat mazbatası, itiraz dilekçesi ve varsa ödeme/ibra belgeleri",
+  },
+  {
+    code: "İİK m. 168",
+    action: "Kambiyo Senetlerine Özgü Takipte İtiraz / Şikayet",
+    period: "5 Gün",
+    court: "İcra Hukuk Mahkemesi",
+    docs: "Takip talebi, çek/bono sureti, imza veya borca itiraz dayanakları",
+  },
+  {
+    code: "İİK m. 128/a",
+    action: "Kıymet Takdirine İtiraz",
+    period: "7 Gün",
+    court: "İcra Hukuk Mahkemesi (İzale-i şuyuda Sulh Hukuk Mahkemesi)",
+    docs: "Kıymet takdiri raporu, tebligat kaydı, emsal tapu/rayiç verileri",
+  },
+  {
+    code: "İİK m. 134",
+    action: "İhalenin Feshi Talebi (Kural / Üst Sınır)",
+    period: "7 Gün / 1 Yıl",
+    court: "İcra Hukuk Mahkemesi / İzale-i Şuyuda Sulh Hukuk Mahkemesi",
+    docs: "Satış ilanı, tebligat kayıtları, UYAP e-Satış artırma tutanağı, tapu kaydı",
+  },
+];
+
+const relatedAreas = [
+  {
+    code: "01 / TAŞINMAZ VE ORTAKLIK",
+    href: "/gayrimenkul-ve-izale-i-suyu/",
+    title: "Gayrimenkul, Hisseli Tarla ve İzale-i Şuyu",
+    desc: "Hisseli taşınmazların paylaşımı, tarım arazilerinde ortaklığın giderilmesi ve satış memurluğu süreçlerine ilişkin hukuki rehber.",
+  },
+  {
+    code: "03 / İŞ, KİRA VE TURİZM",
+    href: "/is-kira-ve-turizm-uyusmazliklari/",
+    title: "İş Hukuku, Kira, Tahliye ve Turizm Uyuşmazlıkları",
+    desc: "İşçilik alacakları, kiralanan taşınmazların ilamsız tahliyesi, sezonluk kiralamalar ve turizm sektörüne özgü hukuki çerçeve.",
+  },
+];
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  lang="tr"
+  canonical={pageUrl}
+  ogType="article"
+  whatsappMessage={WHATSAPP_MESSAGES.icra}
+  jsonLd={[articleSchema, legalServiceSchema, faqPageSchema, breadcrumbSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="İçerik yolu">
+        <a href="/">Ana Sayfa</a>
+        <span aria-hidden="true">/</span>
+        <span>İcra Hukuku ve İhalenin Feshi</span>
+      </nav>
+
+      <div class="meta-strip">
+        <span>2004 SAYILI İİK ÇERÇEVESİ</span>
+        <span>MUĞLA ADLİYELERİ • İSTANBUL</span>
+        <span>UYAP e-SATIŞ VE İHALE HUKUKU</span>
+      </div>
+
+      <h1>İcra Hukuku, Etkin Tahsilat Süreçleri ve İhalenin Feshi</h1>
+      <p class="hero-lead">
+        İcra takibinin doğru usulle başlatılması, haciz ve kıymet takdiri aşamalarının denetlenmesi
+        ile UYAP e-Satış ihalelerinde hak kaybına yol açan usulsüzlüklerin İİK m. 134 kapsamında
+        incelenmesine ilişkin nesnel hukuki rehber.
+      </p>
+
+      <div class="jump-pills" aria-label="Sayfa içi hızlı erişim">
+        <a href="#dogrudan-ozet">Kısa Özet</a>
+        <a href="#takip-turleri">İcra Takip Yolları</a>
+        <a href="#kiymet-takdiri">Kıymet Takdiri ve e-Satış</a>
+        <a href="#ihalenin-feshi">İhalenin Feshi (İİK m. 134)</a>
+        <a href="#sureler">Süre, Mahkeme ve Belgeler</a>
+        <a href="#bolgesel-uygulama">Yerel Uygulama</a>
+        <a href="#sss">SSS</a>
+        <a href="#iletisim-kutusu">Doğrudan İletişim</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container layout-grid">
+    <article class="prose-col">
+      <section id="dogrudan-ozet" class="direct-answer" data-reveal>
+        <span class="eyebrow">DOĞRUDAN CEVAP / TEMEL ÇERÇEVE</span>
+        <p>
+          <strong>İhalenin feshi</strong>, icra dairesi veya ortaklığın giderilmesi satış memurluğu
+          tarafından yapılan elektronik artırmada tebligat, kıymet takdiri, şartname ya da teklif
+          usullerine aykırılık bulunması halinde ihalenin iptalini sağlayan <strong>şikayet</strong>{" "}
+          yoludur. Başvuru, kural olarak <strong>ihale tarihinden itibaren 7 gün içinde</strong>{" "}
+          (tebligat yapılmamışsa öğrenmeden 7 gün, en geç 1 yıl içinde) icra satışlarında{" "}
+          <strong>İcra Hukuk Mahkemesine</strong>, izale-i şuyu satışlarında ise{" "}
+          <strong>Sulh Hukuk Mahkemesine</strong> yapılır; esastan ret halinde ihale bedelinin{" "}
+          <strong>%10'una kadar para cezası</strong> doğabilir.
+        </p>
+      </section>
+
+      <section id="takip-turleri" class="content-block" data-reveal>
+        <span class="eyebrow">01 / ALACAK TAKİBİ VE TAHSİLAT USULÜ</span>
+        <h2>İcra Takip Türleri ve Sistematik Alacak Yönetimi</h2>
+        <p>
+          Türk icra hukukunda alacakların devlet cebri aracılığıyla tahsili, 2004 sayılı{" "}
+          <strong>İcra ve İflas Kanunu (İİK)</strong> hükümlerine tabidir. Dosyanın dayanağına göre
+          doğru takip yolunun seçilmesi; sürecin gereksiz itirazlarla uzamasını önlemek, harç ve
+          masraf dengesini korumak ve etkin tahsilat kabiliyeti sağlamak bakımından temel
+          belirleyicidir.
+        </p>
+
+        <div class="cards-2col">
+          <div class="info-card">
+            <h3>İlamsız ve Kambiyo Takipleri</h3>
+            <p>
+              Fatura, sözleşme veya cari hesap bakiyesine dayalı alacaklarda <strong>genel haciz
+              yoluyla ilamsız takip</strong>; çek, bono (senet) ve poliçe gibi kıymetli evrakta ise
+              kısa itiraz sürelerine sahip <strong>kambiyo senetlerine özgü haciz yolu</strong>{" "}
+              uygulanır.
+            </p>
+          </div>
+          <div class="info-card">
+            <h3>İlamlı İcra ve Rehnin Paraya Çevrilmesi</h3>
+            <p>
+              Mahkeme kararları, icra edilebilir arabuluculuk tutanakları ve ilam niteliğindeki
+              belgeler <strong>ilamlı takip</strong> konusudur. İpotek veya taşınır rehni ile
+              teminat altına alınmış alacaklarda önce <strong>rehnin paraya çevrilmesi</strong> yolu
+              izlenir.
+            </p>
+          </div>
+        </div>
+
+        <h3>Haciz, Malvarlığı Tespiti ve Muhafaza Tedbirleri</h3>
+        <p>
+          Takibin kesinleşmesiyle birlikte UYAP üzerinden borçlunun tapu (TAKBİS), araç (EGM), banka
+          mevduatları, maaş ve üçüncü kişilerdeki hak ve alacakları sorgulanır. Üçüncü kişilerdeki
+          alacaklara yönelik <strong>İİK m. 89 haciz ihbarnameleri</strong>, mal kaçırma riskine
+          karşı <strong>ihtiyati haciz (İİK m. 257 vd.)</strong> ve muvazaalı devirlere karşı{" "}
+          <strong>tasarrufun iptali davası (İİK m. 277 vd.)</strong> tahsilat sürecinin tamamlayıcı
+          hukuki araçlarıdır. İşçilik alacağı ilamlarının icrası ile kiralanan taşınmazların ilamsız
+          tahliyesine dair adımlar için{" "}
+          <a href="/is-kira-ve-turizm-uyusmazliklari/" class="inline-link">
+            İş Hukuku, Kira ve Turizm Uyuşmazlıkları
+          </a>{" "}
+          rehberimizi inceleyebilirsiniz.
+        </p>
+      </section>
+
+      <section id="kiymet-takdiri" class="content-block" data-reveal>
+        <span class="eyebrow">02 / DEĞER TESPİTİ VE ELEKTRONİK ARTIRMA</span>
+        <h2>Kıymet Takdiri, İtiraz Süreci ve UYAP e-Satış Aşaması</h2>
+        <p>
+          Haczedilen taşınır veya taşınmazların satışa çıkarılabilmesi için icra müdürlüğü veya
+          bilirkişi marifetiyle <strong>kıymet takdiri</strong> yapılması zorunludur. Taşınmazın
+          muhammen bedelinin piyasa gerçekliğinden sapması, hem borçlu hem de alacaklı açısından
+          telafisi güç mali sonuçlar doğurabilir.
+        </p>
+
+        <div class="process-steps">
+          <div class="step">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Kıymet Takdirinin Tebliği ve 7 Günlük İtiraz Hakkı</h3>
+              <p>
+                Kıymet takdiri raporu taraflara tebliğ edilir. Tebliğden itibaren{" "}
+                <strong>7 gün içinde</strong> yetkili İcra Hukuk Mahkemesi nezdinde şikayet yoluyla
+                yeniden keşif ve bilirkişi incelemesi talep edilebilir (İİK m. 128/a).
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Satış İlanı ve Tebligat Denetimi</h3>
+              <p>
+                Artırma şartnamesi ile satış ilanının, 7201 sayılı Tebligat Kanunu hükümlerine uygun
+                biçimde borçluya, alacaklıya ve tapu sicilindeki tüm ilgililere tebliğ edilmesi
+                gerekir. Usulsüz tebligat, uygulamada en sık karşılaşılan ihale feshi
+                sebeplerindendir.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <div>
+              <h3>UYAP e-Satış Portalında Elektronik Artırma</h3>
+              <p>
+                7343 sayılı Kanun değişiklikleri sonrasında icra ve ortaklığın giderilmesi satışları
+                tamamen <strong>UYAP e-Satış Portalı</strong> üzerinden yürütülmektedir. İhalenin
+                tamamlanabilmesi için teklif bedelinin, malın muhammen bedelinin{" "}
+                <strong>%50'sini</strong> ve varsa rüçhanlı alacaklar ile satış/paylaştırma
+                giderlerini karşılaması şarttır (İİK m. 129).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ihalenin-feshi" class="content-block" data-reveal>
+        <span class="eyebrow">03 / İİK MADDE 134 İNCELEMESİ</span>
+        <h2>İhalenin Feshi Davası: Şartları, Sebepleri ve Usuli Riskler</h2>
+        <p>
+          <strong>İhalenin feshi</strong>, icra dairesi veya ortaklığın giderilmesi satış memurluğu
+          tarafından gerçekleştirilen artırmada kanuna, usule ya da dürüstlük kurallarına aykırılık
+          bulunması halinde ihalenin hükümsüz sayılmasını sağlayan <strong>şikayet</strong> yoludur.
+          İcra takiplerinden doğan satışlarda yetkili merci <strong>İcra Hukuk Mahkemesi</strong>;
+          ortaklığın giderilmesi (<a href="/gayrimenkul-ve-izale-i-suyu/" class="inline-link">izale-i
+          şuyu</a>) kaynaklı satışlarda ise <strong>Sulh Hukuk Mahkemesi</strong>dir.
+        </p>
+
+        <h3>Başlıca İhalenin Feshi Sebepleri</h3>
+        <div class="grounds-grid">
+          <div class="ground-item">
+            <span class="ground-tag">USUL / TEBLİGAT</span>
+            <p>
+              Satış ilanının borçluya veya tapuda kayıtlı ilgililere usulüne uygun tebliğ
+              edilmemesi, kıymet takdirinin kesinleşmeden ya da 2 yıllık geçerlilik süresi dolduktan
+              sonra satışa geçilmesi.
+            </p>
+          </div>
+          <div class="ground-item">
+            <span class="ground-tag">ARTIRMA / e-SATIŞ</span>
+            <p>
+              Elektronik satış portalında teklif vermeyi engelleyen teknik aksaklıklar, ihale
+              bedelinin İİK m. 129'daki asgari sınırı aşmaması veya artırma şartnamesine aykırı
+              işlem tesis edilmesi.
+            </p>
+          </div>
+          <div class="ground-item">
+            <span class="ground-tag">FESAT / REKABET</span>
+            <p>
+              Artırmaya katılımın engellenmesi, katılımcılar arasında anlaşmalı teklif verilmesi
+              veya serbest rekabet ortamını ortadan kaldıran fiillerle ihaleye fesat karıştırılması.
+            </p>
+          </div>
+          <div class="ground-item">
+            <span class="ground-tag">ESASLI HATA</span>
+            <p>
+              Satış ilanında belirtilen imar durumu, yüzölçümü, tapu kaydı veya fiili vasıflar ile
+              taşınmazın gerçek nitelikleri arasında alıcıyı yanıltan esaslı farklılık bulunması.
+            </p>
+          </div>
+        </div>
+
+        <h3>Kimler Başvurabilir ve Yargılamada Hangi Riskler Gözetilmelidir?</h3>
+        <p>
+          İİK m. 134/2 gereğince yalnızca <strong>satış isteyen alacaklı</strong>,{" "}
+          <strong>borçlu</strong>, <strong>mahcuzun resmi sicilinde kayıtlı ilgililer</strong>,{" "}
+          <strong>sınırlı ayni hak sahipleri</strong> ve <strong>pey sürmek suretiyle ihaleye
+          iştirak edenler</strong> ihalenin feshini talep edebilir. Ayrıca talepte bulunanın{" "}
+          <em>hukuki yarar (zarar unsuru)</em> taşıması aranır.
+        </p>
+
+        <!-- [DOĞRULANACAK: Güncel maktu/nispi harç tarifesi ve İİK m. 134/3 teminat oranlarının yürürlük kontrolü] -->
+        <aside class="legal-callout" aria-label="Önemli usuli uyarı">
+          <strong>Para Cezası, Nispi Harç ve Teminat Değerlendirmesi:</strong> Güncel İİK m. 134
+          düzenlemeleri uyarınca ihalenin feshi talebinin esastan reddedilmesi halinde, talep eden
+          aleyhine ihale bedelinin <strong>%10'una kadar para cezasına</strong> hükmedilebilir;
+          belirli sıfatlarla yapılan başvurularda nispi harç ve teminat yükümlülüğü uygulanır.
+          Başvuru öncesinde UYAP evrakı, tebligat mazbataları ve e-Satış tutanaklarının eksiksiz
+          denetlenmesi bu risklerin öngörülmesi açısından önem taşır.
+        </aside>
+
+        <!-- [AVUKAT NOTU: Buraya sahadan 2-3 cümlelik somut usul/uygulama uyarısı eklenecek] -->
+      </section>
+
+      <section id="sureler" class="content-block" data-reveal>
+        <span class="eyebrow">04 / SÜRE, GÖREVLİ MAHKEME VE BELGELER</span>
+        <h2>Özet Tablo: Hak Düşürücü Süreler, Görevli Merciler ve Gerekli Belgeler</h2>
+        <p>
+          İcra hukukunda süreler kamu düzenine ilişkin olup hakim tarafından re'sen dikkate alınır.
+          Aşağıdaki özet tablo, uygulamada en sık karşılaşılan işlemlerde süre, görevli merci ve
+          hazırlanması gereken temel belgeleri göstermektedir.
+        </p>
+
+        <div class="table-wrap" role="region" aria-label="Süre, görevli mahkeme ve gerekli belgeler özet tablosu">
+          <table class="deadline-table">
+            <thead>
+              <tr>
+                <th>İşlem / Dayanak</th>
+                <th>Süre</th>
+                <th>Görevli Merci</th>
+                <th>Gerekli Belgeler</th>
+              </tr>
+            </thead>
+            <tbody>
+              {summaryTable.map((row) => (
+                <tr>
+                  <td>
+                    <span class="mono">{row.code}</span>
+                    <strong class="row-title">{row.action}</strong>
+                  </td>
+                  <td><span class="badge-period">{row.period}</span></td>
+                  <td>{row.court}</td>
+                  <td>{row.docs}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="bolgesel-uygulama" class="content-block" data-reveal>
+        <span class="eyebrow">05 / GÖREVLİ MAHKEMELER VE BÖLGESEL UYGULAMA</span>
+        <h2>Muğla İlçeleri ve İstanbul Adliyelerinde İcra ve İhale Dinamikleri</h2>
+        <p>
+          Bölge uygulamasında <strong>Fethiye İcra Dairesi</strong>,{" "}
+          <strong>Fethiye İcra Hukuk Mahkemesi</strong> ve ortaklığın giderilmesi satışlarında{" "}
+          <strong>Fethiye Sulh Hukuk Mahkemesi</strong> nezdindeki dosyalarda hisseli tarım
+          arazileri ile Göcek, Seydikemer ve Dalaman çevresindeki taşınmazların kıymet takdiri
+          itirazları öne çıkmaktadır. Benzer şekilde <strong>Bodrum, Marmaris, Milas, Ortaca,
+          Köyceğiz, Datça ve Menteşe icra daireleri</strong> ile <strong>Muğla İş Mahkemeleri</strong>{" "}
+          ilamlarının infazında turizm tesisleri, yazlık konutlar ve ipoteğin paraya çevrilmesi
+          takipleri ağırlık kazanmaktadır.
+        </p>
+        <p>
+          <a href="/" class="inline-link">Av. Mustafa Turgut Hukuk Bürosu</a>, Bakırköy/İstanbul
+          merkezli kurumsal ve bireysel icra dosyaları ile Ula, Yatağan ve Kavaklıdere dahil Muğla
+          genelindeki taşınmaz ve ihale süreçlerini UYAP üzerinden eşgüdümlü takip etmekte;{" "}
+          <strong>Nisan 2027</strong> itibarıyla Fethiye fiziki ofis yapılanmasıyla saha erişimini
+          genişletmeyi hedeflemektedir. Hisseli taşınmazların satış memurluğu aşamaları için{" "}
+          <a href="/gayrimenkul-ve-izale-i-suyu/" class="inline-link">
+            Gayrimenkul, Tarla ve İzale-i Şuyu
+          </a>{" "}
+          sayfasına, büro iletişim kanalları için{" "}
+          <a href="/iletisim/" class="inline-link">İletişim</a> sayfamıza göz atabilirsiniz.
+        </p>
+      </section>
+
+      <section id="sss" class="content-block" data-reveal>
+        <span class="eyebrow">06 / KISA SORU-CEVAP</span>
+        <h2>Sıkça Sorulan Sorular</h2>
+        <div class="faq-list">
+          {faqs.map((item, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary>
+                <span>{item.q}</span>
+                <svg class="faq-chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="faq-body">
+                <p>{item.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <p class="legal-disclaimer-line">
+          Bu içerik genel bilgilendirme amaçlıdır; her somut olay kendi belgeleri ve süreleri
+          çerçevesinde değerlendirilmelidir.
+        </p>
+      </section>
+    </article>
+
+    <aside class="side-col" aria-label="Sayfa özeti ve hızlı bilgi">
+      <div class="side-sticky">
+        <div class="side-card">
+          <span class="side-eyebrow">İÇİNDEKİLER</span>
+          <ul class="toc-list">
+            <li><a href="#dogrudan-ozet">Doğrudan Cevap / Özet</a></li>
+            <li><a href="#takip-turleri">İcra Takip Türleri ve Tahsilat</a></li>
+            <li><a href="#kiymet-takdiri">Kıymet Takdiri ve e-Satış</a></li>
+            <li><a href="#ihalenin-feshi">İhalenin Feshi (İİK m. 134)</a></li>
+            <li><a href="#sureler">Süre, Mahkeme ve Belgeler</a></li>
+            <li><a href="#bolgesel-uygulama">Bölgesel Uygulama</a></li>
+            <li><a href="#sss">Sıkça Sorulan Sorular</a></li>
+            <li><a href="#iletisim-kutusu">Doğrudan İletişim</a></li>
+          </ul>
+        </div>
+
+        <div class="side-card side-blue">
+          <span class="side-eyebrow light">KRİTİK SÜRE HATIRLATMASI</span>
+          <div class="metric-row">
+            <strong>7 Gün</strong>
+            <span>İhale feshi ve kıymet takdiri itirazı</span>
+          </div>
+          <div class="metric-row">
+            <strong>5 Gün</strong>
+            <span>Kambiyo senetlerine itiraz / şikayet</span>
+          </div>
+          <div class="metric-row">
+            <strong>1 Yıl</strong>
+            <span>Tebligat eksikliğinde azami fesih süresi</span>
+          </div>
+          <p class="side-note">
+            Her somut dosya, tebligat tarihi ve UYAP evrak içeriğine göre ayrıca değerlendirilmelidir.
+          </p>
+        </div>
+
+        <div class="side-card">
+          <span class="side-eyebrow">DOĞRUDAN İLETİŞİM</span>
+          <p class="side-text">
+            Muğla ilçelerindeki icra daireleri ve sulh/icra hukuk mahkemeleri ile İstanbul
+            adliyelerindeki dosyalarınız hakkında bilgi almak için doğrudan ulaşabilirsiniz.
+          </p>
+          <a href="/iletisim/" class="side-link">İletişim ve Avukata Sor →</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <ContactCta lang="tr" whatsappMessage={WHATSAPP_MESSAGES.icra} />
+
+  <section class="container section-gap" data-reveal>
+    <div class="related-head">
+      <span class="eyebrow">SİTE İÇİ BAĞLANTILAR</span>
+      <h2>Diğer Odak Çalışma Alanları</h2>
+    </div>
+    <div class="related-grid">
+      {relatedAreas.map((area) => (
+        <a href={area.href} class="related-card">
+          <span class="code">{area.code}</span>
+          <h3>{area.title}</h3>
+          <p>{area.desc}</p>
+          <span class="card-arrow">Rehberi İncele →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Royal Blue Institutional Hero */
+  .page-hero {
+    padding: 4rem 0 3.4rem;
+    background:
+      radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.12), transparent 45%),
+      linear-gradient(135deg, #0c235c 0%, #14378a 100%);
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.84rem;
+    color: #c2d4f8;
+    margin-bottom: 1.15rem;
+  }
+  .breadcrumb a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+  .meta-strip {
+    display: flex;
+    gap: 1.15rem;
+    flex-wrap: wrap;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #bdd3ff;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+  }
+  .page-hero h1 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: clamp(2rem, 4.2vw, 3.15rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    max-width: 24ch;
+    margin: 0 0 1.15rem;
+    color: #ffffff;
+  }
+  .hero-lead {
+    max-width: 68ch;
+    font-size: 1.04rem;
+    line-height: 1.72;
+    color: #e2ebfc;
+    margin: 0 0 1.9rem;
+  }
+  .jump-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+  .jump-pills a {
+    padding: 0.45rem 0.92rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 0.83rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .jump-pills a:hover {
+    background: #ffffff;
+    color: var(--blue-dark);
+    border-color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  /* Two-column editorial grid */
+  .layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 305px;
+    gap: 3rem;
+    padding-top: 3.4rem;
+    align-items: start;
+  }
+  .direct-answer {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 1.45rem 1.6rem;
+    margin-bottom: 2.6rem;
+    box-shadow: 0 8px 24px rgba(20, 55, 138, 0.05);
+    scroll-margin-top: 5.8rem;
+  }
+  .direct-answer p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.72;
+    color: #1a2538;
+  }
+  .content-block {
+    padding-bottom: 2.75rem;
+    margin-bottom: 2.75rem;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 5.8rem;
+  }
+  .content-block:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    margin-bottom: 0.45rem;
+  }
+  .prose-col h2 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: clamp(1.5rem, 2.5vw, 1.92rem);
+    line-height: 1.26;
+    margin: 0 0 1.05rem;
+    color: var(--blue-dark);
+  }
+  .prose-col h3 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 1.16rem;
+    line-height: 1.35;
+    margin: 1.55rem 0 0.6rem;
+    color: var(--ink);
+  }
+  .prose-col p {
+    margin: 0 0 1.05rem;
+    color: #2c384b;
+    max-width: 68ch;
+  }
+  .inline-link {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(20, 55, 138, 0.35);
+    text-underline-offset: 3px;
+  }
+  .inline-link:hover {
+    color: var(--blue-dark);
+    text-decoration-color: var(--blue-dark);
+  }
+
+  /* Info cards */
+  .cards-2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin: 1.4rem 0 1.6rem;
+  }
+  .info-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    border-radius: 10px;
+    padding: 1.35rem 1.4rem;
+    box-shadow: 0 6px 18px rgba(20, 55, 138, 0.04);
+  }
+  .info-card h3 {
+    margin-top: 0;
+    font-size: 1.06rem;
+    color: var(--blue-dark);
+  }
+  .info-card p {
+    margin: 0;
+    font-size: 0.94rem;
+  }
+
+  /* Process steps */
+  .process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1.4rem;
+  }
+  .step {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 1rem;
+    align-items: start;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.25rem 1.35rem;
+  }
+  .step-num {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: var(--blue);
+    color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .step h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+    color: var(--blue-dark);
+  }
+  .step p {
+    margin: 0;
+    font-size: 0.94rem;
+  }
+
+  /* Grounds grid */
+  .grounds-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .ground-item {
+    background: var(--blue-tint);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.15rem 1.25rem;
+  }
+  .ground-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    background: rgba(20, 55, 138, 0.1);
+    padding: 0.22rem 0.55rem;
+    border-radius: 4px;
+    margin-bottom: 0.6rem;
+  }
+  .ground-item p {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  /* Callout */
+  .legal-callout {
+    margin-top: 1.4rem;
+    padding: 1.2rem 1.35rem;
+    border-radius: 10px;
+    background: var(--blue-soft);
+    border: 1px solid #c9d9f5;
+    border-left: 4px solid var(--blue);
+    color: #1f2b3f;
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  /* Summary table */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #ffffff;
+    margin-top: 1.25rem;
+  }
+  .deadline-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.89rem;
+    min-width: 600px;
+  }
+  .deadline-table th {
+    text-align: left;
+    padding: 0.9rem 0.95rem;
+    background: var(--blue);
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.81rem;
+    letter-spacing: 0.02em;
+  }
+  .deadline-table td {
+    padding: 0.95rem;
+    border-top: 1px solid var(--line);
+    vertical-align: top;
+    color: #2c384b;
+  }
+  .deadline-table tr:hover td {
+    background: var(--blue-tint);
+  }
+  .mono {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 0.2rem;
+  }
+  .row-title {
+    display: block;
+    color: var(--ink);
+  }
+  .badge-period {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    font-weight: 700;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* FAQ */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+  }
+  .faq-item {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .faq-item[open] {
+    border-color: var(--blue);
+    box-shadow: 0 8px 22px rgba(20, 55, 138, 0.06);
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 600;
+    color: var(--blue-dark);
+    font-size: 0.98rem;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-chevron {
+    flex-shrink: 0;
+    color: var(--blue);
+    transition: transform 0.22s ease;
+  }
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+  .faq-body {
+    padding: 0 1.25rem 1.15rem;
+    border-top: 1px solid #edf2fa;
+  }
+  .faq-body p {
+    margin: 0.85rem 0 0;
+    font-size: 0.94rem;
+    color: #364357;
+  }
+  .legal-disclaimer-line {
+    margin-top: 1.85rem !important;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.86rem;
+    font-style: italic;
+    color: #536175 !important;
+  }
+
+  /* Sidebar */
+  .side-sticky {
+    position: sticky;
+    top: 5.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+  .side-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.35rem;
+  }
+  .side-blue {
+    background: linear-gradient(160deg, #0c235c 0%, #14378a 100%);
+    border-color: var(--blue);
+    color: #ffffff;
+  }
+  .side-eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    margin-bottom: 0.85rem;
+  }
+  .side-eyebrow.light {
+    color: #c2d6ff;
+  }
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .toc-list a {
+    color: #324056;
+    text-decoration: none;
+    font-size: 0.89rem;
+    display: block;
+    padding: 0.22rem 0 0.22rem 0.7rem;
+    border-left: 2px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .toc-list a:hover {
+    color: var(--blue);
+    border-left-color: var(--blue);
+  }
+  .metric-row {
+    display: flex;
+    flex-direction: column;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .metric-row:last-of-type {
+    border-bottom: none;
+  }
+  .metric-row strong {
+    font-family: "Georgia", serif;
+    font-size: 1.25rem;
+    color: #ffffff;
+  }
+  .metric-row span {
+    font-size: 0.83rem;
+    color: #d6e3fc;
+  }
+  .side-note {
+    margin: 0.75rem 0 0;
+    font-size: 0.78rem;
+    color: #bfd4ff;
+    line-height: 1.5;
+  }
+  .side-text {
+    margin: 0 0 0.9rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .side-link {
+    display: inline-block;
+    font-size: 0.87rem;
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .side-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Related Focus Areas */
+  .section-gap {
+    margin-top: 3.4rem;
+  }
+  .related-head h2 {
+    font-family: "Georgia", serif;
+    font-size: 1.75rem;
+    margin: 0.25rem 0 1.4rem;
+    color: var(--blue-dark);
+  }
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.7rem;
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--ink);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    box-shadow: 0 6px 20px rgba(20, 55, 138, 0.04);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  .related-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--blue);
+    box-shadow: 0 14px 30px rgba(20, 55, 138, 0.11);
+  }
+  .code {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+  }
+  .related-card h3 {
+    font-family: "Georgia", serif;
+    font-size: 1.2rem;
+    margin: 0.65rem 0 0.55rem;
+    color: var(--blue-dark);
+  }
+  .related-card p {
+    margin: 0 0 1.15rem;
+    color: var(--muted);
+    font-size: 0.93rem;
+    flex-grow: 1;
+  }
+  .card-arrow {
+    font-size: 0.87rem;
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .layout-grid {
+      grid-template-columns: 1fr;
+      gap: 2.2rem;
+    }
+    .side-sticky {
+      position: static;
+    }
+  }
+  @media (max-width: 680px) {
+    .page-hero {
+      padding: 3.1rem 0 2.5rem;
+    }
+    .cards-2col,
+    .grounds-grid,
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .jump-pills a,
+    .faq-chevron,
+    .related-card {
+      transition: none;
+    }
+  }
+</style>

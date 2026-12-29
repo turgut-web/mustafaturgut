@@ -1,0 +1,154 @@
+---
+import { CONTACT, WHATSAPP_MESSAGES, getTelegramLink, getWhatsAppLink } from "../config/contact";
+
+interface Props {
+  lang?: "tr" | "en";
+  whatsappMessage?: string;
+  id?: string;
+}
+
+const { lang = "tr", whatsappMessage, id = "iletisim-kutusu" } = Astro.props;
+const isEn = lang === "en";
+
+const waHref = getWhatsAppLink(
+  whatsappMessage || (isEn ? WHATSAPP_MESSAGES.en : WHATSAPP_MESSAGES.home)
+);
+const tgHref = getTelegramLink();
+
+const copy = isEn
+  ? {
+      eyebrow: "DIRECT CONTACT",
+      heading: "Let’s Review Your Legal Matter Together",
+      body: "Whether you are in Fethiye, Muğla, Istanbul, or abroad, you can briefly share your legal question regarding property, enforcement, auctions, or disputes in Turkey via WhatsApp or Telegram to clarify your next steps.",
+      waLabel: "Message on WhatsApp",
+      waSub: CONTACT.mobileInternationalDisplay,
+      tgLabel: "Message on Telegram",
+      tgSub: `@${CONTACT.telegramUsername}`,
+      note: "Messages sent through these channels are for initial communication only and do not establish an attorney-client relationship. Please avoid sharing sensitive documents at this stage.",
+    }
+  : {
+      eyebrow: "DOĞRUDAN İLETİŞİM",
+      heading: "Hukuki Sürecinizi Birlikte Değerlendirelim",
+      body: "İcra takibi, ihale süreci, taşınmaz veya devam eden hukuki bir uyuşmazlıkla ilgili durumunuzu kısaca paylaşabilirsiniz. İster Fethiye, Muğla ve İstanbul'da yüz yüze, ister şehir dışından ya da yurt dışından çevrim içi olarak dosyanızın yol haritasını netleştirmek için doğrudan ulaşabilirsiniz.",
+      waLabel: "WhatsApp'tan Yazın",
+      waSub: CONTACT.mobileDisplay,
+      tgLabel: "Telegram'dan Ulaşın",
+      tgSub: `@${CONTACT.telegramUsername}`,
+      note: "Bu kanallardan gönderilen mesajlar ön bilgilendirme ve iletişim amaçlıdır; vekalet ilişkisi kurmaz. İlk aşamada kimlik veya hassas belge paylaşmayınız.",
+    };
+---
+
+<section id={id} class="cta-wrap" data-reveal>
+  <div class="cta-band">
+    <div class="cta-copy">
+      <span class="cta-eyebrow">{copy.eyebrow}</span>
+      <h2>{copy.heading}</h2>
+      <p>{copy.body}</p>
+    </div>
+
+    <div class="cta-actions">
+      <a href={waHref} target="_blank" rel="noopener noreferrer" class="cta-btn cta-wa-btn">
+        <span>{copy.waLabel}</span>
+        <small>{copy.waSub}</small>
+      </a>
+      <a href={tgHref} target="_blank" rel="noopener noreferrer" class="cta-btn cta-tg-btn">
+        <span>{copy.tgLabel}</span>
+        <small>{copy.tgSub}</small>
+      </a>
+      <p class="cta-note">{copy.note}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-wrap {
+    max-width: 1180px;
+    margin: 3.4rem auto 0;
+    padding: 0 1.5rem;
+    scroll-margin-top: 5.8rem;
+  }
+  .cta-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.95fr);
+    gap: 2.2rem;
+    align-items: center;
+    padding: 2.4rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0c235c 0%, #14378a 100%);
+    color: #ffffff;
+    box-shadow: 0 16px 36px rgba(12, 35, 92, 0.14);
+  }
+  .cta-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #c2d6ff;
+    margin-bottom: 0.45rem;
+  }
+  .cta-copy h2 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: clamp(1.45rem, 2.5vw, 1.88rem);
+    line-height: 1.25;
+    margin: 0 0 0.85rem;
+    color: #ffffff;
+  }
+  .cta-copy p {
+    margin: 0;
+    color: #dce7fc;
+    font-size: 0.96rem;
+    line-height: 1.7;
+    max-width: 62ch;
+  }
+  .cta-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .cta-btn {
+    display: flex;
+    flex-direction: column;
+    padding: 0.92rem 1.2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  .cta-btn small {
+    font-weight: 500;
+    font-size: 0.8rem;
+    opacity: 0.9;
+    margin-top: 0.15rem;
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    filter: brightness(1.04);
+  }
+  .cta-wa-btn {
+    background: #166534;
+    color: #ffffff;
+  }
+  .cta-tg-btn {
+    background: #ffffff;
+    color: #0c235c;
+  }
+  .cta-note {
+    margin: 0.25rem 0 0;
+    font-size: 0.77rem;
+    color: #bdd2f8;
+    line-height: 1.55;
+  }
+  @media (max-width: 960px) {
+    .cta-band {
+      grid-template-columns: 1fr;
+      padding: 1.85rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cta-btn {
+      transition: none;
+    }
+  }
+</style>

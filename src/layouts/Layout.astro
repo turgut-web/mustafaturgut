@@ -1,23 +1,84 @@
 ---
+import { CONTACT, WHATSAPP_MESSAGES, getTelegramLink, getWhatsAppLink } from "../config/contact";
+
 interface Props {
   title: string;
   description?: string;
   lang?: "tr" | "en";
+  canonical?: string;
+  ogType?: "website" | "article";
+  ogImage?: string;
+  alternateTr?: string;
+  alternateEn?: string;
+  whatsappMessage?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { title, description, lang = "tr" } = Astro.props;
+
+const {
+  title,
+  description,
+  lang = "tr",
+  canonical,
+  ogType = "website",
+  ogImage = "/images/logo-mustafa-turgut.png",
+  alternateTr,
+  alternateEn,
+  whatsappMessage,
+  jsonLd,
+} = Astro.props;
+
 const isEn = lang === "en";
+const siteName = isEn
+  ? "Av. Mustafa Turgut Law Office"
+  : CONTACT.officeName;
+const metaDescription =
+  description ||
+  (isEn
+    ? "Av. Mustafa Turgut Law Office — Legal information and representation across Muğla (Fethiye, Bodrum, Marmaris) and Istanbul."
+    : "Av. Mustafa Turgut Hukuk Bürosu — Muğla ilçeleri ve İstanbul ekseninde taşınmaz, icra, ihalenin feshi, kira ve iş hukuku bilgilendirme platformu.");
+const fullTitle = title.includes("Av. Mustafa Turgut")
+  ? title
+  : `${title} | Av. Mustafa Turgut`;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, "") || CONTACT.siteUrl;
+const normalizedPath = Astro.url.pathname.endsWith("/")
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalUrl = canonical || `${siteOrigin}${normalizedPath}`;
+const ogImageUrl = ogImage.startsWith("http")
+  ? ogImage
+  : `${siteOrigin}${ogImage.startsWith("/") ? ogImage : `/${ogImage}`}`;
+
+const floatingWaHref = getWhatsAppLink(
+  whatsappMessage || (isEn ? WHATSAPP_MESSAGES.en : WHATSAPP_MESSAGES.home)
+);
+const floatingTgHref = getTelegramLink();
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteOrigin}/#website`,
+  url: `${siteOrigin}/`,
+  name: CONTACT.officeName,
+  inLanguage: isEn ? "en-US" : "tr-TR",
+};
+
+const pageSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const schemas = [websiteSchema, ...pageSchemas];
+
 const nav = isEn
   ? [
-      { href: "/en/about/", label: "About" },
-      { href: "/en/practice-areas/", label: "Practice Areas" },
-      { href: "/en/contact/", label: "Contact" },
+      { href: "/en/", label: "Home" },
+      { href: "/iletisim/", label: "Contact" },
       { href: "/", label: "Türkçe" },
     ]
   : [
-      { href: "/hakkimizda/", label: "Hakkımızda" },
-      { href: "/uzmanlik-alanlari/", label: "Çalışma Alanları" },
+      { href: "/", label: "Ana Sayfa" },
+      { href: "/icra-ve-ihalenin-feshi/", label: "İcra ve İhale" },
+      { href: "/gayrimenkul-ve-izale-i-suyu/", label: "Gayrimenkul" },
+      { href: "/is-kira-ve-turizm-uyusmazliklari/", label: "İş ve Kira" },
       { href: "/iletisim/", label: "İletişim" },
-      { href: "/en/", label: "English" },
+      { href: "/en/", label: "EN" },
     ];
 ---
 <!doctype html>
@@ -25,46 +86,168 @@ const nav = isEn
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="index, follow" />
-    <meta
-      name="description"
-      content={description ||
-        (isEn
-          ? "Av. Mustafa Turgut Law Office — Informational legal overview for Istanbul and Fethiye."
-          : "Av. Mustafa Turgut Hukuk Bürosu — İstanbul ve Fethiye için bilgilendirme odaklı hukuk sitesi.")}
-    />
-    <title>{title} | Av. Mustafa Turgut</title>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="theme-color" content="#14378a" />
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    {alternateTr && <link rel="alternate" hreflang="tr" href={alternateTr} />}
+    {alternateEn && <link rel="alternate" hreflang="en" href={alternateEn} />}
+    {alternateTr && <link rel="alternate" hreflang="x-default" href={alternateTr} />}
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <title>{fullTitle}</title>
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={isEn ? "en_US" : "tr_TR"} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+    <slot name="head" />
   </head>
   <body>
     <header class="site-header">
-      <nav class="nav">
-        <a href={isEn ? "/en/" : "/"} class="brand">
-          <svg class="emblem-svg" viewBox="0 0 36 40" width="36" height="40" aria-hidden="true">
-            <path d="M18 2L33 8v12c0 9.5-6.4 15.8-15 18-8.6-2.2-15-8.5-15-18V8l15-6z" fill="none" stroke="#c5a059" stroke-width="1.6" />
-            <path d="M10 13h16M18 13v17M14 30h8" stroke="#f5f3ee" stroke-width="2" stroke-linecap="square" />
-          </svg>
-          <span class="brand-text">Av. Mustafa Turgut</span>
+      <div class="nav-wrap">
+        <a href={isEn ? "/en/" : "/"} class="brand" aria-label={siteName}>
+          <img
+            src="/images/logo-mustafa-turgut.png"
+            alt={CONTACT.officeName}
+            width="210"
+            height="70"
+            decoding="async"
+            fetchpriority="high"
+            class="brand-logo"
+          />
         </a>
-        <div class="links">
-          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+
+        <nav class="nav-links" aria-label={isEn ? "Main navigation" : "Ana menü"}>
+          {nav.map((item) => {
+            const isCurrent = Astro.url.pathname === item.href;
+            return (
+              <a href={item.href} aria-current={isCurrent ? "page" : undefined}>
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="header-contact">
+          <div class="phone-stack">
+            <a href={CONTACT.mobileTelHref} class="phone-link">
+              {isEn ? CONTACT.mobileInternationalDisplay : CONTACT.mobileDisplay}
+            </a>
+            <a href={CONTACT.landlineTelHref} class="phone-link sub">
+              {CONTACT.landlineDisplay}
+            </a>
+          </div>
+          <a href={isEn ? "#iletisim-kutusu" : "/iletisim/"} class="header-btn">
+            {isEn ? "Ask a Lawyer" : "Avukata Sor"}
+          </a>
         </div>
-      </nav>
+      </div>
     </header>
+
     <main><slot /></main>
-    <div class="float-cta" aria-label="Direct messaging">
-      <a href="https://wa.me/905000000000" target="_blank" rel="noopener" class="cta-wa">WhatsApp</a>
-      <a href="https://t.me/avmustafaturgut" target="_blank" rel="noopener" class="cta-tg">Telegram</a>
+
+    <div class="float-cta" aria-label={isEn ? "Direct messaging" : "Doğrudan mesajlaşma"}>
+      <a
+        href={floatingWaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-wa"
+      >
+        WhatsApp
+      </a>
+      <a
+        href={floatingTgHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cta-tg"
+      >
+        Telegram
+      </a>
     </div>
+
     <footer class="site-footer">
-      <div class="footer-inner">
-        <p>&copy; {new Date().getFullYear()} Av. Mustafa Turgut</p>
-        <p class="disc">
-          {isEn
-            ? "Provided for general informational purposes only in accordance with Turkish Bar Association regulations; does not constitute legal advice or a client relationship."
-            : "Bu sitedeki içerikler Türkiye Barolar Birliği mevzuatı çerçevesinde yalnızca genel bilgilendirme amaçlıdır; hukuki mütalaa veya vekalet ilişkisi doğurmaz."}
-        </p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href={isEn ? "/en/" : "/"}>
+            <img
+              src="/images/logo-mustafa-turgut.png"
+              alt={CONTACT.officeName}
+              width="195"
+              height="65"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <p class="footer-desc">
+            {isEn
+              ? "Istanbul headquarters with Muğla province coverage (Fethiye, Göcek, Bodrum, Marmaris, Dalaman, Seydikemer) and physical Fethiye office opening April 2027."
+              : "Bakırköy/İstanbul merkezli ofisimizle Muğla ilinin tüm ilçelerinde (Fethiye, Göcek, Seydikemer, Dalaman, Ortaca, Bodrum, Marmaris, Milas, Menteşe, Datça) hukuki danışmanlık ve dava takibi."}
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>{isEn ? "Contact & Office" : "İletişim ve Adres"}</h4>
+          <p>
+            {CONTACT.address.line1}<br />
+            {CONTACT.address.line2}
+          </p>
+          <p class="footer-phones">
+            <strong>{isEn ? "Office:" : "Tel:"}</strong>{" "}
+            <a href={CONTACT.landlineTelHref}>{CONTACT.landlineDisplay}</a><br />
+            <strong>{isEn ? "Mobile / WhatsApp:" : "Cep / WhatsApp:"}</strong>{" "}
+            <a href={CONTACT.mobileTelHref}>
+              {isEn ? CONTACT.mobileInternationalDisplay : CONTACT.mobileDisplay}
+            </a><br />
+            <strong>Telegram:</strong>{" "}
+            <a href={floatingTgHref} target="_blank" rel="noopener noreferrer">
+              @{CONTACT.telegramUsername}
+            </a>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>{isEn ? "Practice Areas" : "Çalışma Alanları"}</h4>
+          <ul class="footer-list">
+            <li><a href="/icra-ve-ihalenin-feshi/">{isEn ? "Enforcement & Auction Law (TR)" : "İcra Hukuku ve İhalenin Feshi"}</a></li>
+            <li><a href="/gayrimenkul-ve-izale-i-suyu/">{isEn ? "Real Estate & Partition (TR)" : "Gayrimenkul ve İzale-i Şuyu"}</a></li>
+            <li><a href="/is-kira-ve-turizm-uyusmazliklari/">{isEn ? "Labor, Lease & Tourism (TR)" : "İş, Kira ve Turizm Uyuşmazlıkları"}</a></li>
+            <li><a href="/iletisim/">{isEn ? "Contact Page (TR)" : "İletişim"}</a></li>
+            <li><a href={isEn ? "/" : "/en/"}>{isEn ? "Türkçe Sürüm" : "English"}</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-inner">
+          <p>&copy; {new Date().getFullYear()} {CONTACT.officeName}. {isEn ? "All rights reserved." : "Tüm hakları saklıdır."}</p>
+          <p class="disc">
+            {isEn
+              ? "Provided for general informational purposes only in accordance with Turkish Bar Association regulations; does not constitute legal advice or establish an attorney-client relationship."
+              : "Bu internet sitesindeki içerikler 1136 sayılı Avukatlık Kanunu ve Türkiye Barolar Birliği Reklam Yasağı Yönetmeliği çerçevesinde yalnızca genel bilgilendirme amaçlıdır; hukuki mütalaa veya vekalet ilişkisi doğurmaz."}
+          </p>
+        </div>
       </div>
     </footer>
+
     <script>
       const items = document.querySelectorAll("[data-reveal]");
       if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -77,38 +260,312 @@ const nav = isEn
               }
             });
           },
-          { threshold: 0.12 }
+          { threshold: 0.1 }
         );
         items.forEach((el) => io.observe(el));
       } else {
         items.forEach((el) => el.classList.add("is-visible"));
       }
     </script>
+
     <style is:global>
-      :root { --ink: #151c24; --paper: #faf9f6; --gold: #b8924a; --line: #e5e1d8; }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Inter", system-ui, sans-serif; line-height: 1.65; }
-      .site-header { position: sticky; top: 0; z-index: 20; background: rgba(21, 28, 36, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(184, 146, 74, 0.25); }
-      .nav { max-width: 1160px; margin: 0 auto; padding: 0.85rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-      .brand { display: flex; align-items: center; gap: 0.75rem; color: #fff; text-decoration: none; font-family: "Georgia", serif; font-size: 1.15rem; }
-      .links { display: flex; gap: 1.4rem; align-items: center; flex-wrap: wrap; }
-      .links a { position: relative; color: #e8e6e1; text-decoration: none; font-size: 0.92rem; padding: 0.25rem 0; }
-      .links a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 1.5px; background: var(--gold); transition: width 0.28s ease; }
-      .links a:hover::after { width: 100%; }
-      [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--delay, 0ms); }
-      [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
-      .float-cta { position: fixed; right: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.55rem; z-index: 30; }
-      .float-cta a { padding: 0.65rem 1rem; border-radius: 999px; color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 600; box-shadow: 0 8px 24px rgba(21, 28, 36, 0.16); transition: transform 0.22s ease, box-shadow 0.22s ease; }
-      .float-cta a:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(21, 28, 36, 0.24); }
-      .cta-wa { background: #1f7a4c; }
-      .cta-tg { background: #1d5f8a; }
-      .site-footer { border-top: 1px solid var(--line); background: #f2efe8; padding: 2.5rem 1.5rem; margin-top: 4rem; }
-      .footer-inner { max-width: 1160px; margin: 0 auto; font-size: 0.85rem; color: #4a525d; }
-      .disc { max-width: 78ch; margin-top: 0.5rem; }
+      :root {
+        --blue: #14378a;
+        --blue-dark: #0c235c;
+        --blue-mid: #1f4cb3;
+        --blue-soft: #eef3fb;
+        --blue-tint: #f6f9fe;
+        --white: #ffffff;
+        --paper: #f8fafd;
+        --ink: #162033;
+        --muted: #4b586e;
+        --line: #dce4f0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.68;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Sticky Institutional White Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 2px 14px rgba(20, 55, 138, 0.05);
+      }
+      .nav-wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0.65rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.25rem;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+      .brand-logo {
+        display: block;
+        width: auto;
+        height: 48px;
+        max-width: 210px;
+        object-fit: contain;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 1.35rem;
+        flex-wrap: wrap;
+      }
+      .nav-links a {
+        position: relative;
+        color: #243247;
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 600;
+        padding: 0.3rem 0;
+        transition: color 0.2s ease;
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 2px;
+        background: var(--blue);
+        transition: width 0.25s ease;
+      }
+      .nav-links a:hover,
+      .nav-links a[aria-current="page"] {
+        color: var(--blue);
+      }
+      .nav-links a:hover::after,
+      .nav-links a[aria-current="page"]::after {
+        width: 100%;
+      }
+      .header-contact {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .phone-stack {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.25;
+        text-align: right;
+      }
+      .phone-link {
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+      .phone-link.sub {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.8rem;
+      }
+      .phone-link:hover {
+        color: var(--blue);
+      }
+      .header-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.62rem 1.15rem;
+        border-radius: 6px;
+        background: var(--blue);
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.86rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        transition: background 0.2s ease, transform 0.2s ease;
+      }
+      .header-btn:hover {
+        background: var(--blue-dark);
+        transform: translateY(-1px);
+      }
+
+      /* Reveal Animation */
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: var(--delay, 0ms);
+      }
+      [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Floating Messaging */
+      .float-cta {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        z-index: 35;
+      }
+      .float-cta a {
+        padding: 0.6rem 1rem;
+        border-radius: 999px;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.83rem;
+        font-weight: 600;
+        box-shadow: 0 8px 22px rgba(12, 35, 92, 0.2);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .float-cta a:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px rgba(12, 35, 92, 0.28);
+      }
+      .cta-wa {
+        background: #166534;
+      }
+      .cta-tg {
+        background: var(--blue);
+      }
+
+      /* Footer */
+      .site-footer {
+        background: #ffffff;
+        border-top: 2px solid var(--blue);
+        margin-top: 4.5rem;
+        color: var(--muted);
+      }
+      .footer-grid {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 2.25rem;
+        display: grid;
+        grid-template-columns: 1.3fr 1fr 1fr;
+        gap: 2.25rem;
+      }
+      .footer-brand img {
+        width: auto;
+        height: 46px;
+        display: block;
+        margin-bottom: 0.9rem;
+      }
+      .footer-desc {
+        margin: 0;
+        font-size: 0.88rem;
+        line-height: 1.65;
+        max-width: 44ch;
+      }
+      .footer-col h4 {
+        margin: 0 0 0.85rem;
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: var(--blue-dark);
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+      .footer-col p {
+        margin: 0 0 0.7rem;
+        font-size: 0.88rem;
+        line-height: 1.65;
+      }
+      .footer-phones a {
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .footer-phones a:hover {
+        color: var(--blue);
+        text-decoration: underline;
+      }
+      .footer-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      .footer-list a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.88rem;
+      }
+      .footer-list a:hover {
+        color: var(--blue);
+        text-decoration: underline;
+      }
+      .footer-bottom {
+        background: var(--blue-tint);
+        border-top: 1px solid var(--line);
+        padding: 1.25rem 1.5rem;
+      }
+      .footer-bottom-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        font-size: 0.82rem;
+        color: #526076;
+      }
+      .footer-bottom-inner p {
+        margin: 0;
+      }
+      .disc {
+        max-width: 92ch;
+        margin-top: 0.4rem !important;
+      }
+
+      @media (max-width: 960px) {
+        .phone-stack {
+          display: none;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 1.75rem;
+        }
+      }
+      @media (max-width: 680px) {
+        .brand-logo {
+          height: 40px;
+        }
+        .nav-links {
+          gap: 0.9rem;
+        }
+        .header-btn {
+          padding: 0.5rem 0.85rem;
+          font-size: 0.8rem;
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
-        [data-reveal] { opacity: 1; transform: none; transition: none; }
-        .links a::after, .float-cta a { transition: none; }
+        [data-reveal] {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        .nav-links a::after,
+        .float-cta a,
+        .header-btn {
+          transition: none;
+        }
       }
     </style>
   </body>

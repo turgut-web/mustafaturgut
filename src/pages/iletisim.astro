@@ -1,0 +1,304 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactCta from "../components/ContactCta.astro";
+import { CONTACT, WHATSAPP_MESSAGES, getTelegramLink, getWhatsAppLink } from "../config/contact";
+
+const pageUrl = "https://mustafaturgut.av.tr/iletisim/";
+const pageTitle = "İletişim | Muğla, Fethiye ve İstanbul | Av. Mustafa Turgut";
+const pageDescription =
+  "Av. Mustafa Turgut Hukuk Bürosu iletişim bilgileri; Fethiye, Muğla ve Bakırköy/İstanbul ofis adresi, telefon, WhatsApp ve Telegram kanalları.";
+
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": "https://mustafaturgut.av.tr/#legalservice",
+  name: CONTACT.officeName,
+  url: pageUrl,
+  logo: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
+  image: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
+  description: pageDescription,
+  telephone: [CONTACT.landlineSchema, CONTACT.mobileSchema],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: CONTACT.address.streetAddress,
+    addressLocality: CONTACT.address.locality,
+    addressRegion: CONTACT.address.region,
+    addressCountry: CONTACT.address.country,
+  },
+  areaServed: [
+    "Muğla",
+    "Fethiye",
+    "Göcek",
+    "Seydikemer",
+    "Dalaman",
+    "Ortaca",
+    "Köyceğiz",
+    "Menteşe",
+    "Ula",
+    "Yatağan",
+    "Milas",
+    "Bodrum",
+    "Marmaris",
+    "Datça",
+    "Kavaklıdere",
+    "İstanbul",
+  ],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: CONTACT.mobileSchema,
+      contactType: "office",
+      availableLanguage: ["Turkish", "English"],
+      url: getWhatsAppLink(),
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: CONTACT.landlineSchema,
+      contactType: "office",
+      availableLanguage: ["Turkish"],
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "Telegram Contact",
+      availableLanguage: ["Turkish", "English"],
+      url: getTelegramLink(),
+    },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Ana Sayfa",
+      item: "https://mustafaturgut.av.tr/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "İletişim",
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  lang="tr"
+  canonical={pageUrl}
+  whatsappMessage={WHATSAPP_MESSAGES.iletisim}
+  jsonLd={[contactSchema, breadcrumbSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="İçerik yolu">
+        <a href="/">Ana Sayfa</a>
+        <span aria-hidden="true">/</span>
+        <span>İletişim</span>
+      </nav>
+      <span class="meta-label">DOĞRUDAN İLETİŞİM KANALLARI</span>
+      <h1>İletişim ve Büro Bilgileri</h1>
+      <p class="hero-lead">
+        Fethiye, Muğla ilçeleri ve İstanbul adliyelerindeki hukuki süreçleriniz hakkında telefon,
+        WhatsApp veya Telegram üzerinden doğrudan ulaşabilir; yüz yüze ya da çevrim içi görüşme
+        için bilgi paylaşabilirsiniz.
+      </p>
+    </div>
+  </section>
+
+  <section class="container contact-section">
+    <div class="cards-grid">
+      <article class="contact-card" data-reveal>
+        <span class="card-tag">WHATSAPP VE MOBİL HAT</span>
+        <h2>{CONTACT.mobileDisplay}</h2>
+        <p>
+          Hukuki konunuzu birkaç cümleyle yazarak doğrudan ulaşabilirsiniz. Şehir dışından veya
+          yurt dışından yürütülen süreçlerde hızlı ve düzenli iletişim sağlanır.
+        </p>
+        <div class="card-actions">
+          <a
+            href={getWhatsAppLink(WHATSAPP_MESSAGES.iletisim)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-wa"
+          >
+            WhatsApp'tan Yazın
+          </a>
+          <a href={CONTACT.mobileTelHref} class="btn-outline">Telefonla Ara</a>
+        </div>
+      </article>
+
+      <article class="contact-card" data-reveal style="--delay:70ms">
+        <span class="card-tag">TELEGRAM İLETİŞİM</span>
+        <h2>@{CONTACT.telegramUsername}</h2>
+        <p>
+          Telegram üzerinden doğrudan mesaj göndererek icra, ihale, taşınmaz, kira veya iş hukuku
+          süreçlerinize dair ön bilgilendirme talep edebilirsiniz.
+        </p>
+        <div class="card-actions">
+          <a
+            href={getTelegramLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-blue"
+          >
+            Telegram'dan Ulaşın
+          </a>
+        </div>
+      </article>
+
+      <article class="contact-card" data-reveal style="--delay:140ms">
+        <span class="card-tag">MERKEZ OFİS VE SABİT HAT</span>
+        <h2>{CONTACT.landlineDisplay}</h2>
+        <p>
+          <strong>Bakırköy / İstanbul Ofisi:</strong><br />
+          {CONTACT.address.line1}<br />
+          {CONTACT.address.line2}
+        </p>
+        <p class="sub-note">
+          <strong>Muğla / Fethiye Bölgesi:</strong> Fethiye, Göcek, Seydikemer, Dalaman, Ortaca,
+          Bodrum, Marmaris, Milas, Datça ve Menteşe adliyelerinde UYAP ve duruşma takibi; Nisan 2027
+          itibarıyla Fethiye fiziki ofis yapılanması.
+        </p>
+      </article>
+    </div>
+
+    <p class="kvkk-strip">
+      WhatsApp veya Telegram üzerinden iletişime geçilmesi vekalet ilişkisi doğurmaz; bu aşamada
+      kimlik veya hassas belge paylaşmayınız.
+    </p>
+
+    <div class="prep-box" data-reveal>
+      <h2>Görüşme Öncesi Kısaca Belirtebileceğiniz Bilgiler</h2>
+      <div class="prep-grid">
+        <div>
+          <h3>1. Uyuşmazlığın Konusu</h3>
+          <p>
+            İcra takibi, ihalenin feshi, hisseli taşınmaz / izale-i şuyu, kira tahliyesi veya
+            işçilik alacağı gibi temel konu başlığı.
+          </p>
+        </div>
+        <div>
+          <h3>2. Tebligat veya İhale Tarihi</h3>
+          <p>
+            Özellikle icra ve ihale süreçlerinde 5 ve 7 günlük hak düşürücü süreler bulunduğundan
+            elinizdeki tebligatın teslim tarihi büyük önem taşır.
+          </p>
+        </div>
+        <div>
+          <h3>3. İlgili Adliye / İlçe</h3>
+          <p>
+            Taşınmazın bulunduğu veya dosyanın görüldüğü adliye bilgisi (ör. Fethiye İcra Dairesi,
+            Muğla İş Mahkemeleri, Bakırköy Adliyesi).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="guides-links" data-reveal>
+      <span>İlgili Bilgilendirme Rehberleri:</span>
+      <a href="/icra-ve-ihalenin-feshi/">İcra ve İhalenin Feshi</a>
+      <a href="/gayrimenkul-ve-izale-i-suyu/">Gayrimenkul ve İzale-i Şuyu</a>
+      <a href="/is-kira-ve-turizm-uyusmazliklari/">İş, Kira ve Turizm Uyuşmazlıkları</a>
+    </div>
+  </section>
+
+  <ContactCta lang="tr" whatsappMessage={WHATSAPP_MESSAGES.iletisim} />
+</Layout>
+
+<style>
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+  .page-hero {
+    padding: 3.8rem 0 3.2rem;
+    background: linear-gradient(135deg, #0c235c 0%, #14378a 100%);
+    color: #ffffff;
+  }
+  .breadcrumb { display: flex; align-items: center; gap: 0.55rem; font-size: 0.84rem; color: #c2d4f8; margin-bottom: 1rem; }
+  .breadcrumb a { color: #ffffff; text-decoration: none; font-weight: 600; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .meta-label { display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; color: #bdd3ff; margin-bottom: 0.75rem; }
+  h1 { font-family: "Georgia", "Times New Roman", serif; font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 1rem; color: #ffffff; }
+  .hero-lead { max-width: 66ch; color: #e2ebfc; font-size: 1.03rem; line-height: 1.72; margin: 0; }
+
+  .contact-section { padding-top: 3.2rem; }
+  .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    border-radius: 10px;
+    padding: 1.65rem;
+    box-shadow: 0 6px 20px rgba(20, 55, 138, 0.04);
+  }
+  .card-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; color: var(--blue); margin-bottom: 0.55rem; }
+  .contact-card h2 { font-family: "Georgia", serif; font-size: 1.35rem; color: var(--blue-dark); margin: 0 0 0.75rem; }
+  .contact-card p { margin: 0 0 1rem; font-size: 0.92rem; color: var(--muted); line-height: 1.65; }
+  .sub-note { font-size: 0.85rem !important; margin-bottom: 0 !important; }
+  .card-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.65rem; padding-top: 0.4rem; }
+  .btn-wa, .btn-blue, .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.68rem 1.05rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-wa { background: #166534; color: #ffffff; }
+  .btn-blue { background: var(--blue); color: #ffffff; }
+  .btn-outline { border: 1.5px solid var(--blue); color: var(--blue); background: #ffffff; }
+  .btn-wa:hover, .btn-blue:hover, .btn-outline:hover { transform: translateY(-1px); }
+
+  .kvkk-strip {
+    margin: 1.25rem 0 2.5rem;
+    padding: 0.95rem 1.2rem;
+    border-radius: 8px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 0.87rem;
+    color: #24344d;
+  }
+
+  .prep-box {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.9rem;
+  }
+  .prep-box h2 { font-family: "Georgia", serif; font-size: 1.45rem; color: var(--blue-dark); margin: 0 0 1.25rem; }
+  .prep-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+  .prep-grid h3 { font-size: 1rem; color: var(--blue-dark); margin: 0 0 0.45rem; }
+  .prep-grid p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+  .guides-links {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .guides-links a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: var(--blue-soft);
+  }
+  .guides-links a:hover { background: var(--blue); color: #ffffff; }
+
+  @media (max-width: 960px) {
+    .cards-grid, .prep-grid { grid-template-columns: 1fr; }
+  }
+</style>

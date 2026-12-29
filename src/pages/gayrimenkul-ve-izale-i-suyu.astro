@@ -1,0 +1,641 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactCta from "../components/ContactCta.astro";
+import { CONTACT, WHATSAPP_MESSAGES, getTelegramLink, getWhatsAppLink } from "../config/contact";
+
+const pageUrl = "https://mustafaturgut.av.tr/gayrimenkul-ve-izale-i-suyu/";
+const pageTitle = "Gayrimenkul ve İzale-i Şuyu (Muğla) | Av. Mustafa Turgut";
+const pageDescription =
+  "Fethiye, Bodrum, Seydikemer ve Muğla adliyelerinde hisseli tarla, taşınmaz paylaşımı, tapu iptal-tescil ve ortaklığın giderilmesi hukuki rehberi.";
+const publishedDate = "2026-12-29";
+
+const faqs = [
+  {
+    q: "Ortaklığın giderilmesi (izale-i şuyu) davası açmadan önce arabuluculuk zorunlu mudur?",
+    a: "Evet. 6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu m. 18/B gereğince 1 Eylül 2023 tarihinden itibaren taşınır ve taşınmazların paylaştırılmasına ile ortaklığın giderilmesine ilişkin davalarda arabuluculuğa başvurulması dava şartıdır. Arabuluculuk süreci tamamlanmadan açılan dava usulden reddedilir.",
+  },
+  {
+    q: "Hisseli tarla veya zeytinlikte aynen taksim mümkün değilse nasıl paylaşılır?",
+    a: "5403 sayılı Toprak Koruma ve Arazi Kullanımı Kanunu uyarınca tarım arazileri belirli asgari büyüklüklerin altına bölünemez. Aynen taksim hukuken veya fiilen mümkün değilse mahkeme taşınmazın UYAP e-Satış Portalı üzerinden açık artırmayla satılarak bedelinin paydaşlara hisseleri oranında dağıtılmasına karar verir.",
+  },
+  {
+    q: "Hisseli taşınmaz üzerinde bir paydaşın yaptığı ev veya ağaç varsa ne olur?",
+    a: "Taşınmaz üzerindeki yapı, tesis veya dikili ağaçlar (muhdesat) konusunda paydaşlar arasında uyuşmazlık varsa, satış bedelinin dağıtımında hak kaybı yaşanmaması için Asliye Hukuk Mahkemesinde muhdesatın aidiyetinin tespiti davası açılması gerekir; bu dava izale-i şuyu yargılamasında bekletici mesele yapılır.",
+  },
+  {
+    q: "Hisseli tapuda diğer paydaşın hissesini üçüncü kişiye satması halinde önalım (şufa) hakkı ne sürede kullanılır?",
+    a: "Türk Medeni Kanunu m. 733 uyarınca satışın noter aracılığıyla bildirilmesinden itibaren 3 ay ve her halükarda satış tarihinden itibaren 2 yıl içinde Asliye Hukuk Mahkemesinde yasal önalım (şufa) davası açılabilir. Ancak cebri artırma ile yapılan satışlarda önalım hakkı kullanılamaz.",
+  },
+  {
+    q: "Ortaklığın giderilmesi satışında usulsüzlük yapılırsa ihale iptal edilebilir mi?",
+    a: "Evet. Satış memurluğunun yürüttüğü ihaleye ilişkin tebligat, kıymet takdiri veya elektronik artırma usullerinde aykırılık varsa, kural olarak ihale tarihinden itibaren 7 gün içinde yetkili Sulh Hukuk Mahkemesine şikayet yoluyla ihalenin feshi talep edilebilir.",
+  },
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Gayrimenkul Hukuku, Hisseli Tarım Arazileri ve İzale-i Şuyu",
+  description: pageDescription,
+  inLanguage: "tr-TR",
+  url: pageUrl,
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": pageUrl,
+  },
+  author: {
+    "@type": "Person",
+    name: CONTACT.lawyerName,
+    url: "https://mustafaturgut.av.tr/",
+  },
+  publisher: {
+    "@type": "LegalService",
+    name: CONTACT.officeName,
+    url: "https://mustafaturgut.av.tr/",
+    logo: {
+      "@type": "ImageObject",
+      url: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
+    },
+  },
+  datePublished: publishedDate,
+  dateModified: publishedDate,
+};
+
+const legalServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": "https://mustafaturgut.av.tr/#legalservice",
+  name: CONTACT.officeName,
+  url: pageUrl,
+  logo: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
+  image: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
+  description: pageDescription,
+  telephone: [CONTACT.landlineSchema, CONTACT.mobileSchema],
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Göcek" },
+    { "@type": "City", name: "Seydikemer" },
+    { "@type": "City", name: "Dalaman" },
+    { "@type": "City", name: "Ortaca" },
+    { "@type": "City", name: "Köyceğiz" },
+    { "@type": "City", name: "Menteşe" },
+    { "@type": "City", name: "Ula" },
+    { "@type": "City", name: "Yatağan" },
+    { "@type": "City", name: "Milas" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Datça" },
+    { "@type": "City", name: "Kavaklıdere" },
+    { "@type": "City", name: "İstanbul" },
+  ],
+  availableLanguage: ["Turkish", "English"],
+  serviceType: [
+    "Ortaklığın Giderilmesi (İzale-i Şuyu)",
+    "Hisseli Tarım Arazileri ve Taşınmaz Paylaşımı",
+    "Tapu İptal ve Tescil Davaları",
+    "Önalım (Şufa) ve Muhdesatın Aidiyeti Davaları",
+    "Ecrimisil ve Elatmanın Önlenmesi",
+  ],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: CONTACT.address.streetAddress,
+    addressLocality: CONTACT.address.locality,
+    addressRegion: CONTACT.address.region,
+    addressCountry: CONTACT.address.country,
+  },
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: CONTACT.mobileSchema,
+      contactType: "office",
+      availableLanguage: ["Turkish", "English"],
+      url: getWhatsAppLink(),
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "Telegram Contact",
+      availableLanguage: ["Turkish", "English"],
+      url: getTelegramLink(),
+    },
+  ],
+};
+
+const faqPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Ana Sayfa",
+      item: "https://mustafaturgut.av.tr/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Gayrimenkul ve İzale-i Şuyu",
+      item: pageUrl,
+    },
+  ],
+};
+
+const summaryTable = [
+  {
+    code: "TMK m. 698 / HUAK m. 18/B",
+    action: "Ortaklığın Giderilmesi (İzale-i Şuyu)",
+    period: "Zorunlu Arabuluculuk Önceliği",
+    court: "Taşınmazın Bulunduğu Yer Sulh Hukuk Mahkemesi (ör. Fethiye Sulh Hukuk Mahkemesi)",
+    docs: "Güncel tapu kaydı, veraset ilamı, arabuluculuk son tutanağı, çap ve imar durumu",
+  },
+  {
+    code: "TMK m. 732-734",
+    action: "Yasal Önalım (Şufa) Davası",
+    period: "3 Ay / 2 Yıl",
+    court: "Taşınmazın Bulunduğu Yer Asliye Hukuk Mahkemesi",
+    docs: "Tapu satış resmi senedi, noter ihtarnamesi, hisse ve satış bedeli kayıtları",
+  },
+  {
+    code: "TMK m. 684 / HMK",
+    action: "Muhdesatın Aidiyetinin Tespiti",
+    period: "İzale-i Şuyu Sürecinde",
+    court: "Asliye Hukuk Mahkemesi",
+    docs: "Yapı ruhsatı, fatura/harcama kayıtları, uydu/kadastro verileri, tanık anlatımları",
+  },
+  {
+    code: "TMK m. 683, 995",
+    action: "Elatmanın Önlenmesi ve Ecrimisil",
+    period: "Geriye Dönük 5 Yıl",
+    court: "Asliye Hukuk Mahkemesi",
+    docs: "Tapu kaydı, intifadan men ihtarnamesi, emsal kira/gelir tespiti verileri",
+  },
+];
+
+const relatedAreas = [
+  {
+    code: "02 / İCRA VE İHALE HUKUKU",
+    href: "/icra-ve-ihalenin-feshi/",
+    title: "İcra Takibi, Alacak Tahsilatı ve İhalenin Feshi",
+    desc: "Kıymet takdirine itiraz, UYAP e-Satış denetimi ve İİK m. 134 kapsamında ihalenin feshi süreçlerine ilişkin kapsamlı rehber.",
+  },
+  {
+    code: "03 / İŞ, KİRA VE TURİZM",
+    href: "/is-kira-ve-turizm-uyusmazliklari/",
+    title: "İş Hukuku, Kira, Tahliye ve Turizm Uyuşmazlıkları",
+    desc: "İşçilik alacakları, tahliye davaları, kira tespiti ve 7464 sayılı Kanun kapsamında sezonluk kiralama süreçleri.",
+  },
+];
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  lang="tr"
+  canonical={pageUrl}
+  ogType="article"
+  whatsappMessage={WHATSAPP_MESSAGES.gayrimenkul}
+  jsonLd={[articleSchema, legalServiceSchema, faqPageSchema, breadcrumbSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="İçerik yolu">
+        <a href="/">Ana Sayfa</a>
+        <span aria-hidden="true">/</span>
+        <span>Gayrimenkul ve İzale-i Şuyu</span>
+      </nav>
+
+      <div class="meta-strip">
+        <span>TMK &amp; 5403 SAYILI KANUN</span>
+        <span>MUĞLA ADLİYELERİ • İSTANBUL</span>
+        <span>HİSSELİ TAŞINMAZ VE TAPU HUKUKU</span>
+      </div>
+
+      <h1>Gayrimenkul Hukuku, Hisseli Tarım Arazileri ve İzale-i Şuyu</h1>
+      <p class="hero-lead">
+        Paylı ve elbirliği mülkiyetindeki taşınmazların paylaşımı, zorunlu arabuluculuk süreci,
+        hisseli tarla ve zeytinliklerde 5403 sayılı Kanun sınırlamaları ile tapu iptal-tescil ve
+        önalım davalarına ilişkin nesnel hukuki rehber.
+      </p>
+
+      <div class="jump-pills" aria-label="Sayfa içi hızlı erişim">
+        <a href="#dogrudan-ozet">Kısa Özet</a>
+        <a href="#izale-i-suyu">Ortaklığın Giderilmesi</a>
+        <a href="#tarim-arazileri">Hisseli Tarla ve 5403</a>
+        <a href="#tapu-davalari">Tapu, Şufa ve Ecrimisil</a>
+        <a href="#sureler">Süre, Mahkeme ve Belgeler</a>
+        <a href="#bolgesel-uygulama">Bölgesel Uygulama</a>
+        <a href="#sss">SSS</a>
+        <a href="#iletisim-kutusu">Doğrudan İletişim</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container layout-grid">
+    <article class="prose-col">
+      <section id="dogrudan-ozet" class="direct-answer" data-reveal>
+        <span class="eyebrow">DOĞRUDAN CEVAP / TEMEL ÇERÇEVE</span>
+        <p>
+          <strong>Ortaklığın giderilmesi (izale-i şuyu)</strong>, hisseli veya miras yoluyla
+          intikal etmiş bir taşınmazda paydaşlar arasında anlaşma sağlanamaması halinde mülkiyet
+          ortaklığını sona erdiren dava yoludur. <strong>1 Eylül 2023 itibarıyla dava açmadan önce
+          arabuluculuğa başvuru zorunludur</strong>; anlaşma sağlanamazsa görevli{" "}
+          <strong>Sulh Hukuk Mahkemesi</strong> taşınmazın aynen taksimine, bölünmesi mümkün
+          değilse UYAP e-Satış üzerinden satılarak bedelinin paydaşlara hisseleri oranında
+          ödenmesine karar verir.
+        </p>
+      </section>
+
+      <section id="izale-i-suyu" class="content-block" data-reveal>
+        <span class="eyebrow">01 / ORTAKLIĞIN GİDERİLMESİ USULÜ</span>
+        <h2>İzale-i Şuyu Davası ve Zorunlu Arabuluculuk Süreci</h2>
+        <p>
+          Türk Medeni Kanunu (TMK) m. 698 uyarınca paydaşlardan her biri, hukuki bir işlemle veya
+          taşınmazın sürekli bir amaca özgülenmesi nedeniyle ortaklığı sürdürme yükümlülüğü
+          bulunmadıkça paylaşma isteyebilir. Özellikle çok mirasçılı tarla, arsa ve konutlarda
+          fiili kullanım uyuşmazlıkları bu dava yoluyla çözüme kavuşturulur.
+        </p>
+
+        <div class="process-steps">
+          <div class="step">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Zorunlu Arabuluculuk Aşaması (HUAK m. 18/B)</h3>
+              <p>
+                Dava açılmadan önce taşınmazın bulunduğu yer arabuluculuk bürosuna başvurulur.
+                Paydaşların satışa gidilmeden rızai taksim, hisse devri veya takas yoluyla
+                anlaşması halinde satış masraf ve değer kayıpları önlenebilir.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Taraf Teşkili, Keşif ve Bilirkişi İncelemesi</h3>
+              <p>
+                Dava tüm tapu maliklerine ve ölü paydaşların mirasçılarına yöneltilir. Sulh Hukuk
+                Mahkemesi keşif yaparak imar durumu, taşınmazın bölünüp bölünemeyeceği (aynen
+                taksim) ve rayiç değeri hakkında teknik bilirkişi raporu alır.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <div>
+              <h3>Satış Memurluğu ve UYAP e-Satış Aşaması</h3>
+              <p>
+                Satış suretiyle ortaklığın giderilmesi kararı kesinleştiğinde dosya satış memurluğuna
+                intikal eder. Kıymet takdirine itiraz ve olası ihale usulsüzlüklerinin denetimi için{" "}
+                <a href="/icra-ve-ihalenin-feshi/" class="inline-link">
+                  İcra Hukuku ve İhalenin Feshi
+                </a>{" "}
+                rehberimizdeki süre ve itiraz kuralları uygulanır.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tarim-arazileri" class="content-block" data-reveal>
+        <span class="eyebrow">02 / TARIM ARAZİLERİ VE MUHDESAT</span>
+        <h2>Hisseli Tarım Arazileri, 5403 Sayılı Kanun ve Muhdesatın Aidiyeti</h2>
+        <p>
+          Tarım niteliğindeki hisseli arazilerde <strong>5403 sayılı Toprak Koruma ve Arazi
+          Kullanımı Kanunu</strong> belirleyici kısıtlamalar getirir. Mutlak tarım arazileri, dikili
+          tarım arazileri (zeytinlik, narenciye bahçesi) ve örtü altı tarım arazileri belirlenen
+          asgari tarımsal arazi büyüklüğünün altında ifraz edilemez; bu nedenle aynen taksim çoğu
+          dosyada hukuken mümkün olmamaktadır.
+        </p>
+
+        <div class="cards-2col">
+          <div class="info-card">
+            <h3>Aynen Taksim ve Kat Mülkiyetine Geçiş</h3>
+            <p>
+              Üzerinde birden fazla bağımsız bölüm bulunan binalarda imar mevzuatı ve proje
+              elveriyorsa, satış yerine <strong>kat mülkiyeti kurularak</strong> ortaklığın
+              giderilmesi talep edilebilir.
+            </p>
+          </div>
+          <div class="info-card">
+            <h3>Muhdesatın Aidiyeti Davası</h3>
+            <p>
+              Hisseli arsa veya tarla üzerindeki ev, sera, su kuyusu ya da ağaçlar belirli bir
+              paydaşça meydana getirilmişse, satış bedelinin adil dağıtımı için{" "}
+              <strong>Asliye Hukuk Mahkemesinde</strong> muhdesatın aidiyetinin tespiti gerekir.
+            </p>
+          </div>
+        </div>
+
+        <!-- [DOĞRULANACAK: 5403 sayılı Kanun kapsamında Muğla ilçelerine özgü güncel yeter gelirli tarımsal arazi büyüklüğü cetveli] -->
+        <aside class="legal-callout" aria-label="Satışta paydaşlar arası artırma uyarısı">
+          <strong>Yalnızca Paydaşlar Arasında Satış İstisnası:</strong> TMK m. 699/3 gereğince
+          bütün paydaşların açık rızası bulunması halinde artırmanın yalnızca paydaşlar arasında
+          yapılmasına karar verilebilir; aksi halde satış herkese açık biçimde yürütülür.
+        </aside>
+
+        <!-- [AVUKAT NOTU: Buraya sahadan 2-3 cümlelik somut usul/uygulama uyarısı eklenecek] -->
+      </section>
+
+      <section id="tapu-davalari" class="content-block" data-reveal>
+        <span class="eyebrow">03 / TAPU VE MÜLKİYET UYUŞMAZLIKLARI</span>
+        <h2>Tapu İptal-Tescil, Yasal Önalım (Şufa) ve Ecrimisil Davaları</h2>
+        <p>
+          Hisseli taşınmazlarda yalnızca ortaklığın sona erdirilmesi değil, mülkiyet hakkını
+          koruyan tamamlayıcı davalar da sıkça gündeme gelir:
+        </p>
+
+        <div class="grounds-grid">
+          <div class="ground-item">
+            <span class="ground-tag">TAPU İPTAL VE TESCİL</span>
+            <p>
+              Muris muvazaası (mirastan mal kaçırma), vekalet görevinin kötüye kullanılması,
+              ehliyetsizlik veya yolsuz tescil sebeplerine dayalı olarak Asliye Hukuk Mahkemesinde
+              açılan mülkiyet davalarıdır.
+            </p>
+          </div>
+          <div class="ground-item">
+            <span class="ground-tag">YASAL ÖNALIM (ŞUFA)</span>
+            <p>
+              Paylı mülkiyette bir paydaşın hissesini üçüncü kişiye satması halinde diğer
+              paydaşların, noter bildiriminden itibaren <strong>3 ay</strong> ve her halde satıştan{" "}
+              <strong>2 yıl</strong> içinde kullanabileceği öncelikli alım hakkıdır.
+            </p>
+          </div>
+          <div class="ground-item">
+            <span class="ground-tag">ELATMANIN ÖNLENMESİ</span>
+            <p>
+              Taşınmaza haksız olarak müdahale eden üçüncü kişilere veya diğer paydaşların kullanım
+              hakkını engelleyen ortağa karşı açılan müdahalenin men'i davasıdır.
+            </p>
+          </div>
+          <div class="ground-item">
+            <span class="ground-tag">ECRİMİSİL (HAKSIZ İŞGAL)</span>
+            <p>
+              Taşınmazı tek başına kullanan paydaştan (kural olarak intifadan men koşuluyla) veya
+              haksız işgalciden geriye dönük <strong>5 yıl</strong> için talep edilebilen işgal
+              tazminatıdır.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sureler" class="content-block" data-reveal>
+        <span class="eyebrow">04 / SÜRE, GÖREVLİ MAHKEME VE BELGELER</span>
+        <h2>Özet Tablo: Gayrimenkul Davalarında Süre, Merci ve Gerekli Belgeler</h2>
+        <p>
+          Taşınmaz davalarında kesin yetki kuralı (HMK m. 12) gereğince davalar taşınmazın bulunduğu
+          yer mahkemesinde açılır. Temel başvuru parametreleri aşağıda özetlenmiştir.
+        </p>
+
+        <div class="table-wrap" role="region" aria-label="Gayrimenkul davaları özet tablosu">
+          <table class="deadline-table">
+            <thead>
+              <tr>
+                <th>Dava / Dayanak</th>
+                <th>Süre / Dava Şartı</th>
+                <th>Görevli Mahkeme</th>
+                <th>Gerekli Belgeler</th>
+              </tr>
+            </thead>
+            <tbody>
+              {summaryTable.map((row) => (
+                <tr>
+                  <td>
+                    <span class="mono">{row.code}</span>
+                    <strong class="row-title">{row.action}</strong>
+                  </td>
+                  <td><span class="badge-period">{row.period}</span></td>
+                  <td>{row.court}</td>
+                  <td>{row.docs}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="bolgesel-uygulama" class="content-block" data-reveal>
+        <span class="eyebrow">05 / GÖREVLİ MAHKEMELER VE BÖLGESEL UYGULAMA</span>
+        <h2>Muğla İlçeleri ve İstanbul Adliyelerinde Taşınmaz Uygulamaları</h2>
+        <p>
+          <strong>Fethiye Sulh Hukuk Mahkemesi</strong> ve <strong>Fethiye Asliye Hukuk
+          Mahkemeleri</strong> ile Seydikemer, Göcek, Dalaman, Ortaca ve Köyceğiz çevresindeki
+          dosyalarda çok hissedarlı tarım arazileri, zeytinlikler, 2/B ve kadastro kaynaklı sınır
+          uyuşmazlıkları sıkça görülmektedir. <strong>Bodrum, Marmaris, Milas, Datça ve Menteşe</strong>{" "}
+          yargı çevrelerinde ise yazlık siteler, imar uygulamaları, muhdesat tespitleri ve yüksek
+          değerli konutların ortaklığın giderilmesi satışları ön plana çıkmaktadır.
+        </p>
+        <p>
+          <a href="/" class="inline-link">Av. Mustafa Turgut Hukuk Bürosu</a>, Bakırköy/İstanbul
+          merkezli tapu ve gayrimenkul davaları ile Muğla genelindeki taşınmaz uyuşmazlıklarını
+          UYAP ve yerinde keşif takibiyle birlikte yürütmektedir. Taşınmazların kiralanması ve
+          tahliye uyuşmazlıkları için{" "}
+          <a href="/is-kira-ve-turizm-uyusmazliklari/" class="inline-link">
+            İş Hukuku, Kira ve Turizm Uyuşmazlıkları
+          </a>{" "}
+          sayfasını, büroya ulaşmak için <a href="/iletisim/" class="inline-link">İletişim</a>{" "}
+          sayfasını inceleyebilirsiniz.
+        </p>
+      </section>
+
+      <section id="sss" class="content-block" data-reveal>
+        <span class="eyebrow">06 / KISA SORU-CEVAP</span>
+        <h2>Sıkça Sorulan Sorular</h2>
+        <div class="faq-list">
+          {faqs.map((item, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary>
+                <span>{item.q}</span>
+                <svg class="faq-chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                  <path d="M5 7.5L10 12.5L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </summary>
+              <div class="faq-body">
+                <p>{item.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+
+        <p class="legal-disclaimer-line">
+          Bu içerik genel bilgilendirme amaçlıdır; her somut olay kendi belgeleri ve süreleri
+          çerçevesinde değerlendirilmelidir.
+        </p>
+      </section>
+    </article>
+
+    <aside class="side-col" aria-label="Sayfa özeti ve hızlı bilgi">
+      <div class="side-sticky">
+        <div class="side-card">
+          <span class="side-eyebrow">İÇİNDEKİLER</span>
+          <ul class="toc-list">
+            <li><a href="#dogrudan-ozet">Doğrudan Cevap / Özet</a></li>
+            <li><a href="#izale-i-suyu">Ortaklığın Giderilmesi</a></li>
+            <li><a href="#tarim-arazileri">Hisseli Tarla ve 5403</a></li>
+            <li><a href="#tapu-davalari">Tapu, Şufa ve Ecrimisil</a></li>
+            <li><a href="#sureler">Süre, Mahkeme ve Belgeler</a></li>
+            <li><a href="#bolgesel-uygulama">Bölgesel Uygulama</a></li>
+            <li><a href="#sss">Sıkça Sorulan Sorular</a></li>
+            <li><a href="#iletisim-kutusu">Doğrudan İletişim</a></li>
+          </ul>
+        </div>
+
+        <div class="side-card side-blue">
+          <span class="side-eyebrow light">TEMEL USUL HATIRLATMASI</span>
+          <div class="metric-row">
+            <strong>Arabuluculuk</strong>
+            <span>İzale-i şuyu öncesi zorunlu dava şartı</span>
+          </div>
+          <div class="metric-row">
+            <strong>3 Ay / 2 Yıl</strong>
+            <span>Yasal önalım (şufa) hak düşürücü süreleri</span>
+          </div>
+          <div class="metric-row">
+            <strong>Kesin Yetki</strong>
+            <span>Taşınmazın bulunduğu yer mahkemesi</span>
+          </div>
+          <p class="side-note">
+            Tapu kaydı, çap, imar durumu ve mirasçılık belgesi dosya stratejisinin temelini oluşturur.
+          </p>
+        </div>
+
+        <div class="side-card">
+          <span class="side-eyebrow">DOĞRUDAN İLETİŞİM</span>
+          <p class="side-text">
+            Hisseli tarla, ortaklığın giderilmesi veya tapu uyuşmazlıklarınızla ilgili bilgi almak
+            için doğrudan ulaşabilirsiniz.
+          </p>
+          <a href="/iletisim/" class="side-link">İletişim ve Avukata Sor →</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <ContactCta lang="tr" whatsappMessage={WHATSAPP_MESSAGES.gayrimenkul} />
+
+  <section class="container section-gap" data-reveal>
+    <div class="related-head">
+      <span class="eyebrow">SİTE İÇİ BAĞLANTILAR</span>
+      <h2>Diğer Odak Çalışma Alanları</h2>
+    </div>
+    <div class="related-grid">
+      {relatedAreas.map((area) => (
+        <a href={area.href} class="related-card">
+          <span class="code">{area.code}</span>
+          <h3>{area.title}</h3>
+          <p>{area.desc}</p>
+          <span class="card-arrow">Rehberi İncele →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+  .page-hero {
+    padding: 4rem 0 3.4rem;
+    background:
+      radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.12), transparent 45%),
+      linear-gradient(135deg, #0c235c 0%, #14378a 100%);
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .breadcrumb { display: flex; align-items: center; gap: 0.55rem; font-size: 0.84rem; color: #c2d4f8; margin-bottom: 1.15rem; }
+  .breadcrumb a { color: #ffffff; text-decoration: none; font-weight: 600; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .meta-strip { display: flex; gap: 1.15rem; flex-wrap: wrap; font-size: 0.74rem; font-weight: 700; color: #bdd3ff; letter-spacing: 0.08em; margin-bottom: 1rem; }
+  .page-hero h1 { font-family: "Georgia", "Times New Roman", serif; font-size: clamp(2rem, 4.2vw, 3.15rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.015em; max-width: 24ch; margin: 0 0 1.15rem; color: #ffffff; }
+  .hero-lead { max-width: 68ch; font-size: 1.04rem; line-height: 1.72; color: #e2ebfc; margin: 0 0 1.9rem; }
+  .jump-pills { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .jump-pills a { padding: 0.45rem 0.92rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.08); color: #ffffff; font-size: 0.83rem; font-weight: 500; text-decoration: none; transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+  .jump-pills a:hover { background: #ffffff; color: var(--blue-dark); border-color: #ffffff; transform: translateY(-1px); }
+  .layout-grid { display: grid; grid-template-columns: minmax(0, 1fr) 305px; gap: 3rem; padding-top: 3.4rem; align-items: start; }
+  .direct-answer { background: #ffffff; border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: 10px; padding: 1.45rem 1.6rem; margin-bottom: 2.6rem; box-shadow: 0 8px 24px rgba(20, 55, 138, 0.05); scroll-margin-top: 5.8rem; }
+  .direct-answer p { margin: 0; font-size: 1rem; line-height: 1.72; color: #1a2538; }
+  .content-block { padding-bottom: 2.75rem; margin-bottom: 2.75rem; border-bottom: 1px solid var(--line); scroll-margin-top: 5.8rem; }
+  .content-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .eyebrow { display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 0.45rem; }
+  .prose-col h2 { font-family: "Georgia", "Times New Roman", serif; font-size: clamp(1.5rem, 2.5vw, 1.92rem); line-height: 1.26; margin: 0 0 1.05rem; color: var(--blue-dark); }
+  .prose-col h3 { font-family: "Georgia", "Times New Roman", serif; font-size: 1.16rem; line-height: 1.35; margin: 1.55rem 0 0.6rem; color: var(--ink); }
+  .prose-col p { margin: 0 0 1.05rem; color: #2c384b; max-width: 68ch; }
+  .inline-link { color: var(--blue); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(20, 55, 138, 0.35); text-underline-offset: 3px; }
+  .inline-link:hover { color: var(--blue-dark); text-decoration-color: var(--blue-dark); }
+  .cards-2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin: 1.4rem 0 1.6rem; }
+  .info-card { background: #ffffff; border: 1px solid var(--line); border-top: 3px solid var(--blue); border-radius: 10px; padding: 1.35rem 1.4rem; box-shadow: 0 6px 18px rgba(20, 55, 138, 0.04); }
+  .info-card h3 { margin-top: 0; font-size: 1.06rem; color: var(--blue-dark); }
+  .info-card p { margin: 0; font-size: 0.94rem; }
+  .process-steps { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.4rem; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 1rem; align-items: start; background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.35rem; }
+  .step-num { width: 44px; height: 44px; border-radius: 8px; background: var(--blue); color: #ffffff; font-size: 0.88rem; font-weight: 700; display: grid; place-items: center; }
+  .step h3 { margin: 0 0 0.35rem; font-size: 1.05rem; color: var(--blue-dark); }
+  .step p { margin: 0; font-size: 0.94rem; }
+  .grounds-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 1.4rem; }
+  .ground-item { background: var(--blue-tint); border: 1px solid var(--line); border-radius: 10px; padding: 1.15rem 1.25rem; }
+  .ground-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--blue); background: rgba(20, 55, 138, 0.1); padding: 0.22rem 0.55rem; border-radius: 4px; margin-bottom: 0.6rem; }
+  .ground-item p { margin: 0; font-size: 0.92rem; }
+  .legal-callout { margin-top: 1.4rem; padding: 1.2rem 1.35rem; border-radius: 10px; background: var(--blue-soft); border: 1px solid #c9d9f5; border-left: 4px solid var(--blue); color: #1f2b3f; font-size: 0.94rem; line-height: 1.65; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #ffffff; margin-top: 1.25rem; }
+  .deadline-table { width: 100%; border-collapse: collapse; font-size: 0.89rem; min-width: 600px; }
+  .deadline-table th { text-align: left; padding: 0.9rem 0.95rem; background: var(--blue); color: #ffffff; font-weight: 600; font-size: 0.81rem; letter-spacing: 0.02em; }
+  .deadline-table td { padding: 0.95rem; border-top: 1px solid var(--line); vertical-align: top; color: #2c384b; }
+  .deadline-table tr:hover td { background: var(--blue-tint); }
+  .mono { display: block; font-size: 0.74rem; font-weight: 700; color: var(--blue); margin-bottom: 0.2rem; }
+  .row-title { display: block; color: var(--ink); }
+  .badge-period { display: inline-block; padding: 0.22rem 0.65rem; border-radius: 999px; background: var(--blue-soft); color: var(--blue-dark); font-weight: 700; font-size: 0.8rem; white-space: nowrap; }
+  .faq-list { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.2rem; }
+  .faq-item { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  .faq-item[open] { border-color: var(--blue); box-shadow: 0 8px 22px rgba(20, 55, 138, 0.06); }
+  .faq-item summary { list-style: none; cursor: pointer; padding: 1.1rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-weight: 600; color: var(--blue-dark); font-size: 0.98rem; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-chevron { flex-shrink: 0; color: var(--blue); transition: transform 0.22s ease; }
+  .faq-item[open] .faq-chevron { transform: rotate(180deg); }
+  .faq-body { padding: 0 1.25rem 1.15rem; border-top: 1px solid #edf2fa; }
+  .faq-body p { margin: 0.85rem 0 0; font-size: 0.94rem; color: #364357; }
+  .legal-disclaimer-line { margin-top: 1.85rem !important; padding-top: 1.1rem; border-top: 1px solid var(--line); font-size: 0.86rem; font-style: italic; color: #536175 !important; }
+  .side-sticky { position: sticky; top: 5.8rem; display: flex; flex-direction: column; gap: 1.15rem; }
+  .side-card { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 1.35rem; }
+  .side-blue { background: linear-gradient(160deg, #0c235c 0%, #14378a 100%); border-color: var(--blue); color: #ffffff; }
+  .side-eyebrow { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: var(--blue); margin-bottom: 0.85rem; }
+  .side-eyebrow.light { color: #c2d6ff; }
+  .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+  .toc-list a { color: #324056; text-decoration: none; font-size: 0.89rem; display: block; padding: 0.22rem 0 0.22rem 0.7rem; border-left: 2px solid transparent; transition: border-color 0.2s ease, color 0.2s ease; }
+  .toc-list a:hover { color: var(--blue); border-left-color: var(--blue); }
+  .metric-row { display: flex; flex-direction: column; padding: 0.65rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+  .metric-row:last-of-type { border-bottom: none; }
+  .metric-row strong { font-family: "Georgia", serif; font-size: 1.18rem; color: #ffffff; }
+  .metric-row span { font-size: 0.83rem; color: #d6e3fc; }
+  .side-note { margin: 0.75rem 0 0; font-size: 0.78rem; color: #bfd4ff; line-height: 1.5; }
+  .side-text { margin: 0 0 0.9rem; font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+  .side-link { display: inline-block; font-size: 0.87rem; font-weight: 700; color: var(--blue); text-decoration: none; }
+  .side-link:hover { text-decoration: underline; }
+  .section-gap { margin-top: 3.4rem; }
+  .related-head h2 { font-family: "Georgia", serif; font-size: 1.75rem; margin: 0.25rem 0 1.4rem; color: var(--blue-dark); }
+  .related-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .related-card { display: flex; flex-direction: column; padding: 1.7rem; border-radius: 10px; background: #ffffff; color: var(--ink); text-decoration: none; border: 1px solid var(--line); border-top: 3px solid var(--blue); box-shadow: 0 6px 20px rgba(20, 55, 138, 0.04); transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease; }
+  .related-card:hover { transform: translateY(-3px); border-color: var(--blue); box-shadow: 0 14px 30px rgba(20, 55, 138, 0.11); }
+  .code { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; color: var(--blue); }
+  .related-card h3 { font-family: "Georgia", serif; font-size: 1.2rem; margin: 0.65rem 0 0.55rem; color: var(--blue-dark); }
+  .related-card p { margin: 0 0 1.15rem; color: var(--muted); font-size: 0.93rem; flex-grow: 1; }
+  .card-arrow { font-size: 0.87rem; font-weight: 700; color: var(--blue); }
+  @media (max-width: 960px) {
+    .layout-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+    .side-sticky { position: static; }
+  }
+  @media (max-width: 680px) {
+    .page-hero { padding: 3.1rem 0 2.5rem; }
+    .cards-2col, .grounds-grid, .related-grid { grid-template-columns: 1fr; }
+  }
+</style>

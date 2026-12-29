@@ -1,110 +1,444 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ContactCta from "../components/ContactCta.astro";
+import { CONTACT, WHATSAPP_MESSAGES } from "../config/contact";
+
+const siteUrl = "https://mustafaturgut.av.tr/";
+const pageTitle = "Muğla ve İstanbul Hukuk Bürosu | Av. Mustafa Turgut";
+const pageDescription =
+  "Av. Mustafa Turgut Hukuk Bürosu; Fethiye, Bodrum, Marmaris ve Muğla geneli ile İstanbul adliyelerinde taşınmaz, icra, ihalenin feshi ve kira hukuku.";
 
 const areas = [
   {
-    code: "01 / PROPERTY & PARTITION",
-    title: "Gayrimenkul, Tarla ve İzale-i Şuyu",
-    desc: "Hisseli taşınmaz, tarım arazisi, tapu uyuşmazlıkları ve ortaklığın giderilmesi süreçleri.",
+    code: "01 / TAŞINMAZ VE ORTAKLIK",
+    href: "/gayrimenkul-ve-izale-i-suyu/",
+    title: "Gayrimenkul, Hisseli Tarla ve İzale-i Şuyu",
+    desc: "Hisseli taşınmazlar, tarım arazileri, tapu iptal ve tescil davaları ile Sulh Hukuk Mahkemelerinde yürütülen ortaklığın giderilmesi süreçleri.",
   },
   {
-    code: "02 / ENFORCEMENT & AUCTION",
-    title: "İcra Dosyaları, Tahsilat ve İhalenin Feshi",
-    desc: "Alacak takibi, haciz/tahsilat stratejileri, kıymet takdiri itirazları ve ihale feshi incelemeleri.",
+    code: "02 / İCRA VE İHALE HUKUKU",
+    href: "/icra-ve-ihalenin-feshi/",
+    title: "İcra Takibi, Alacak Tahsilatı ve İhalenin Feshi",
+    desc: "İlamsız ve ilamlı icra takipleri, kıymet takdirine itiraz, UYAP e-Satış denetimi ve İİK m. 134 kapsamında ihalenin feshi başvuruları.",
   },
   {
-    code: "03 / LABOR & RENTAL",
-    title: "İş Hukuku, Kira ve Turizm Uyuşmazlıkları",
-    desc: "İşçilik alacakları, tahliye, sezonluk kiralamalar ve yabancı mülk sahipleri yazışmaları.",
+    code: "03 / İŞ, KİRA VE TURİZM",
+    href: "/is-kira-ve-turizm-uyusmazliklari/",
+    title: "İş Hukuku, Kira, Tahliye ve Turizm Uyuşmazlıkları",
+    desc: "İşçilik alacakları, kiralanan taşınmazların tahliyesi, sezonluk kiralama sözleşmeleri ve turizm sektörüne özgü hukuki uyuşmazlıklar.",
   },
 ];
+
+const regionalCourts = [
+  {
+    region: "Fethiye, Göcek, Seydikemer ve Dalaman Hattı",
+    detail:
+      "Fethiye İcra Dairesi, Fethiye Sulh Hukuk Mahkemesi ve Fethiye Asliye Hukuk Mahkemeleri nezdinde özellikle hisseli tarım arazileri, ortaklığın giderilmesi (izale-i şuyu) satışları, kira tahliyesi ve kıymet takdiri itirazları yoğunluk göstermektedir.",
+  },
+  {
+    region: "Bodrum, Marmaris, Milas, Datça ve Menteşe Çevresi",
+    detail:
+      "Muğla İş Mahkemeleri ile Bodrum, Marmaris, Milas, Ortaca, Köyceğiz, Datça, Ula, Yatağan ve Kavaklıdere yargı çevrelerinde turizm/otel işçilik alacakları, sezonluk kira sözleşmeleri ve ipoteğin paraya çevrilmesi takipleri öne çıkmaktadır.",
+  },
+  {
+    region: "Bakırköy / İstanbul Merkez ve UYAP Eşgüdümü",
+    detail:
+      "Bakırköy merkezli büromuz üzerinden İstanbul adliyelerindeki ticari ve bireysel dava/icra dosyaları yürütülmekte; Nisan 2027 itibarıyla Fethiye fiziki ofis yapılanmasıyla Muğla bölgesindeki yerinde duruşma ve keşif takibi genişletilmektedir.",
+  },
+];
+
+const legalServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": "https://mustafaturgut.av.tr/#legalservice",
+  name: CONTACT.officeName,
+  url: siteUrl,
+  logo: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
+  image: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
+  description: pageDescription,
+  telephone: [CONTACT.landlineSchema, CONTACT.mobileSchema],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: CONTACT.address.streetAddress,
+    addressLocality: CONTACT.address.locality,
+    addressRegion: CONTACT.address.region,
+    addressCountry: CONTACT.address.country,
+  },
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Göcek" },
+    { "@type": "City", name: "Seydikemer" },
+    { "@type": "City", name: "Dalaman" },
+    { "@type": "City", name: "Ortaca" },
+    { "@type": "City", name: "Köyceğiz" },
+    { "@type": "City", name: "Menteşe" },
+    { "@type": "City", name: "Ula" },
+    { "@type": "City", name: "Yatağan" },
+    { "@type": "City", name: "Milas" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Datça" },
+    { "@type": "City", name: "Kavaklıdere" },
+    { "@type": "City", name: "İstanbul" },
+  ],
+  availableLanguage: ["Turkish", "English"],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: CONTACT.mobileSchema,
+      contactType: "office",
+      availableLanguage: ["Turkish", "English"],
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: CONTACT.landlineSchema,
+      contactType: "office",
+      availableLanguage: ["Turkish"],
+    },
+  ],
+};
 ---
 
-<Layout title="Ana Sayfa" lang="tr">
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  lang="tr"
+  canonical={siteUrl}
+  alternateTr="https://mustafaturgut.av.tr/"
+  alternateEn="https://mustafaturgut.av.tr/en/"
+  whatsappMessage={WHATSAPP_MESSAGES.home}
+  jsonLd={legalServiceSchema}
+>
   <section class="hero">
-    <div class="container">
-      <div class="meta-bar">
-        <span>IST 41.0082° N, 28.9784° E</span>
-        <span>FETHIYE 36.6213° N, 29.1164° E</span>
-        <span>ASTRO + EDGE</span>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">AV. MUSTAFA TURGUT HUKUK BÜROSU</span>
+        <h1>Bölgede Etkin ve Çözüm Odaklı Çalışan Hukuk Bürosu</h1>
+        <p class="lead">
+          Bakırköy/İstanbul merkezli büromuz ve Nisan 2027 itibarıyla faaliyete geçecek Fethiye
+          ofis yapılanmamızla; Muğla ilinin tüm ilçelerinde ve İstanbul genelinde taşınmaz, icra ve
+          ihalenin feshi, kira tahliyesi ile iş hukuku alanlarında hukuki danışmanlık ve dava
+          takibi yürütüyoruz.
+        </p>
+        <div class="actions">
+          <a href="/icra-ve-ihalenin-feshi/" class="btn-primary">İcra ve İhalenin Feshi Rehberi</a>
+          <a href="/iletisim/" class="btn-outline">Avukata Sor</a>
+        </div>
       </div>
-      <h1>Turgut Avukatlık Bürosu</h1>
-      <p class="lead">
-        İstanbul merkezli, Nisan 2027 itibarıyla Fethiye odağını genişleten hukuk pratiği;
-        dosya analizi, müzakere ve çok dilli ilk temas altyapısı.
-      </p>
-      <div class="actions">
-        <a href="/uzmanlik-alanlari/" class="btn-primary">Çalışma Alanları</a>
-        <a href="/iletisim/" class="btn-ghost">Ön Değerlendirme</a>
-      </div>
+
+      <aside class="hero-panel" aria-label="Büro genel çerçevesi">
+        <div class="panel-head">
+          <img
+            src="/images/logo-amblem.png"
+            alt="Av. Mustafa Turgut Hukuk Bürosu Amblemi"
+            width="44"
+            height="44"
+            decoding="async"
+          />
+          <div>
+            <strong>Hukuki Danışmanlık ve Dava Takibi</strong>
+            <span>Yüz Yüze ve UYAP Tabanlı Süreç Yönetimi</span>
+          </div>
+        </div>
+        <ul class="panel-list">
+          <li>
+            <strong>Yargı Çevresi:</strong> Muğla genelindeki adliyeler (Fethiye, Bodrum, Marmaris,
+            Milas, Ortaca, Dalaman, Menteşe, Datça) ve İstanbul adliyeleri.
+          </li>
+          <li>
+            <strong>Usul Disiplini:</strong> Hak düşürücü sürelerin, tebligat kayıtlarının ve UYAP
+            dosya evrakının sistematik denetimi.
+          </li>
+          <li>
+            <strong>Uzaktan Süreç Takibi:</strong> Şehir dışından veya yurt dışından yürütülen
+            tapu, icra ve dava dosyalarında doğrudan iletişim ve düzenli bilgilendirme.
+          </li>
+        </ul>
+      </aside>
     </div>
   </section>
 
-  <section class="areas container">
+  <section class="section container">
     <div class="section-head">
-      <span class="eyebrow">MODÜLER PRATİK</span>
-      <h2>Odak Başlıkları</h2>
+      <span class="eyebrow">ÇALIŞMA ALANLARI</span>
+      <h2>Öncelikli Hukuk Dalları ve Bilgilendirme Rehberleri</h2>
+      <p class="section-sub">
+        Her somut uyuşmazlık kendi belgeleri, görevli mahkemesi ve kanuni süreleri çerçevesinde
+        incelenir. Aşağıdaki çalışma başlıklarından güncel bilgilendirme sayfalarına ulaşabilirsiniz.
+      </p>
     </div>
-    <div class="bento">
+
+    <div class="areas-grid">
       {areas.map((item, i) => (
-        <article class="bento-card" data-reveal style={`--delay:${i * 75}ms`}>
+        <a href={item.href} class="area-card" data-reveal style={`--delay:${i * 70}ms`}>
           <span class="code">{item.code}</span>
           <h3>{item.title}</h3>
           <p>{item.desc}</p>
-        </article>
+          <span class="card-link">Rehberi İncele →</span>
+        </a>
       ))}
     </div>
   </section>
+
+  <section class="region-band">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">YEREL YARGI ÇEVRESİ VE UYGULAMA</span>
+        <h2>Muğla İlçeleri ve İstanbul Adliyelerinde Hukuki Süreçler</h2>
+      </div>
+      <div class="region-grid">
+        {regionalCourts.map((item, i) => (
+          <article class="region-card" data-reveal style={`--delay:${i * 70}ms`}>
+            <h3>{item.region}</h3>
+            <p>{item.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactCta lang="tr" whatsappMessage={WHATSAPP_MESSAGES.home} />
 </Layout>
 
-<script>
-  document.querySelectorAll<HTMLElement>(".bento-card").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
-    });
-  });
-</script>
-
 <style>
-  .container { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Hero */
   .hero {
-    padding: 5.5rem 0 4rem;
+    padding: 4.5rem 0 4rem;
     background:
-      radial-gradient(circle at 80% 15%, rgba(184, 146, 74, 0.14), transparent 45%),
-      linear-gradient(180deg, #0b0f17 0%, #121926 100%);
-    color: #f4f2ec;
-    border-bottom: 1px solid rgba(184, 146, 74, 0.22);
+      radial-gradient(circle at 92% 14%, rgba(20, 55, 138, 0.09), transparent 44%),
+      linear-gradient(180deg, #eef3fb 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--line);
   }
-  .meta-bar {
-    display: flex; gap: 1.25rem; flex-wrap: wrap;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.78rem; color: #c5a059; letter-spacing: 0.06em; margin-bottom: 1.5rem;
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.9fr);
+    gap: 2.5rem;
+    align-items: center;
   }
-  h1 { font-family: "Georgia", serif; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.08; margin: 0 0 1.25rem; }
-  .lead { max-width: 62ch; color: #c7ced9; font-size: 1.08rem; margin: 0 0 2.2rem; }
-  .actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-  .btn-primary, .btn-ghost {
-    padding: 0.85rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.92rem;
-    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    background: rgba(20, 55, 138, 0.08);
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
   }
-  .btn-primary { background: #c5a059; color: #0b0f17; }
-  .btn-ghost { border: 1px solid rgba(244, 242, 236, 0.28); color: #f4f2ec; }
-  .btn-primary:hover, .btn-ghost:hover { transform: translateY(-2px); }
-  .areas { padding: 4.5rem 1.5rem 2rem; }
-  .eyebrow { font-family: ui-monospace, monospace; font-size: 0.78rem; color: #9c7a3c; letter-spacing: 0.12em; }
-  .section-head h2 { font-family: "Georgia", serif; font-size: 2rem; margin: 0.4rem 0 2rem; }
-  .bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.15rem; }
-  .bento-card {
-    position: relative; overflow: hidden; padding: 1.6rem; border-radius: 12px;
-    background: #111622; color: #eef1f6; border: 1px solid rgba(255, 255, 255, 0.09);
+  h1 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    line-height: 1.15;
+    color: var(--blue-dark);
+    margin: 0 0 1.15rem;
+    letter-spacing: -0.015em;
   }
-  .bento-card::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(197, 160, 89, 0.16), transparent 65%);
+  .lead {
+    max-width: 60ch;
+    color: var(--muted);
+    font-size: 1.04rem;
+    line-height: 1.72;
+    margin: 0 0 2rem;
   }
-  .code { font-family: ui-monospace, monospace; font-size: 0.74rem; color: #c5a059; }
-  .bento-card h3 { margin: 0.65rem 0 0.5rem; font-size: 1.12rem; }
-  .bento-card p { margin: 0; color: #b5becc; font-size: 0.93rem; }
+  .actions {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary,
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.82rem 1.35rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: #ffffff;
+  }
+  .btn-primary:hover {
+    background: var(--blue-dark);
+    transform: translateY(-1px);
+  }
+  .btn-outline {
+    background: #ffffff;
+    border: 1.5px solid var(--blue);
+    color: var(--blue);
+  }
+  .btn-outline:hover {
+    background: var(--blue-soft);
+    transform: translateY(-1px);
+  }
+
+  /* Hero Side Panel */
+  .hero-panel {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 1.6rem;
+    box-shadow: 0 14px 36px rgba(20, 55, 138, 0.08);
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .panel-head strong {
+    display: block;
+    font-size: 0.98rem;
+    color: var(--blue-dark);
+  }
+  .panel-head span {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .panel-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .panel-list li {
+    font-size: 0.89rem;
+    color: #324056;
+    line-height: 1.58;
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--blue-soft);
+  }
+  .panel-list strong {
+    color: var(--blue-dark);
+  }
+
+  /* Sections */
+  .section {
+    padding: 4rem 1.5rem 1rem;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    margin-bottom: 0.4rem;
+  }
+  .section-head h2 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+    color: var(--ink);
+    margin: 0 0 0.75rem;
+  }
+  .section-sub {
+    margin: 0 0 2.2rem;
+    max-width: 68ch;
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  /* Areas Grid */
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+  .area-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: 0 6px 20px rgba(20, 55, 138, 0.04);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  .area-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue);
+    box-shadow: 0 16px 34px rgba(20, 55, 138, 0.11);
+  }
+  .code {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+  }
+  .area-card h3 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 1.18rem;
+    line-height: 1.35;
+    margin: 0.7rem 0 0.6rem;
+    color: var(--blue-dark);
+  }
+  .area-card p {
+    margin: 0 0 1.25rem;
+    color: var(--muted);
+    font-size: 0.93rem;
+    flex-grow: 1;
+  }
+  .card-link {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--blue);
+  }
+
+  /* Regional Band */
+  .region-band {
+    margin-top: 3.5rem;
+    padding: 3.75rem 0;
+    background: var(--blue-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .region-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+  .region-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+  .region-card h3 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 1.08rem;
+    color: var(--blue-dark);
+    margin: 0 0 0.6rem;
+  }
+  .region-card p {
+    margin: 0;
+    font-size: 0.91rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid,
+    .areas-grid,
+    .region-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
