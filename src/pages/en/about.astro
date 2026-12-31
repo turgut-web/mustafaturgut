@@ -1,0 +1,98 @@
+---
+import AboutPageView from "../../components/AboutPageView.astro";
+import { WHATSAPP_MESSAGES } from "../../config/contact";
+import { ROUTES } from "../../config/i18n";
+---
+
+<AboutPageView
+  lang="en"
+  pageTitle="About the Practice | Muğla & Istanbul | Av. Mustafa Turgut"
+  pageDescription="About Av. Mustafa Turgut: litigation, mediation training, and representation across Istanbul and Muğla (Fethiye, Bodrum, Marmaris) courts in Turkey."
+  whatsappMessage={WHATSAPP_MESSAGES.enAbout}
+  homeLabel="Home"
+  crumbLabel="About"
+  eyebrow="PROFESSIONAL PROFILE & WORKING PRINCIPLES"
+  h1="Strategic, Systematic & Solution-Oriented Legal Representation"
+  heroLead="Years of active litigation and enforcement practice across Istanbul courthouses and Muğla province — including Fethiye, Bodrum, and Marmaris — grounded in Turkish legislation and Court of Cassation precedents."
+  portraitAlt="Portrait of Attorney Mustafa Turgut in court robe"
+  portraitCaptionName="Av. Mustafa Turgut"
+  portraitCaptionRole="Founding Attorney • Istanbul & Muğla Courts"
+  introHeading="Practice Focus & Professional Approach"
+  introParagraphs={[
+    "Av. Mustafa Turgut concentrates years of active legal practice on real estate and partition litigation, debt enforcement and judicial auction cancellations, lease and eviction proceedings, and labor/tourism disputes. Every file is approached strategically as a whole, with rigorous attention to documentary evidence, statutory limitation periods, and procedural risks.",
+    "Holding fundamental mediation training from the Turkish Bar Association (TBB), the practice approaches disputes from both a judicial and a negotiative perspective. Where settlement serves the client's interest, structured negotiation is pursued; where litigation is required, firm procedural discipline is maintained.",
+    "Case strategies are built exclusively on current statutory law and settled jurisprudence of the Court of Cassation (Yargıtay). Clients living elsewhere in Turkey or abroad receive clear, structured updates on every procedural milestone.",
+  ]}
+  officeAlt="Av. Mustafa Turgut Law Office in Bakırköy, Istanbul"
+  officeEyebrow="OFFICE & JURISDICTION"
+  officeHeading="Istanbul Headquarters & Active Representation Across Muğla"
+  officeParagraphs={[
+    "Individual and commercial disputes in Istanbul are managed from our central office in Bakırköy/Istanbul. In parallel, active representation is provided across all districts of Muğla — including Fethiye, Göcek, Seydikemer, Dalaman, Ortaca, Bodrum, Marmaris, Milas, Datça, and Menteşe — through UYAP coordination and in-person court hearings and site inspections.",
+    "With the planned physical office transition to Fethiye in April 2027, on-the-ground access for real estate, enforcement, and tourism-sector matters across the Aegean coast will expand further. Initial communication is available directly in Turkish, English, Russian, and German.",
+  ]}
+  officeFacts={[
+    { label: "Headquarters", value: "Bakırköy / Istanbul" },
+    { label: "Muğla Coverage", value: "Fethiye, Bodrum, Marmaris & all districts" },
+    { label: "Training & Perspective", value: "TBB Fundamental Mediation Training" },
+    { label: "Initial Contact Languages", value: "Turkish, English, Russian, German" },
+  ]}
+  principlesEyebrow="WORKING PRINCIPLES"
+  principlesHeading="Core Standards Applied to Every File"
+  principles={[
+    {
+      tag: "01 / STRATEGY",
+      title: "Statute- & Precedent-Based Preparation",
+      text: "Title deed records, service receipts, statutory deadlines, and Court of Cassation precedents are reviewed carefully before initiating any lawsuit or enforcement filing.",
+    },
+    {
+      tag: "02 / LITIGATION & MEDIATION",
+      title: "Dual Judicial & Negotiative Perspective",
+      text: "Guided by TBB fundamental mediation training, disputes suitable for agreement are evaluated constructively while contested rights are pursued decisively before the courts.",
+    },
+    {
+      tag: "03 / TRANSPARENCY",
+      title: "Clear Updates Throughout Proceedings",
+      text: "UYAP entries, expert reports, hearing minutes, and key deadlines are explained in plain, structured updates free of unnecessary legal jargon.",
+    },
+    {
+      tag: "04 / ACCESSIBILITY",
+      title: "Multilingual & Direct First Contact",
+      text: "Clients in Turkey or abroad may initiate preliminary communication in Turkish, English, Russian, or German via WhatsApp or Telegram.",
+    },
+  ]}
+  areasEyebrow="FOCUS AREAS"
+  areasHeading="Primary Practice Guides"
+  areaLinkLabel="Read Guide →"
+  areas={[
+    {
+      code: "01 / REAL ESTATE & PARTITION",
+      href: ROUTES.gayrimenkul.en,
+      title: "Real Estate & Partition Lawsuits",
+      desc: "Shared farmland, İzale-i Şuyu partition actions, title deed cancellation, pre-emption (şufa), and accession claims.",
+    },
+    {
+      code: "02 / ENFORCEMENT & AUCTIONS",
+      href: ROUTES.icra.en,
+      title: "Enforcement & Auction Cancellation",
+      desc: "Debt recovery, valuation objections, UYAP e-Sale audits, and Art. 134 judicial auction cancellation actions.",
+    },
+    {
+      code: "03 / LABOR, LEASE & TOURISM",
+      href: ROUTES.isKira.en,
+      title: "Labor, Lease & Tourism Disputes",
+      desc: "Seasonal hospitality labor claims, rent determination, eviction actions, and Law No. 7464 short-term rentals.",
+    },
+  ]}
+  disclaimer="This content is for general informational purposes only; each concrete matter must be assessed based on its own documents and statutory deadlines."
+  jobTitleSchema="Attorney at Law"
+  areaServedSchema={[
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Göcek" },
+    { "@type": "City", name: "Dalaman" },
+    { "@type": "City", name: "Seydikemer" },
+    { "@type": "City", name: "Istanbul" },
+  ]}
+/>

@@ -1,0 +1,226 @@
+---
+import GuidePageView from "../../components/GuidePageView.astro";
+import { WHATSAPP_MESSAGES } from "../../config/contact";
+import { ROUTES } from "../../config/i18n";
+---
+
+<GuidePageView
+  lang="en"
+  pageKey="gayrimenkul"
+  pageTitle="Real Estate & Partition Law (Muğla) | Av. Mustafa Turgut"
+  pageDescription="Guide to Turkish real estate law, shared farmland (Law 5403), title deed cancellation, pre-emption, and partition lawsuits in Muğla and Istanbul."
+  headline="Real Estate Law, Shared Farmland & Partition Lawsuits (İzale-i Şuyu)"
+  whatsappMessage={WHATSAPP_MESSAGES.enGayrimenkul}
+  homeLabel="Home"
+  crumbLabel="Real Estate & Partition"
+  metaStrip={[
+    "TURKISH CIVIL CODE & LAW NO. 5403",
+    "MUĞLA COURTS • ISTANBUL",
+    "SHARED PROPERTY & TITLE DEEDS",
+  ]}
+  heroLead="An objective legal guide to ending co-ownership in shared or inherited Turkish property, mandatory mediation rules, agricultural land restrictions under Law No. 5403, title deed cancellation, and pre-emption lawsuits."
+  directEyebrow="DIRECT ANSWER / CORE FRAMEWORK"
+  directAnswer={`A <strong>partition lawsuit (<em>izale-i şuyu</em>)</strong> terminates joint or co-ownership when co-owners of shared or inherited property cannot agree on division. <strong>Since September 1, 2023, mediation is a mandatory prerequisite before filing suit.</strong> If mediation fails, the <strong>Civil Court of Peace (<em>Sulh Hukuk Mahkemesi</em>)</strong> orders division in kind if legally feasible, or otherwise directs a public UYAP e-Sale auction and distributes proceeds pro rata.`}
+  tocHeading="ON THIS PAGE"
+  jumpPills={[
+    { id: "direct-summary", label: "Summary" },
+    { id: "partition", label: "Partition & Mediation" },
+    { id: "farmland", label: "Farmland & Structures" },
+    { id: "title-actions", label: "Title, Pre-emption & Occupation" },
+    { id: "deadlines", label: "Deadlines & Documents" },
+    { id: "regional", label: "Regional Practice" },
+    { id: "faq", label: "FAQ" },
+    { id: "iletisim-kutusu", label: "Direct Contact" },
+  ]}
+  sections={[
+    {
+      id: "partition",
+      eyebrow: "01 / PARTITION PROCEDURE",
+      heading: "İzale-i Şuyu Lawsuits & Mandatory Mediation",
+      paragraphs: [
+        "Under Article 698 of the Turkish Civil Code (TMK), any co-owner may request termination of joint ownership unless obligated to keep the property undivided by agreement or permanent purpose.",
+      ],
+      steps: [
+        {
+          num: "01",
+          title: "Mandatory Mediation (Law No. 6325 Art. 18/B)",
+          text: "Before filing suit, the applicant must apply to the mediation office where the property sits. Consensual buyout, exchange, or subdivision avoids auction discounts and court sale expenses.",
+        },
+        {
+          num: "02",
+          title: "Party Formation, Inspection & Expert Report",
+          text: "All registered owners and heirs of deceased co-owners must be joined. The Civil Court of Peace inspects zoning status, feasibility of physical division, and market value via court experts.",
+        },
+        {
+          num: "03",
+          title: "Sales Officer & UYAP e-Sale Auction",
+          text: `Once a sale judgment becomes final, the file transfers to the sales officer. Valuation objections and auction defect remedies follow the rules outlined in our <a href="${ROUTES.icra.en}" class="inline-link">Enforcement &amp; Auction Cancellation Guide</a>.`,
+        },
+      ],
+    },
+    {
+      id: "farmland",
+      eyebrow: "02 / AGRICULTURAL LAND & ACCESSION",
+      heading: "Shared Farmland (Law No. 5403) & Ownership of Structures",
+      paragraphs: [
+        "<strong>Soil Conservation and Land Use Law No. 5403</strong> restricts subdividing agricultural parcels, olive groves, and citrus orchards below statutory minimum thresholds. Consequently, division in kind is frequently unavailable in rural parcels.",
+      ],
+      cards: [
+        {
+          title: "Physical Division or Condominium Conversion",
+          text: "Where a building has multiple independent units complying with zoning and approved plans, partition may be effected by establishing <strong>condominium ownership</strong> rather than selling the whole property.",
+        },
+        {
+          title: "Ownership of Structures (Muhdesatın Aidiyeti)",
+          text: "If a house, greenhouse, well, or trees were constructed by a specific co-owner, a declaratory claim before the <strong>Civil Court of First Instance</strong> ensures fair allocation of sale proceeds.",
+        },
+      ],
+      callout: {
+        title: "Co-Owner-Only Auction Exception:",
+        text: "Under TMK Art. 699/3, bidding may be restricted strictly to co-owners only if <strong>all co-owners explicitly consent</strong>; otherwise the UYAP e-Sale auction is open to the public.",
+      },
+    },
+    {
+      id: "title-actions",
+      eyebrow: "03 / TITLE & OWNERSHIP REMEDIES",
+      heading: "Title Deed Cancellation, Pre-emption (Şufa) & Occupation Claims",
+      paragraphs: [
+        "Alongside partition proceedings, Turkish real estate litigation often involves targeted remedies protecting title rights:",
+      ],
+      grounds: [
+        {
+          tag: "TITLE CANCELLATION",
+          text: "Claims before the Civil Court of First Instance based on sham transfers harming heirs (<em>muris muvazaası</em>), abuse of power of attorney, lack of capacity, or wrongful registration.",
+        },
+        {
+          tag: "PRE-EMPTION (ŞUFA)",
+          text: "When a co-owner sells a share to a third party, other co-owners may exercise statutory pre-emption within <strong>3 months</strong> of notarized notice and within <strong>2 years</strong> of sale.",
+        },
+        {
+          tag: "PREVENTION OF INTERFERENCE",
+          text: "Injunctive lawsuit (<em>elatmanın önlenmesi</em>) halting unauthorized encroachment by third parties or exclusion by another co-owner.",
+        },
+        {
+          tag: "OCCUPATION COMPENSATION",
+          text: "Retroactive compensation (<em>ecrimisil</em>) claimable for up to <strong>5 years</strong> from unauthorized occupants or exclusive co-owner users (subject to notice rules).",
+        },
+      ],
+    },
+  ]}
+  tableSection={{
+    id: "deadlines",
+    eyebrow: "04 / DEADLINES, COURTS & DOCUMENTS",
+    heading: "Summary Table: Real Estate Deadlines, Forums & Records",
+    intro:
+      "Under Article 12 of the Code of Civil Procedure (HMK), real estate lawsuits carry exclusive venue at the location of the property.",
+    regionLabel: "Real estate lawsuits summary table",
+    headers: ["Action / Legal Basis", "Period / Prerequisite", "Competent Court", "Key Documents"],
+    rows: [
+      {
+        code: "TMK Art. 698 / Law 6325",
+        action: "Partition Lawsuit (İzale-i Şuyu)",
+        period: "Mandatory Mediation",
+        court: "Civil Court of Peace (e.g., Fethiye Civil Court of Peace)",
+        docs: "Current title deed, inheritance certificate, mediation minutes, zoning map",
+      },
+      {
+        code: "TMK Art. 732–734",
+        action: "Statutory Pre-emption (Şufa)",
+        period: "3 Months / 2 Years",
+        court: "Civil Court of First Instance (Asliye Hukuk)",
+        docs: "Official deed of sale, notary notice, share/price records",
+      },
+      {
+        code: "TMK Art. 684 / HMK",
+        action: "Structure Ownership (Muhdesat)",
+        period: "During Partition",
+        court: "Civil Court of First Instance",
+        docs: "Building permits, invoices, cadastral/aerial photos, witness list",
+      },
+      {
+        code: "TMK Art. 683, 995",
+        action: "Interference & Ecrimisil Compensation",
+        period: "5 Years Retroactive",
+        court: "Civil Court of First Instance",
+        docs: "Title deed, prior notice to vacate/share use, comparable rent data",
+      },
+    ],
+  }}
+  regionalSection={{
+    id: "regional",
+    eyebrow: "05 / REGIONAL COURT PRACTICE",
+    heading: "Real Estate Practice Across Muğla and Istanbul",
+    paragraphs: [
+      "Before <strong>Fethiye, Seydikemer, Göcek, Dalaman, Ortaca, and Köyceğiz</strong> courts, disputes commonly involve multi-heir agricultural land, olive groves, and cadastral boundaries. In <strong>Bodrum, Marmaris, Milas, Datça, and Menteşe</strong>, resort complexes, zoning issues, structure claims, and residential partition auctions prevail.",
+      `<a href="${ROUTES.home.en}" class="inline-link">Av. Mustafa Turgut Law Office</a> handles real estate litigation across Istanbul and Muğla through UYAP and on-site inspections. See also our <a href="${ROUTES.isKira.en}" class="inline-link">Labor, Lease &amp; Tourism Disputes</a> and <a href="${ROUTES.contact.en}" class="inline-link">Contact</a> pages.`,
+    ],
+  }}
+  faqSection={{
+    id: "faq",
+    eyebrow: "06 / FREQUENTLY ASKED QUESTIONS",
+    heading: "Frequently Asked Questions",
+    items: [
+      {
+        q: "Is mediation mandatory before filing a partition lawsuit in Turkey?",
+        a: "Yes. Since September 1, 2023, applying to mediation is a statutory prerequisite under Law No. 6325 Art. 18/B; lawsuits filed without completing mediation are dismissed procedurally.",
+      },
+      {
+        q: "What happens if shared farmland cannot be physically subdivided?",
+        a: "Under Law No. 5403, farmland below minimum size limits cannot be divided in kind. The court orders a UYAP e-Sale auction and distributes net proceeds according to title shares.",
+      },
+      {
+        q: "How are houses or trees built by one co-owner protected during a sale?",
+        a: "If co-owners dispute ownership of structures or plantings (muhdesat), a declaratory lawsuit is filed in the Civil Court of First Instance, staying distribution until ownership shares are determined.",
+      },
+      {
+        q: "Does pre-emption (şufa) apply to judicial auction sales?",
+        a: "No. Statutory pre-emption applies to voluntary private sales to third parties (3 months from notarized notice / 2 years absolute), not to forced judicial auctions.",
+      },
+      {
+        q: "Can a partition auction be challenged if procedure was breached?",
+        a: "Yes. Procedural irregularities in notice, valuation, or e-Sale bidding may be challenged within 7 days before the supervising Civil Court of Peace.",
+      },
+    ],
+  }}
+  disclaimer="This content is for general informational purposes only; each concrete matter must be assessed based on its own documents and statutory deadlines."
+  sidebarMetricsHeading="KEY PROCEDURAL REMINDERS"
+  sidebarMetrics={[
+    { value: "Mediation", label: "Mandatory prerequisite before partition suit" },
+    { value: "3 Mo / 2 Yr", label: "Pre-emption (şufa) statutory periods" },
+    { value: "Local Court", label: "Exclusive venue where property is located" },
+  ]}
+  sidebarMetricsNote="Title deed, zoning status, and inheritance certificate form the basis of file review."
+  sidebarContactHeading="DIRECT CONTACT"
+  sidebarContactText="Reach us directly regarding shared farmland, partition lawsuits, or title disputes in Muğla and Istanbul."
+  sidebarContactLinkLabel="Contact & Ask a Lawyer →"
+  relatedEyebrow="INTERNAL LINKS"
+  relatedHeading="Other Focus Practice Areas"
+  relatedLinkLabel="Read Guide →"
+  relatedAreas={[
+    {
+      code: "02 / ENFORCEMENT & AUCTIONS",
+      href: ROUTES.icra.en,
+      title: "Enforcement & Auction Cancellation",
+      desc: "Valuation objections, UYAP e-Sale monitoring, and Art. 134 auction cancellation remedies.",
+    },
+    {
+      code: "03 / LABOR, LEASE & TOURISM",
+      href: ROUTES.isKira.en,
+      title: "Labor, Lease & Tourism Disputes",
+      desc: "Tenant evictions, rent determinations, and Law No. 7464 short-term tourism rentals.",
+    },
+  ]}
+  serviceTypes={[
+    "Partition Lawsuits (İzale-i Şuyu)",
+    "Shared Agricultural Land Disputes",
+    "Title Deed Cancellation & Registration",
+    "Pre-emption (Şufa) & Ecrimisil Claims",
+  ]}
+  areaServedSchema={[
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Istanbul" },
+  ]}
+/>

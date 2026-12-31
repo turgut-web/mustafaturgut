@@ -1,41 +1,71 @@
 ---
 import { CONTACT, WHATSAPP_MESSAGES, getTelegramLink, getWhatsAppLink } from "../config/contact";
+import type { Locale } from "../config/i18n";
 
 interface Props {
-  lang?: "tr" | "en";
+  lang?: Locale;
   whatsappMessage?: string;
   id?: string;
 }
 
 const { lang = "tr", whatsappMessage, id = "iletisim-kutusu" } = Astro.props;
-const isEn = lang === "en";
 
-const waHref = getWhatsAppLink(
-  whatsappMessage || (isEn ? WHATSAPP_MESSAGES.en : WHATSAPP_MESSAGES.home)
-);
+const defaultMsg =
+  lang === "en"
+    ? WHATSAPP_MESSAGES.en
+    : lang === "ru"
+    ? WHATSAPP_MESSAGES.ru
+    : lang === "de"
+    ? WHATSAPP_MESSAGES.de
+    : WHATSAPP_MESSAGES.home;
+
+const waHref = getWhatsAppLink(whatsappMessage || defaultMsg);
 const tgHref = getTelegramLink();
 
-const copy = isEn
-  ? {
-      eyebrow: "DIRECT CONTACT",
-      heading: "Let’s Review Your Legal Matter Together",
-      body: "Whether you are in Fethiye, Muğla, Istanbul, or abroad, you can briefly share your legal question regarding property, enforcement, auctions, or disputes in Turkey via WhatsApp or Telegram to clarify your next steps.",
-      waLabel: "Message on WhatsApp",
-      waSub: CONTACT.mobileInternationalDisplay,
-      tgLabel: "Message on Telegram",
-      tgSub: CONTACT.telegramSubEn,
-      note: "Messages sent through these channels are for initial communication only and do not establish an attorney-client relationship. Please avoid sharing sensitive documents at this stage.",
-    }
-  : {
-      eyebrow: "DOĞRUDAN İLETİŞİM",
-      heading: "Hukuki Sürecinizi Birlikte Değerlendirelim",
-      body: "İcra takibi, ihale süreci, taşınmaz veya devam eden hukuki bir uyuşmazlıkla ilgili durumunuzu kısaca paylaşabilirsiniz. İster Fethiye, Muğla ve İstanbul'da yüz yüze, ister şehir dışından ya da yurt dışından çevrim içi olarak dosyanızın yol haritasını netleştirmek için doğrudan ulaşabilirsiniz.",
-      waLabel: "WhatsApp'tan Yazın",
-      waSub: CONTACT.mobileDisplay,
-      tgLabel: "Telegram'dan Ulaşın",
-      tgSub: CONTACT.telegramSubTr,
-      note: "Bu kanallardan gönderilen mesajlar ön bilgilendirme ve iletişim amaçlıdır; vekalet ilişkisi kurmaz. İlk aşamada kimlik veya hassas belge paylaşmayınız.",
-    };
+const copyMap = {
+  tr: {
+    eyebrow: "DOĞRUDAN İLETİŞİM",
+    heading: "Hukuki Sürecinizi Birlikte Değerlendirelim",
+    body: "İcra takibi, ihale süreci, taşınmaz veya devam eden hukuki bir uyuşmazlıkla ilgili durumunuzu kısaca paylaşabilirsiniz. İster Fethiye, Muğla ve İstanbul'da yüz yüze, ister şehir dışından ya da yurt dışından çevrim içi olarak dosyanızın yol haritasını netleştirmek için doğrudan ulaşabilirsiniz.",
+    waLabel: "WhatsApp'tan Yazın",
+    waSub: CONTACT.mobileDisplay,
+    tgLabel: "Telegram'dan Ulaşın",
+    tgSub: CONTACT.telegramSubTr,
+    note: "Bu kanallardan gönderilen mesajlar ön bilgilendirme ve iletişim amaçlıdır; vekalet ilişkisi kurmaz. İlk aşamada kimlik veya hassas belge paylaşmayınız.",
+  },
+  en: {
+    eyebrow: "DIRECT CONTACT",
+    heading: "Let’s Review Your Legal Matter Together",
+    body: "Whether you are in Fethiye, Muğla, Istanbul, or abroad, you can briefly share your legal question regarding property, enforcement, auctions, or disputes in Turkey via WhatsApp or Telegram to clarify your next steps.",
+    waLabel: "Message on WhatsApp",
+    waSub: CONTACT.mobileInternationalDisplay,
+    tgLabel: "Message on Telegram",
+    tgSub: CONTACT.telegramSubEn,
+    note: "Messages sent through these channels are for initial communication only and do not establish an attorney-client relationship. Please avoid sharing sensitive documents at this stage.",
+  },
+  ru: {
+    eyebrow: "ПРЯМАЯ СВЯЗЬ",
+    heading: "Обсудим правовую перспективу вашего дела",
+    body: "Вы можете кратко описать ситуацию по вопросам недвижимости, тапу, исполнительного производства, торгов, аренды или трудового спора. Обратиться можно для очной встречи в Стамбуле, Фетхие и регионе Мугла либо дистанционно из другого города или из-за рубежа.",
+    waLabel: "Написать в WhatsApp",
+    waSub: CONTACT.mobileInternationalDisplay,
+    tgLabel: "Написать в Telegram",
+    tgSub: CONTACT.telegramSubRu,
+    note: "Сообщения через эти каналы носят предварительный информационный характер и не создают отношений поручения (доверенности). На первом этапе просим не направлять паспортные данные и конфиденциальные документы.",
+  },
+  de: {
+    eyebrow: "DIREKTER KONTAKT",
+    heading: "Besprechen wir das rechtliche Vorgehen in Ihrer Sache",
+    body: "Schildern Sie kurz Ihr Anliegen zu Immobilienrecht, Grundbuch (Tapu), Zwangsvollstreckung, Versteigerung, Miet- oder Arbeitsrecht in der Türkei. Wir koordinieren das weitere Vorgehen persönlich in Istanbul, Fethiye und Muğla oder ortsunabhängig aus dem Ausland.",
+    waLabel: "Nachricht per WhatsApp",
+    waSub: CONTACT.mobileInternationalDisplay,
+    tgLabel: "Nachricht per Telegram",
+    tgSub: CONTACT.telegramSubDe,
+    note: "Nachrichten über diese Kanäle dienen ausschließlich der ersten Kontaktaufnahme und begründen noch kein Mandatsverhältnis. Bitte senden Sie in diesem ersten Schritt keine Ausweiskopien oder sensiblen Unterlagen.",
+  },
+} as const;
+
+const copy = copyMap[lang];
 ---
 
 <section id={id} class="cta-wrap" data-reveal>
@@ -65,7 +95,7 @@ const copy = isEn
     max-width: 1180px;
     margin: 3.4rem auto 0;
     padding: 0 1.5rem;
-    scroll-margin-top: 5.8rem;
+    scroll-margin-top: 5.5rem;
   }
   .cta-band {
     display: grid;
@@ -78,6 +108,10 @@ const copy = isEn
     color: #ffffff;
     box-shadow: 0 16px 36px rgba(12, 35, 92, 0.14);
   }
+  .cta-copy,
+  .cta-actions {
+    min-width: 0;
+  }
   .cta-eyebrow {
     display: inline-block;
     font-size: 0.75rem;
@@ -88,7 +122,7 @@ const copy = isEn
   }
   .cta-copy h2 {
     font-family: "Georgia", "Times New Roman", serif;
-    font-size: clamp(1.45rem, 2.5vw, 1.88rem);
+    font-size: clamp(1.4rem, 2.5vw, 1.88rem);
     line-height: 1.25;
     margin: 0 0 0.85rem;
     color: #ffffff;
@@ -96,7 +130,7 @@ const copy = isEn
   .cta-copy p {
     margin: 0;
     color: #dce7fc;
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     line-height: 1.7;
     max-width: 62ch;
   }
@@ -108,17 +142,17 @@ const copy = isEn
   .cta-btn {
     display: flex;
     flex-direction: column;
-    padding: 0.92rem 1.2rem;
+    padding: 0.9rem 1.15rem;
     border-radius: 8px;
     text-decoration: none;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   }
   .cta-btn small {
     font-weight: 500;
-    font-size: 0.8rem;
-    opacity: 0.9;
+    font-size: 0.79rem;
+    opacity: 0.92;
     margin-top: 0.15rem;
   }
   .cta-btn:hover {
@@ -142,8 +176,18 @@ const copy = isEn
   }
   @media (max-width: 960px) {
     .cta-band {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       padding: 1.85rem;
+      gap: 1.5rem;
+    }
+  }
+  @media (max-width: 680px) {
+    .cta-wrap {
+      padding: 0 1rem;
+      margin-top: 2.6rem;
+    }
+    .cta-band {
+      padding: 1.5rem 1.2rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,572 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactCta from "./ContactCta.astro";
+import { CONTACT } from "../config/contact";
+import { ROUTES, UI_STRINGS, type Locale } from "../config/i18n";
+
+interface AreaCard {
+  code: string;
+  href: string;
+  title: string;
+  desc: string;
+}
+
+interface Props {
+  lang: Locale;
+  pageTitle: string;
+  pageDescription: string;
+  whatsappMessage: string;
+  homeLabel: string;
+  crumbLabel: string;
+  eyebrow: string;
+  h1: string;
+  heroLead: string;
+  portraitAlt: string;
+  portraitCaptionName: string;
+  portraitCaptionRole: string;
+  introHeading: string;
+  introParagraphs: string[];
+  officeAlt: string;
+  officeEyebrow: string;
+  officeHeading: string;
+  officeParagraphs: string[];
+  officeFacts: Array<{ label: string; value: string }>;
+  principlesEyebrow: string;
+  principlesHeading: string;
+  principles: Array<{ tag: string; title: string; text: string }>;
+  areasEyebrow: string;
+  areasHeading: string;
+  areaLinkLabel: string;
+  areas: AreaCard[];
+  disclaimer: string;
+  areaServedSchema: Array<Record<string, unknown> | string>;
+  jobTitleSchema: string;
+}
+
+const props = Astro.props;
+const ui = UI_STRINGS[props.lang];
+const pageUrl = `${CONTACT.siteUrl}${ROUTES.about[props.lang]}`;
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${CONTACT.siteUrl}/#attorney`,
+  name: CONTACT.lawyerName,
+  jobTitle: props.jobTitleSchema,
+  url: pageUrl,
+  image: CONTACT.portraitImageUrl,
+  knowsLanguage: ["tr", "en", "ru", "de"],
+  worksFor: {
+    "@type": "LegalService",
+    "@id": `${CONTACT.siteUrl}/#legalservice`,
+    name: CONTACT.officeName,
+  },
+};
+
+const legalServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": `${CONTACT.siteUrl}/#legalservice`,
+  name: ui.siteName,
+  url: pageUrl,
+  logo: `${CONTACT.siteUrl}/images/logo-mustafa-turgut.png`,
+  image: [CONTACT.portraitImageUrl, CONTACT.officeImageUrl],
+  description: props.pageDescription,
+  telephone: [CONTACT.landlineSchema, CONTACT.mobileSchema],
+  founder: { "@id": `${CONTACT.siteUrl}/#attorney` },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: CONTACT.address.streetAddress,
+    addressLocality: CONTACT.address.locality,
+    addressRegion: CONTACT.address.region,
+    addressCountry: CONTACT.address.country,
+  },
+  areaServed: props.areaServedSchema,
+  availableLanguage: ui.availableLanguagesSchema,
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: props.homeLabel,
+      item: `${CONTACT.siteUrl}${ROUTES.home[props.lang]}`,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: props.crumbLabel,
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<Layout
+  title={props.pageTitle}
+  description={props.pageDescription}
+  lang={props.lang}
+  pageKey="about"
+  canonical={pageUrl}
+  ogImage={CONTACT.portraitImage}
+  whatsappMessage={props.whatsappMessage}
+  jsonLd={[personSchema, legalServiceSchema, breadcrumbSchema]}
+>
+  <section class="about-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={ROUTES.home[props.lang]}>{props.homeLabel}</a>
+        <span aria-hidden="true">/</span>
+        <span>{props.crumbLabel}</span>
+      </nav>
+      <span class="hero-eyebrow">{props.eyebrow}</span>
+      <h1>{props.h1}</h1>
+      <p class="hero-lead">{props.heroLead}</p>
+    </div>
+  </section>
+
+  <section class="container intro-section">
+    <div class="intro-grid">
+      <figure class="portrait-card" data-reveal>
+        <img
+          src={CONTACT.portraitImage}
+          srcset={`${CONTACT.portraitImageSmall} 320w, ${CONTACT.portraitImage} 640w`}
+          sizes="(max-width: 680px) 104px, 260px"
+          alt={props.portraitAlt}
+          width="640"
+          height="640"
+          decoding="async"
+          class="portrait-img"
+        />
+        <figcaption>
+          <strong>{props.portraitCaptionName}</strong>
+          <span>{props.portraitCaptionRole}</span>
+        </figcaption>
+      </figure>
+
+      <div class="intro-copy" data-reveal style="--delay:60ms">
+        <h2>{props.introHeading}</h2>
+        {props.introParagraphs.map((para) => (
+          <p>{para}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="office-band">
+    <div class="container office-grid">
+      <div class="office-copy" data-reveal>
+        <span class="eyebrow">{props.officeEyebrow}</span>
+        <h2>{props.officeHeading}</h2>
+        {props.officeParagraphs.map((para) => (
+          <p>{para}</p>
+        ))}
+        <dl class="office-facts">
+          {props.officeFacts.map((fact) => (
+            <div class="fact-item">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <figure class="office-figure" data-reveal style="--delay:80ms">
+        <img
+          src={CONTACT.officeImage}
+          srcset={`${CONTACT.officeImageSmall} 640w, ${CONTACT.officeImage} 1200w`}
+          sizes="(max-width: 960px) 100vw, 540px"
+          alt={props.officeAlt}
+          width="1200"
+          height="892"
+          loading="lazy"
+          decoding="async"
+          class="office-img"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="container section-block">
+    <div class="section-head">
+      <span class="eyebrow">{props.principlesEyebrow}</span>
+      <h2>{props.principlesHeading}</h2>
+    </div>
+    <div class="principles-grid">
+      {props.principles.map((item, i) => (
+        <article class="principle-card" data-reveal style={`--delay:${i * 55}ms`}>
+          <span class="tag">{item.tag}</span>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section-block">
+    <div class="section-head">
+      <span class="eyebrow">{props.areasEyebrow}</span>
+      <h2>{props.areasHeading}</h2>
+    </div>
+    <div class="areas-grid">
+      {props.areas.map((item, i) => (
+        <a href={item.href} class="area-card" data-reveal style={`--delay:${i * 60}ms`}>
+          <span class="code">{item.code}</span>
+          <h3>{item.title}</h3>
+          <p>{item.desc}</p>
+          <span class="card-link">{props.areaLinkLabel}</span>
+        </a>
+      ))}
+    </div>
+    <p class="legal-disclaimer">{props.disclaimer}</p>
+  </section>
+
+  <ContactCta lang={props.lang} whatsappMessage={props.whatsappMessage} />
+</Layout>
+
+<style>
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .about-hero {
+    padding: 3.9rem 0 3.2rem;
+    background:
+      radial-gradient(circle at 86% 18%, rgba(255, 255, 255, 0.12), transparent 45%),
+      linear-gradient(135deg, #0c235c 0%, #14378a 100%);
+    color: #ffffff;
+  }
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.84rem;
+    color: #c2d4f8;
+    margin-bottom: 1rem;
+  }
+  .breadcrumb a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #bdd3ff;
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: clamp(1.95rem, 4vw, 3rem);
+    line-height: 1.16;
+    margin: 0 0 1rem;
+    max-width: 24ch;
+    color: #ffffff;
+  }
+  .hero-lead {
+    max-width: 66ch;
+    color: #e2ebfc;
+    font-size: 1.03rem;
+    line-height: 1.72;
+    margin: 0;
+  }
+
+  /* Intro Portrait + Bio */
+  .intro-section {
+    padding: 3.5rem 1.5rem 3.25rem;
+  }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 2.6rem;
+    align-items: start;
+  }
+  .portrait-card {
+    margin: 0;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--blue);
+    border-radius: 12px;
+    padding: 0.9rem;
+    box-shadow: 0 12px 30px rgba(20, 55, 138, 0.08);
+  }
+  .portrait-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 14%;
+    border-radius: 8px;
+    display: block;
+    background: var(--blue-soft);
+  }
+  .portrait-card figcaption {
+    margin-top: 0.85rem;
+    padding: 0 0.2rem 0.15rem;
+  }
+  .portrait-card strong {
+    display: block;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 1.05rem;
+    color: var(--blue-dark);
+  }
+  .portrait-card span {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+    line-height: 1.45;
+  }
+  .intro-copy {
+    min-width: 0;
+  }
+  .intro-copy h2 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: clamp(1.5rem, 2.5vw, 1.95rem);
+    color: var(--blue-dark);
+    margin: 0 0 1.05rem;
+  }
+  .intro-copy p {
+    margin: 0 0 1.05rem;
+    color: #2c384b;
+    max-width: 68ch;
+    line-height: 1.72;
+  }
+
+  /* Office Band */
+  .office-band {
+    background: var(--blue-soft);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 3.5rem 0;
+  }
+  .office-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .office-copy {
+    min-width: 0;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    margin-bottom: 0.45rem;
+  }
+  .office-copy h2,
+  .section-head h2 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: clamp(1.48rem, 2.4vw, 1.9rem);
+    color: var(--blue-dark);
+    margin: 0 0 0.9rem;
+  }
+  .office-copy p {
+    margin: 0 0 0.95rem;
+    color: #2c384b;
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+  .office-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin: 1.25rem 0 0;
+  }
+  .fact-item {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--blue);
+    border-radius: 8px;
+    padding: 0.78rem 0.95rem;
+  }
+  .fact-item dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+  }
+  .fact-item dd {
+    margin: 0.25rem 0 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .office-figure {
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    box-shadow: 0 14px 32px rgba(12, 35, 92, 0.1);
+  }
+  .office-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Principles & Areas */
+  .section-block {
+    padding: 3.5rem 1.5rem 0.5rem;
+  }
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.35rem;
+  }
+  .principle-card {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 18px rgba(20, 55, 138, 0.04);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    background: rgba(20, 55, 138, 0.09);
+    padding: 0.22rem 0.55rem;
+    border-radius: 4px;
+    margin-bottom: 0.6rem;
+  }
+  .principle-card h3 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 1.12rem;
+    color: var(--blue-dark);
+    margin: 0 0 0.5rem;
+  }
+  .principle-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.35rem;
+  }
+  .area-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.6rem;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: 0 6px 20px rgba(20, 55, 138, 0.04);
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  .area-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--blue);
+    box-shadow: 0 14px 30px rgba(20, 55, 138, 0.11);
+  }
+  .code {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+  }
+  .area-card h3 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 1.12rem;
+    line-height: 1.35;
+    margin: 0.65rem 0 0.5rem;
+    color: var(--blue-dark);
+  }
+  .area-card p {
+    margin: 0 0 1.1rem;
+    color: var(--muted);
+    font-size: 0.91rem;
+    flex-grow: 1;
+  }
+  .card-link {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--blue);
+  }
+  .legal-disclaimer {
+    margin: 2rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #536175;
+  }
+
+  @media (max-width: 960px) {
+    .intro-grid,
+    .office-grid,
+    .areas-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.85rem;
+    }
+    .portrait-card {
+      max-width: 320px;
+    }
+  }
+  @media (max-width: 680px) {
+    .container {
+      padding: 0 1rem;
+    }
+    .about-hero {
+      padding: 2.8rem 0 2.3rem;
+    }
+    .intro-section {
+      padding: 2.4rem 1rem 2.2rem;
+    }
+    .portrait-card {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 0.95rem;
+      align-items: center;
+      max-width: none;
+      padding: 0.85rem;
+    }
+    .portrait-img {
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+    }
+    .portrait-card figcaption {
+      margin-top: 0;
+      padding: 0;
+    }
+    .principles-grid,
+    .office-facts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .office-band {
+      padding: 2.5rem 0;
+    }
+    .section-block {
+      padding: 2.5rem 1rem 0.25rem;
+    }
+  }
+</style>

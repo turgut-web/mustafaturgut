@@ -15,7 +15,7 @@ const contactSchema = {
   name: CONTACT.officeName,
   url: pageUrl,
   logo: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
-  image: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
+  image: [CONTACT.officeImageUrl, CONTACT.portraitImageUrl],
   description: pageDescription,
   telephone: [CONTACT.landlineSchema, CONTACT.mobileSchema],
   address: {
@@ -43,12 +43,13 @@ const contactSchema = {
     "Kavaklıdere",
     "İstanbul",
   ],
+  availableLanguage: ["Turkish", "English", "Russian", "German"],
   contactPoint: [
     {
       "@type": "ContactPoint",
       telephone: CONTACT.mobileSchema,
       contactType: "office",
-      availableLanguage: ["Turkish", "English"],
+      availableLanguage: ["Turkish", "English", "Russian", "German"],
       url: getWhatsAppLink(),
     },
     {
@@ -60,7 +61,7 @@ const contactSchema = {
     {
       "@type": "ContactPoint",
       contactType: "Telegram Contact",
-      availableLanguage: ["Turkish", "English"],
+      availableLanguage: ["Turkish", "English", "Russian", "German"],
       url: getTelegramLink(),
     },
   ],
@@ -90,7 +91,9 @@ const breadcrumbSchema = {
   title={pageTitle}
   description={pageDescription}
   lang="tr"
+  pageKey="contact"
   canonical={pageUrl}
+  ogImage={CONTACT.officeImage}
   whatsappMessage={WHATSAPP_MESSAGES.iletisim}
   jsonLd={[contactSchema, breadcrumbSchema]}
 >
@@ -172,6 +175,48 @@ const breadcrumbSchema = {
       WhatsApp veya Telegram üzerinden iletişime geçilmesi vekalet ilişkisi doğurmaz; bu aşamada
       kimlik veya hassas belge paylaşmayınız.
     </p>
+
+    <div class="office-showcase" data-reveal>
+      <figure class="office-photo-wrap">
+        <img
+          src={CONTACT.officeImage}
+          srcset={`${CONTACT.officeImageSmall} 640w, ${CONTACT.officeImage} 1200w`}
+          sizes="(max-width: 960px) 100vw, 560px"
+          alt="Av. Mustafa Turgut Hukuk Bürosu Bakırköy İstanbul çalışma ofisi"
+          width="1200"
+          height="892"
+          loading="lazy"
+          decoding="async"
+          class="office-photo"
+        />
+      </figure>
+      <div class="office-showcase-copy">
+        <div class="mini-attorney">
+          <img
+            src={CONTACT.portraitImage}
+            srcset={`${CONTACT.portraitImageSmall} 320w, ${CONTACT.portraitImage} 640w`}
+            sizes="96px"
+            alt="Av. Mustafa Turgut cübbeli portre fotoğrafı"
+            width="96"
+            height="96"
+            loading="lazy"
+            decoding="async"
+            class="mini-portrait"
+          />
+          <div>
+            <span class="card-tag">BÜRO VE ÇALIŞMA DÜZENİ</span>
+            <h2>İstanbul ve Muğla Yargı Çevresi</h2>
+          </div>
+        </div>
+        <p>
+          Bakırköy/İstanbul merkezli büromuzda yüz yüze görüşmeler yürütülmekte; Fethiye, Bodrum,
+          Marmaris ve Muğla genelindeki dava ve icra dosyaları UYAP eşgüdümü ve yerinde duruşma
+          takibiyle sürdürülmektedir. Nisan 2027 itibarıyla Fethiye fiziki ofis yapılanmasıyla
+          bölgedeki çalışma düzeni genişletilecektir.
+        </p>
+        <a href="/hakkimda/" class="about-link">Hakkımda ve Çalışma İlkeleri →</a>
+      </div>
+    </div>
 
     <div class="prep-box" data-reveal>
       <h2>Görüşme Öncesi Kısaca Belirtebileceğiniz Bilgiler</h2>
@@ -298,7 +343,79 @@ const breadcrumbSchema = {
   }
   .guides-links a:hover { background: var(--blue); color: #ffffff; }
 
+  .office-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2.2rem;
+    box-shadow: 0 8px 24px rgba(20, 55, 138, 0.05);
+  }
+  .office-photo-wrap {
+    margin: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .office-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+  .office-showcase-copy {
+    min-width: 0;
+  }
+  .mini-attorney {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.95rem;
+  }
+  .mini-portrait {
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center 14%;
+    border: 2px solid var(--blue-soft);
+    flex-shrink: 0;
+  }
+  .office-showcase-copy h2 {
+    font-family: "Georgia", serif;
+    font-size: 1.3rem;
+    color: var(--blue-dark);
+    margin: 0;
+    line-height: 1.28;
+  }
+  .office-showcase-copy p {
+    margin: 0 0 0.9rem;
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.66;
+  }
+  .about-link {
+    display: inline-block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .about-link:hover { text-decoration: underline; }
+
   @media (max-width: 960px) {
-    .cards-grid, .prep-grid { grid-template-columns: 1fr; }
+    .cards-grid, .prep-grid, .office-showcase { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .container { padding: 0 1rem; }
+    .page-hero { padding: 2.8rem 0 2.3rem; }
+    .office-showcase { padding: 1.1rem; gap: 1.25rem; }
+    .mini-portrait { width: 88px; height: 88px; border-radius: 12px; }
+    .prep-box { padding: 1.35rem; }
   }
 </style>

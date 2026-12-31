@@ -1,0 +1,401 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ContactCta from "./ContactCta.astro";
+import { CONTACT, getTelegramLink, getWhatsAppLink } from "../config/contact";
+import { ROUTES, UI_STRINGS, type Locale } from "../config/i18n";
+
+interface Props {
+  lang: Locale;
+  pageTitle: string;
+  pageDescription: string;
+  whatsappMessage: string;
+  homeLabel: string;
+  crumbLabel: string;
+  eyebrow: string;
+  h1: string;
+  heroLead: string;
+  waTag: string;
+  waDesc: string;
+  waBtn: string;
+  callBtn: string;
+  tgTag: string;
+  tgHeading: string;
+  tgDesc: string;
+  tgBtn: string;
+  officeTag: string;
+  officeLabel: string;
+  regionLabel: string;
+  regionText: string;
+  kvkkNote: string;
+  officePhotoAlt: string;
+  officeCardEyebrow: string;
+  officeCardHeading: string;
+  officeCardText: string;
+  portraitAlt: string;
+  aboutLinkLabel: string;
+  prepHeading: string;
+  prepItems: Array<{ title: string; text: string }>;
+  guidesLabel: string;
+  guides: Array<{ href: string; label: string }>;
+  areaServedSchema: string[];
+}
+
+const props = Astro.props;
+const ui = UI_STRINGS[props.lang];
+const pageUrl = `${CONTACT.siteUrl}${ROUTES.contact[props.lang]}`;
+
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": `${CONTACT.siteUrl}/#legalservice`,
+  name: ui.siteName,
+  url: pageUrl,
+  logo: `${CONTACT.siteUrl}/images/logo-mustafa-turgut.png`,
+  image: [CONTACT.officeImageUrl, CONTACT.portraitImageUrl],
+  description: props.pageDescription,
+  telephone: [CONTACT.landlineSchema, CONTACT.mobileSchema],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: CONTACT.address.streetAddress,
+    addressLocality: CONTACT.address.locality,
+    addressRegion: CONTACT.address.region,
+    addressCountry: CONTACT.address.country,
+  },
+  areaServed: props.areaServedSchema,
+  availableLanguage: ui.availableLanguagesSchema,
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: CONTACT.mobileSchema,
+      contactType: "office",
+      availableLanguage: ui.availableLanguagesSchema,
+      url: getWhatsAppLink(),
+    },
+    {
+      "@type": "ContactPoint",
+      telephone: CONTACT.landlineSchema,
+      contactType: "office",
+      availableLanguage: ["Turkish"],
+    },
+    {
+      "@type": "ContactPoint",
+      contactType: "Telegram Contact",
+      availableLanguage: ui.availableLanguagesSchema,
+      url: getTelegramLink(),
+    },
+  ],
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: props.homeLabel,
+      item: `${CONTACT.siteUrl}${ROUTES.home[props.lang]}`,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: props.crumbLabel,
+      item: pageUrl,
+    },
+  ],
+};
+---
+
+<Layout
+  title={props.pageTitle}
+  description={props.pageDescription}
+  lang={props.lang}
+  pageKey="contact"
+  canonical={pageUrl}
+  ogImage={CONTACT.officeImage}
+  whatsappMessage={props.whatsappMessage}
+  jsonLd={[contactSchema, breadcrumbSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href={ROUTES.home[props.lang]}>{props.homeLabel}</a>
+        <span aria-hidden="true">/</span>
+        <span>{props.crumbLabel}</span>
+      </nav>
+      <span class="meta-label">{props.eyebrow}</span>
+      <h1>{props.h1}</h1>
+      <p class="hero-lead">{props.heroLead}</p>
+    </div>
+  </section>
+
+  <section class="container contact-section">
+    <div class="cards-grid">
+      <article class="contact-card" data-reveal>
+        <span class="card-tag">{props.waTag}</span>
+        <h2>{CONTACT.mobileInternationalDisplay}</h2>
+        <p>{props.waDesc}</p>
+        <div class="card-actions">
+          <a
+            href={getWhatsAppLink(props.whatsappMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-wa"
+          >
+            {props.waBtn}
+          </a>
+          <a href={CONTACT.mobileTelHref} class="btn-outline">{props.callBtn}</a>
+        </div>
+      </article>
+
+      <article class="contact-card" data-reveal style="--delay:65ms">
+        <span class="card-tag">{props.tgTag}</span>
+        <h2>{props.tgHeading}</h2>
+        <p>{props.tgDesc}</p>
+        <div class="card-actions">
+          <a href={getTelegramLink()} target="_blank" rel="noopener noreferrer" class="btn-blue">
+            {props.tgBtn}
+          </a>
+        </div>
+      </article>
+
+      <article class="contact-card" data-reveal style="--delay:130ms">
+        <span class="card-tag">{props.officeTag}</span>
+        <h2>{CONTACT.landlineDisplay}</h2>
+        <p>
+          <strong>{props.officeLabel}</strong><br />
+          {CONTACT.address.line1}<br />
+          {CONTACT.address.line2}
+        </p>
+        <p class="sub-note">
+          <strong>{props.regionLabel}</strong> {props.regionText}
+        </p>
+      </article>
+    </div>
+
+    <p class="kvkk-strip">{props.kvkkNote}</p>
+
+    <div class="office-showcase" data-reveal>
+      <figure class="office-photo-wrap">
+        <img
+          src={CONTACT.officeImage}
+          srcset={`${CONTACT.officeImageSmall} 640w, ${CONTACT.officeImage} 1200w`}
+          sizes="(max-width: 960px) 100vw, 560px"
+          alt={props.officePhotoAlt}
+          width="1200"
+          height="892"
+          loading="lazy"
+          decoding="async"
+          class="office-photo"
+        />
+      </figure>
+      <div class="office-showcase-copy">
+        <div class="mini-attorney">
+          <img
+            src={CONTACT.portraitImage}
+            srcset={`${CONTACT.portraitImageSmall} 320w, ${CONTACT.portraitImage} 640w`}
+            sizes="96px"
+            alt={props.portraitAlt}
+            width="96"
+            height="96"
+            loading="lazy"
+            decoding="async"
+            class="mini-portrait"
+          />
+          <div>
+            <span class="card-tag">{props.officeCardEyebrow}</span>
+            <h2>{props.officeCardHeading}</h2>
+          </div>
+        </div>
+        <p>{props.officeCardText}</p>
+        <a href={ROUTES.about[props.lang]} class="about-link">{props.aboutLinkLabel}</a>
+      </div>
+    </div>
+
+    <div class="prep-box" data-reveal>
+      <h2>{props.prepHeading}</h2>
+      <div class="prep-grid">
+        {props.prepItems.map((item) => (
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="guides-links" data-reveal>
+      <span>{props.guidesLabel}</span>
+      {props.guides.map((g) => (
+        <a href={g.href}>{g.label}</a>
+      ))}
+    </div>
+  </section>
+
+  <ContactCta lang={props.lang} whatsappMessage={props.whatsappMessage} />
+</Layout>
+
+<style>
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem; }
+  .page-hero {
+    padding: 3.8rem 0 3.2rem;
+    background: linear-gradient(135deg, #0c235c 0%, #14378a 100%);
+    color: #ffffff;
+  }
+  .breadcrumb { display: flex; align-items: center; gap: 0.55rem; font-size: 0.84rem; color: #c2d4f8; margin-bottom: 1rem; }
+  .breadcrumb a { color: #ffffff; text-decoration: none; font-weight: 600; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .meta-label { display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; color: #bdd3ff; margin-bottom: 0.75rem; }
+  h1 { font-family: "Georgia", "Times New Roman", serif; font-size: clamp(1.95rem, 4vw, 3rem); margin: 0 0 1rem; color: #ffffff; }
+  .hero-lead { max-width: 66ch; color: #e2ebfc; font-size: 1.02rem; line-height: 1.72; margin: 0; }
+
+  .contact-section { padding-top: 3rem; }
+  .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+  .contact-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--blue);
+    border-radius: 10px;
+    padding: 1.6rem;
+    box-shadow: 0 6px 20px rgba(20, 55, 138, 0.04);
+  }
+  .card-tag { display: inline-block; font-size: 0.71rem; font-weight: 700; letter-spacing: 0.09em; color: var(--blue); margin-bottom: 0.45rem; }
+  .contact-card h2 { font-family: "Georgia", serif; font-size: 1.28rem; color: var(--blue-dark); margin: 0 0 0.75rem; }
+  .contact-card p { margin: 0 0 1rem; font-size: 0.92rem; color: var(--muted); line-height: 1.65; }
+  .sub-note { font-size: 0.85rem !important; margin-bottom: 0 !important; }
+  .card-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.65rem; padding-top: 0.4rem; }
+  .btn-wa, .btn-blue, .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.68rem 1.05rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 700;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-wa { background: #166534; color: #ffffff; }
+  .btn-blue { background: var(--blue); color: #ffffff; }
+  .btn-outline { border: 1.5px solid var(--blue); color: var(--blue); background: #ffffff; }
+  .btn-wa:hover, .btn-blue:hover, .btn-outline:hover { transform: translateY(-1px); }
+
+  .kvkk-strip {
+    margin: 1.25rem 0 2.2rem;
+    padding: 0.95rem 1.2rem;
+    border-radius: 8px;
+    background: var(--blue-soft);
+    border-left: 4px solid var(--blue);
+    font-size: 0.87rem;
+    color: #24344d;
+  }
+
+  .office-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2.2rem;
+    box-shadow: 0 8px 24px rgba(20, 55, 138, 0.05);
+  }
+  .office-photo-wrap {
+    margin: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .office-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+  .office-showcase-copy {
+    min-width: 0;
+  }
+  .mini-attorney {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.95rem;
+  }
+  .mini-portrait {
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center 14%;
+    border: 2px solid var(--blue-soft);
+    flex-shrink: 0;
+  }
+  .office-showcase-copy h2 {
+    font-family: "Georgia", serif;
+    font-size: 1.32rem;
+    color: var(--blue-dark);
+    margin: 0;
+    line-height: 1.28;
+  }
+  .office-showcase-copy p {
+    margin: 0 0 0.9rem;
+    font-size: 0.93rem;
+    color: var(--muted);
+    line-height: 1.66;
+  }
+  .about-link {
+    display: inline-block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .about-link:hover { text-decoration: underline; }
+
+  .prep-box {
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.85rem;
+  }
+  .prep-box h2 { font-family: "Georgia", serif; font-size: 1.4rem; color: var(--blue-dark); margin: 0 0 1.2rem; }
+  .prep-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+  .prep-grid h3 { font-size: 0.98rem; color: var(--blue-dark); margin: 0 0 0.45rem; }
+  .prep-grid p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+  .guides-links {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .guides-links a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: var(--blue-soft);
+  }
+  .guides-links a:hover { background: var(--blue); color: #ffffff; }
+
+  @media (max-width: 960px) {
+    .cards-grid, .prep-grid, .office-showcase { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .container { padding: 0 1rem; }
+    .page-hero { padding: 2.8rem 0 2.3rem; }
+    .office-showcase { padding: 1.1rem; gap: 1.25rem; }
+    .mini-portrait { width: 88px; height: 88px; border-radius: 12px; }
+    .prep-box { padding: 1.35rem; }
+  }
+</style>

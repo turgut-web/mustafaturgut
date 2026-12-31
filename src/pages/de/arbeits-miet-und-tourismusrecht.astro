@@ -1,0 +1,209 @@
+---
+import GuidePageView from "../../components/GuidePageView.astro";
+import { WHATSAPP_MESSAGES } from "../../config/contact";
+import { ROUTES } from "../../config/i18n";
+---
+
+<GuidePageView
+  lang="de"
+  pageKey="isKira"
+  pageTitle="Arbeits-, Miet- & Tourismusrecht | Av. Mustafa Turgut"
+  pageDescription="Leitfaden zum türkischen Arbeits- und Mietrecht: Arbeitnehmeransprüche im Tourismus, Räumungsklagen und Kurzzeitvermietung (Gesetz 7464) in Muğla."
+  headline="Arbeitsrecht, Räumungsklagen & Tourismusstreitigkeiten in der Türkei"
+  whatsappMessage={WHATSAPP_MESSAGES.deIsKira}
+  homeLabel="Startseite"
+  crumbLabel="Arbeits-, Miet- & Tourismusrecht"
+  metaStrip={[
+    "ARBEITSGESETZ NR. 4857 & TBK NR. 6098",
+    "ARBEITS- & FRIEDENSGERICHTE MUĞLA",
+    "GESETZ NR. 7464 KURZZEITVERMIETUNG",
+  ]}
+  heroLead="Sachlicher Leitfaden zu saisonalen Arbeitsverhältnissen in Hotellerie und Tourismus, Wohn- und Gewerberaumräumungen, Mietfestsetzungen sowie zur touristischen Kurzzeitvermietung nach Gesetz Nr. 7464."
+  directEyebrow="DIREKTE ANTWORT / KERNPUNKTE"
+  directAnswer={`In der Türkei ist vor Klageerhebung sowohl bei <strong>Arbeitsansprüchen und Wiedereinstellungsklagen</strong> als auch bei <strong>Räumungs- und Mietfestsetzungsklagen</strong> (ausgenommen Räumungsvollstreckung wegen Zahlungsverzugs) die <strong>Mediation zwingend</strong>. Arbeitsrechtliche Forderungen verjähren nach <strong>5 Jahren</strong>, Wiedereinstellung erfordert eine Frist von <strong>1 Monat</strong> beim <strong>Arbeitsgericht</strong>; Mietstreitigkeiten entscheidet das <strong>Friedenszivilgericht</strong>.`}
+  tocHeading="INHALT"
+  jumpPills={[
+    { id: "direct-summary", label: "Überblick" },
+    { id: "labor", label: "Arbeit & Tourismus" },
+    { id: "lease", label: "Miete & Räumung" },
+    { id: "short-term", label: "Gesetz Nr. 7464" },
+    { id: "deadlines", label: "Fristen & Unterlagen" },
+    { id: "regional", label: "Regionale Praxis" },
+    { id: "faq", label: "FAQ" },
+    { id: "iletisim-kutusu", label: "Direkter Kontakt" },
+  ]}
+  sections={[
+    {
+      id: "labor",
+      eyebrow: "01 / ARBEITS- & HOTELRECHT",
+      heading: "Arbeitnehmeransprüche, Saisonarbeit & Hotellerie",
+      paragraphs: [
+        "Nach dem türkischen Arbeitsgesetz Nr. 4857 richten sich Abfindung (<em>kıdem tazminatı</em>), Kündigungsentschädigung, Überstunden, Feiertagszuschläge und nicht genommener Urlaub nach Beendigungsgrund und tatsächlicher Arbeitszeit.",
+      ],
+      cards: [
+        {
+          title: "Saisonarbeitsverträge & Ruhensphase",
+          text: "Im Hotel-, Restaurant- und Yachtsektor ruht der Vertrag außerhalb der Saison. Unterbleibt die Wiedereinladung zur nächsten Saison, gilt dies als Arbeitgeberkündigung; frühere Saisonzeiten werden für die Abfindung addiert.",
+        },
+        {
+          title: "Überstunden & Lohnabrechnungen",
+          text: "Hochsaison-Überstunden, Nachtarbeit, Unterkunft/Verpflegung und behauptete Barzahlungen werden anhand von SGK-Meldungen, Kontoauszügen und Schichtplänen geprüft.",
+        },
+      ],
+    },
+    {
+      id: "lease",
+      eyebrow: "02 / MIET- & RÄUMUNGSRECHT",
+      heading: "Räumungsgründe & Mietfestsetzung nach TBK",
+      paragraphs: [
+        "Nach dem türkischen Obligationengesetzbuch (TBK Nr. 6098) genügt der Ablauf eines befristeten Mietvertrags allein nicht zur Räumung; es bedarf eines gesetzlich anerkannten Grundes.",
+      ],
+      grounds: [
+        {
+          tag: "RÄUMUNGSVERPFLICHTUNG",
+          text: "Aufgrund einer nach Übergabe unterzeichneten schriftlichen Räumungsverpflichtung (<em>tahliye taahhütnamesi</em>) muss binnen <strong>1 Monat</strong> ab dem Auszugstermin gehandelt werden.",
+        },
+        {
+          tag: "EIGENBEDARF / NEUERWERBER",
+          text: "Nachgewiesener Wohn- oder Geschäftsbedarf des Vermieters, Erwerbers oder naher Angehöriger berechtigt bei Einhaltung der Fristen zur Räumungsklage.",
+        },
+        {
+          tag: "VERZUG / ZWEI ABMAHNUNGEN",
+          text: `Bei Mietrückstand ist eine <strong>Räumungsvollstreckung mit 30-Tages-Frist</strong> möglich (vgl. <a href="${ROUTES.icra.de}" class="inline-link">Vollstreckungsleitfaden</a>) oder Räumung nach zwei berechtigten Abmahnungen pro Mietjahr.`,
+        },
+        {
+          tag: "MIETFESTSETZUNG NACH 5 JAHREN",
+          text: "Nach 5 Jahren Mietdauer kann das Friedenszivilgericht die Miete anhand vergleichbarer Marktmieten und Billigkeitsabschlägen neu festsetzen.",
+        },
+      ],
+    },
+    {
+      id: "short-term",
+      eyebrow: "03 / KURZZEIT- & SAISONVERMIETUNG",
+      heading: "Gesetz Nr. 7464: Touristische Wohnraumvermietung",
+      paragraphs: [
+        "Einzelvermietungen von <strong>100 Tagen oder weniger</strong> unterliegen dem Gesetz Nr. 7464. Eine Kurzzeitvermietung von Villen oder Wohnungen ohne Genehmigung des Tourismusministeriums zieht empfindliche Bußgelder nach sich.",
+      ],
+      callout: {
+        title: "Einstimmige Eigentümerzustimmung & längere Verträge:",
+        text: "In Mehrfamilienhäusern setzt die Genehmigung die <strong>einstimmige Zustimmung aller Wohnungseigentümer</strong> voraus. Verträge über 100 Tage folgen den allgemeinen TBK-Mietregeln.",
+      },
+    },
+  ]}
+  tableSection={{
+    id: "deadlines",
+    eyebrow: "04 / FRISTEN, GERICHTE & UNTERLAGEN",
+    heading: "Übersichtstabelle zum Arbeits- und Mietrecht",
+    intro:
+      "Formgerechte Mediationsprotokolle und fristgerechte Abmahnungen entscheiden häufig über die Zulässigkeit der Klage.",
+    regionLabel: "Tabelle Fristen Arbeits- und Mietrecht",
+    headers: ["Streitigkeit / Grundlage", "Frist / Verjährung", "Zuständige Stelle", "Wichtige Unterlagen"],
+    rows: [
+      {
+        code: "Gesetz 4857 / 7036",
+        action: "Wiedereinstellungsklage",
+        period: "1 Monat (Mediation)",
+        court: "Arbeitsgericht (z. B. Muğla)",
+        docs: "Kündigung, SGK-Auszug, Vertrag, Mediationsprotokoll",
+      },
+      {
+        code: "Gesetz 4857 Zusatz Art. 3",
+        action: "Abfindung, Überstunden & Urlaubsansprüche",
+        period: "5 Jahre Verjährung",
+        court: "Arbeitsgericht (nach Mediation)",
+        docs: "SGK-Daten, Lohnabrechnungen, Kontoauszüge, Zeugen",
+      },
+      {
+        code: "TBK Art. 352 / İİK Art. 272",
+        action: "Räumung aus Verpflichtungserklärung",
+        period: "1 Monat",
+        court: "Friedensgericht oder Vollstreckungsamt",
+        docs: "Mietvertrag, gültige Verpflichtung, Mahnung",
+      },
+      {
+        code: "TBK Art. 344, 350",
+        action: "Mietfestsetzung & Eigenbedarf",
+        period: "5 Jahre / 1 Monat",
+        court: "Friedensgericht (nach Mediation)",
+        docs: "Mietvertrag, Belege, Notarabmahnung, Mediation",
+      },
+    ],
+  }}
+  regionalSection={{
+    id: "regional",
+    eyebrow: "05 / REGIONALE PRAXIS",
+    heading: "Arbeits- und Mietverfahren in Muğla und Istanbul",
+    paragraphs: [
+      "An den <strong>Arbeitsgerichten in Muğla</strong> sowie in <strong>Fethiye, Bodrum, Marmaris, Milas, Dalaman, Ortaca und Datça</strong> dominieren saisonale Ansprüche aus der Hotellerie. In Göcek, Köyceğiz, Seydikemer und Menteşe sind Räumungen, Mietanpassungen und Gesetz-7464-Fragen besonders häufig.",
+      `<a href="${ROUTES.home.de}" class="inline-link">Kanzlei Av. Mustafa Turgut</a> betreut entsprechende Mandate in Istanbul und Muğla. Für Eigentumsfragen siehe <a href="${ROUTES.gayrimenkul.de}" class="inline-link">Immobilienrecht &amp; Teilungsklagen</a> oder <a href="${ROUTES.contact.de}" class="inline-link">Kontakt</a>.`,
+    ],
+  }}
+  faqSection={{
+    id: "faq",
+    eyebrow: "06 / HÄUFIGE FRAGEN",
+    heading: "Häufig gestellte Fragen",
+    items: [
+      {
+        q: "Welche Fristen gelten für arbeitsrechtliche Ansprüche in der Türkei?",
+        a: "Abfindung, Kündigungsentschädigung, Überstunden und Urlaub verjähren nach 5 Jahren. Für eine Wiedereinstellung ist binnen 1 Monat Mediation zu beantragen.",
+      },
+      {
+        q: "Ist Mediation bei Miet- und Räumungsklagen Pflicht?",
+        a: "Ja. Seit dem 1. September 2023 ist die Mediation zwingende Vorstufe, ausgenommen die titelfreie Räumungsvollstreckung wegen Zahlungsverzugs.",
+      },
+      {
+        q: "Innerhalb welcher Frist greift eine Räumungsverpflichtung?",
+        a: "Nach Art. 352/1 TBK muss binnen 1 Monat ab dem angegebenen Auszugsdatum Vollstreckung oder Klage eingeleitet werden.",
+      },
+      {
+        q: "Haben Saisonkräfte in Hotels Anspruch auf Abfindung?",
+        a: "Wird eine Saisonkraft in der Folgesaison nicht wieder abgerufen und übersteigt die Gesamtdienstzeit 1 Jahr, kommt eine Abfindung in Betracht.",
+      },
+      {
+        q: "Was gilt für Kurzzeitvermietungen bis 100 Tage?",
+        a: "Nach Gesetz Nr. 7464 sind eine Genehmigung des Tourismusministeriums und die einstimmige Zustimmung aller Wohnungseigentümer erforderlich.",
+      },
+    ],
+  }}
+  disclaimer="Dieser Inhalt dient ausschließlich der allgemeinen Information; jeder Einzelfall ist anhand seiner eigenen Unterlagen und gesetzlichen Fristen zu prüfen."
+  sidebarMetricsHeading="KRITISCHE FRISTEN"
+  sidebarMetrics={[
+    { value: "1 Monat", label: "Wiedereinstellung & Räumungsverpflichtung" },
+    { value: "5 Jahre", label: "Arbeitsforderungen / Mietfestsetzung" },
+    { value: "100 Tage", label: "Grenze für Kurzzeitvermietung (Nr. 7464)" },
+  ]}
+  sidebarMetricsNote="Die Pflichtmediation hemmt laufende Fristen; Maßstab bleiben die konkreten Belege."
+  sidebarContactHeading="DIREKTER KONTAKT"
+  sidebarContactText="Kontaktieren Sie unsere Kanzlei direkt bei Fragen zu Arbeits-, Miet- oder Räumungsstreitigkeiten."
+  sidebarContactLinkLabel="Kontakt & Anfrage →"
+  relatedEyebrow="WEITERE THEMEN"
+  relatedHeading="Weitere Tätigkeitsbereiche"
+  relatedLinkLabel="Leitfaden lesen →"
+  relatedAreas={[
+    {
+      code: "01 / IMMOBILIEN & TEILUNG",
+      href: ROUTES.gayrimenkul.de,
+      title: "Immobilienrecht & Teilungsklagen",
+      desc: "Miteigentum, Agrarland (Gesetz Nr. 5403) und Teilungsklagen (İzale-i Şuyu).",
+    },
+    {
+      code: "02 / VOLLSTRECKUNG & AUKTION",
+      href: ROUTES.icra.de,
+      title: "Zwangsvollstreckung & Versteigerung",
+      desc: "Mietrückstands-Vollstreckung und Versteigerungsanfechtung nach Art. 134 İİK.",
+    },
+  ]}
+  serviceTypes={[
+    "Türkisches Arbeitsrecht",
+    "Saisonarbeit im Tourismus",
+    "Mietrecht & Räumungsklagen",
+    "Kurzzeitvermietung (Gesetz Nr. 7464)",
+  ]}
+  areaServedSchema={[
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Istanbul" },
+  ]}
+/>

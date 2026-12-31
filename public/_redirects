@@ -1,7 +1,9 @@
 # Eski faydali Turkce sayfalar icin kalici 301 yonlendirmeleri
 # Eski WooCommerce/demo sayfalari (portfolio, products-by-id, recent-products, shop, product) bilerek yonlendirilmez; gercek 404 donerek Google dizininden silinir.
-/hakkimizda / 301
-/hakkimizda/ / 301
+/hakkimizda /hakkimda/ 301
+/hakkimizda/ /hakkimda/ 301
+/is-kira-ve-turizm-hukuku /is-kira-ve-turizm-uyusmazliklari/ 301
+/is-kira-ve-turizm-hukuku/ /is-kira-ve-turizm-uyusmazliklari/ 301
 /ozel-hukuk / 301
 /ozel-hukuk/ / 301
 /kamu-hukuku / 301

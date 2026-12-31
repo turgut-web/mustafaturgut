@@ -1,0 +1,95 @@
+---
+import AboutPageView from "../../components/AboutPageView.astro";
+import { WHATSAPP_MESSAGES } from "../../config/contact";
+import { ROUTES } from "../../config/i18n";
+---
+
+<AboutPageView
+  lang="de"
+  pageTitle="Über mich | Kanzlei Muğla & Istanbul | Av. Mustafa Turgut"
+  pageDescription="Über Av. Mustafa Turgut: Prozessführung in Istanbul und Muğla (Fethiye, Bodrum, Marmaris), Mediationsausbildung sowie Immobilien- und Mietrecht."
+  whatsappMessage={WHATSAPP_MESSAGES.deAbout}
+  homeLabel="Startseite"
+  crumbLabel="Über mich"
+  eyebrow="PROFIL & ARBEITSWEISE"
+  h1="Strategische, systematische und lösungsorientierte Rechtsvertretung"
+  heroLead="Langjährige aktive Prozess- und Vollstreckungspraxis an den Gerichten in Istanbul und in der Provinz Muğla — insbesondere Fethiye, Bodrum und Marmaris — auf Basis des türkischen Rechts und der Yargıtay-Rechtsprechung."
+  portraitAlt="Porträt von Rechtsanwalt Mustafa Turgut in Robe"
+  portraitCaptionName="Av. Mustafa Turgut"
+  portraitCaptionRole="Rechtsanwalt • Gerichte Istanbul & Muğla"
+  introHeading="Berufliches Profil und Arbeitsansatz"
+  introParagraphs={[
+    "Av. Mustafa Turgut konzentriert seine langjährige aktive Anwaltspraxis auf das Immobilienrecht und Teilungsklagen, Zwangsvollstreckungen und die Anfechtung elektronischer Zwangsversteigerungen, Miet- und Räumungsverfahren sowie Arbeits- und Tourismusstreitigkeiten. Jedes Mandat wird ganzheitlich anhand von Beweismitteln, Fristen und Verfahrensrisiken strukturiert.",
+    "Durch die absolvierte Grundausbildung in Mediation bei der türkischen Anwaltskammer (TBB) verbindet die Kanzlei prozessuale Konsequenz mit einer verhandlungsorientierten Perspektive. Wo eine einvernehmliche Regelung wirtschaftlich sinnvoll ist, werden tragfähige Lösungen erarbeitet; im Streitverfahren wird konsequente Verfahrensdisziplin gewahrt.",
+    "Die rechtliche Bewertung stützt sich ausschließlich auf geltendes Gesetzesrecht und gefestigte Entscheidungen des türkischen Kassationshofs (Yargıtay). Mandanten im In- und Ausland erhalten klare, nachvollziehbare Statusberichte.",
+  ]}
+  officeAlt="Kanzleiräume von Av. Mustafa Turgut in Bakırköy, Istanbul"
+  officeEyebrow="KANZLEI & GERICHTSBEZIRKE"
+  officeHeading="Kanzleisitz in Istanbul & aktive Vertretung in Muğla"
+  officeParagraphs={[
+    "Mandate vor den Gerichten in Istanbul werden von unserem Kanzleisitz in Bakırköy/Istanbul aus bearbeitet. Parallel erfolgt eine aktive Prozess- und Vollstreckungsvertretung in allen Bezirken von Muğla — darunter Fethiye, Göcek, Seydikemer, Dalaman, Ortaca, Bodrum, Marmaris, Milas, Datça und Menteşe — über UYAP-Koordination sowie persönliche Termin- und Ortsterminwahrnehmung.",
+    "Mit dem für April 2027 geplanten physischen Kanzleiumzug nach Fethiye wird die Vor-Ort-Präsenz an der Ägäisküste weiter ausgebaut. Die Erstkommunikation ist direkt auf Türkisch, Englisch, Russisch und Deutsch möglich.",
+  ]}
+  officeFacts={[
+    { label: "Kanzleisitz", value: "Bakırköy / Istanbul" },
+    { label: "Region Muğla", value: "Fethiye, Bodrum, Marmaris & alle Bezirke" },
+    { label: "Ausbildung", value: "TBB-Mediationsgrundausbildung" },
+    { label: "Erstkontakt-Sprachen", value: "Türkisch, Englisch, Russisch, Deutsch" },
+  ]}
+  principlesEyebrow="ARBEITSGRUNDSÄTZE"
+  principlesHeading="Verlässliche Standards für jedes Mandat"
+  principles={[
+    {
+      tag: "01 / STRATEGIE",
+      title: "Gesetzes- und Rechtsprechungsorientierung",
+      text: "Vor jeder Klage oder Vollstreckung werden Grundbuchauszüge, Zustellungsurkunden, Fristen und aktuelle Yargıtay-Entscheidungen sorgfältig geprüft.",
+    },
+    {
+      tag: "02 / PROZESS & MEDIATION",
+      title: "Gerichtliche und verhandlungsorientierte Sicht",
+      text: "Die TBB-Mediationsausbildung ermöglicht es, Pflichtmediationen konstruktiv zu nutzen und strittige Ansprüche vor Gericht entschlossen zu vertreten.",
+    },
+    {
+      tag: "03 / TRANSPARENZ",
+      title: "Nachvollziehbare Information im Verfahren",
+      text: "UYAP-Einträge, Gutachten, Sitzungsprotokolle und Fristen werden verständlich und strukturiert ohne unnötiges Fachjargon erläutert.",
+    },
+    {
+      tag: "04 / ERREICHBARKEIT",
+      title: "Mehrsprachige direkte Erstkommunikation",
+      text: "Anfragen aus der Türkei oder dem Ausland können auf Deutsch, Türkisch, Englisch oder Russisch direkt per WhatsApp oder Telegram erfolgen.",
+    },
+  ]}
+  areasEyebrow="SCHWERPUNKTE"
+  areasHeading="Zentrale Tätigkeitsbereiche"
+  areaLinkLabel="Leitfaden lesen →"
+  areas={[
+    {
+      code: "01 / IMMOBILIEN & TEILUNG",
+      href: ROUTES.gayrimenkul.de,
+      title: "Immobilienrecht & Teilungsklagen",
+      desc: "Agrarland (Gesetz Nr. 5403), Teilungsklagen (İzale-i Şuyu), Grundbuchklagen, Vorkaufsrecht und Aufbauten (Muhdesat).",
+    },
+    {
+      code: "02 / VOLLSTRECKUNG & AUKTION",
+      href: ROUTES.icra.de,
+      title: "Zwangsvollstreckung & Versteigerung",
+      desc: "Forderungseinzug, Schätzungseinwand, UYAP e-Satış Prüfung und Anfechtung nach Art. 134 İİK.",
+    },
+    {
+      code: "03 / ARBEIT, MIETE & TOURISMUS",
+      href: ROUTES.isKira.de,
+      title: "Arbeits-, Miet- & Tourismusrecht",
+      desc: "Saisonarbeitsansprüche im Tourismus, Mieterhöhung, Räumungsklagen und Kurzzeitvermietung (Gesetz Nr. 7464).",
+    },
+  ]}
+  disclaimer="Dieser Inhalt dient ausschließlich der allgemeinen Information; jeder Einzelfall ist anhand seiner eigenen Unterlagen und gesetzlichen Fristen zu prüfen."
+  jobTitleSchema="Rechtsanwalt (Avukat)"
+  areaServedSchema={[
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Istanbul" },
+  ]}
+/>

@@ -1,0 +1,227 @@
+---
+import GuidePageView from "../../components/GuidePageView.astro";
+import { WHATSAPP_MESSAGES } from "../../config/contact";
+import { ROUTES } from "../../config/i18n";
+---
+
+<GuidePageView
+  lang="de"
+  pageKey="icra"
+  pageTitle="Zwangsvollstreckung & Versteigerung | Av. Mustafa Turgut"
+  pageDescription="Türkisches Vollstreckungsrecht: Schätzungseinwand, UYAP e-Satış Auktionen und Anfechtung der Zwangsversteigerung (Art. 134 İİK) in Muğla & Istanbul."
+  headline="Zwangsvollstreckung, Forderungseinzug & Anfechtung von Versteigerungen"
+  whatsappMessage={WHATSAPP_MESSAGES.deIcra}
+  homeLabel="Startseite"
+  crumbLabel="Vollstreckung & Versteigerung"
+  metaStrip={[
+    "GESETZ NR. 2004 (İİK)",
+    "GERICHTE IN MUĞLA • ISTANBUL",
+    "UYAP e-SATIŞ VERSTEIGERUNGEN",
+  ]}
+  heroLead="Sachlicher Leitfaden zur Einleitung von Zwangsvollstreckungen in der Türkei, zur Überprüfung von Verkehrswertgutachten sowie zur Anfechtung fehlerhafter UYAP e-Satış Auktionen nach Artikel 134 İİK."
+  directEyebrow="DIREKTE ANTWORT / KERNPUNKTE"
+  directAnswer={`Die <strong>Anfechtung der Zwangsversteigerung (<em>ihalenin feshi</em>)</strong> ermöglicht die Aufhebung einer elektronischen Gerichtsauktion, wenn Zustellungs-, Schätzungs-, Bedingungs- oder Gebotsvorschriften verletzt wurden. Der Antrag ist in der Regel binnen <strong>7 Tagen ab Auktionstermin</strong> (bei fehlender Zustellung binnen 7 Tagen ab Kenntnis, höchstens 1 Jahr) beim <strong>Vollstreckungsgericht (<em>İcra Hukuk Mahkemesi</em>)</strong> bzw. bei Teilungsversteigerungen beim <strong>Friedenszivilgericht (<em>Sulh Hukuk Mahkemesi</em>)</strong> einzureichen; bei Abweisung droht eine Geldstrafe bis <strong>10 % des Zuschlagspreises</strong>.`}
+  tocHeading="INHALT"
+  jumpPills={[
+    { id: "direct-summary", label: "Überblick" },
+    { id: "proceedings", label: "Vollstreckungsarten" },
+    { id: "valuation", label: "Wertgutachten & e-Satış" },
+    { id: "cancellation", label: "Anfechtung (Art. 134)" },
+    { id: "deadlines", label: "Fristen & Unterlagen" },
+    { id: "regional", label: "Regionale Praxis" },
+    { id: "faq", label: "FAQ" },
+    { id: "iletisim-kutusu", label: "Direkter Kontakt" },
+  ]}
+  sections={[
+    {
+      id: "proceedings",
+      eyebrow: "01 / FORDERUNGSEINZUG",
+      heading: "Arten der Zwangsvollstreckung in der Türkei",
+      paragraphs: [
+        "Nach dem türkischen <strong>Zwangsvollstreckungs- und Konkursgesetz (Nr. 2004 — İİK)</strong> vermeidet die richtige Wahl des Verfahrenswegs unnötige Verzögerungen und schützt die Kosten- und Beitreibungseffizienz.",
+      ],
+      cards: [
+        {
+          title: "Titelfreie Vollstreckung & Wechselverfahren",
+          text: "Bei Rechnungen oder Verträgen greift das <strong>allgemeine titelfreie Verfahren</strong>. Bei Schecks und Wechseln gilt das strengere <strong>Wechselverfahren</strong> mit verkürzter 5-Tages-Frist.",
+        },
+        {
+          title: "Titelvollstreckung & Pfandverwertung",
+          text: "Gerichtsurteile und vollstreckbare Mediationsprotokolle unterliegen der <strong>Titelvollstreckung</strong>. Hypotheken- oder pfandgesicherte Forderungen werden vorrangig über die <strong>Pfandverwertung</strong> durchgesetzt.",
+        },
+      ],
+    },
+    {
+      id: "valuation",
+      eyebrow: "02 / BEWERTUNG & ELEKTRONISCHE AUKTION",
+      heading: "Schätzungseinwand und UYAP e-Satış Verfahren",
+      paragraphs: [
+        "Vor der Versteigerung ist eine amtliche <strong>Verkehrswertschätzung (<em>kıymet takdiri</em>)</strong> zwingend. Erhebliche Abweichungen vom Marktwert gefährden sowohl Schuldner- als auch Gläubigerinteressen.",
+      ],
+      steps: [
+        {
+          num: "01",
+          title: "Zustellung & 7-Tages-Einwand gegen die Schätzung",
+          text: "Nach Zustellung des Gutachtens kann binnen <strong>7 Tagen</strong> beim Vollstreckungsgericht eine Neubegutachtung mit Ortstermin beantragt werden (Art. 128/a İİK).",
+        },
+        {
+          num: "02",
+          title: "Prüfung der Versteigerungsbekanntmachung",
+          text: "Bekanntmachung und Bedingungen müssen Schuldner, Gläubiger und eingetragenen Beteiligten ordnungsgemäß zugestellt werden (Gesetz Nr. 7201). Zustellungsfehler zählen zu den häufigsten Aufhebungsgründen.",
+        },
+        {
+          num: "03",
+          title: "Elektronisches Bieterverfahren auf UYAP e-Satış",
+          text: "Seit der Reform durch Gesetz Nr. 7343 erfolgen Gerichtsauktionen über <strong>UYAP e-Satış</strong>. Das Höchstgebot muss mindestens <strong>50 % des Schätzwerts</strong> zuzüglich vorrangiger Rechte und Kosten decken (Art. 129 İİK).",
+        },
+      ],
+    },
+    {
+      id: "cancellation",
+      eyebrow: "03 / PRÜFUNG NACH ART. 134 İİK",
+      heading: "Anfechtung der Versteigerung: Gründe, Berechtigte & Risiken",
+      paragraphs: [
+        `Bei Vollstreckungsauktionen entscheidet das <strong>Vollstreckungsgericht</strong>; bei Versteigerungen nach Teilungsklagen (<a href="${ROUTES.gayrimenkul.de}" class="inline-link">İzale-i Şuyu</a>) das <strong>Friedenszivilgericht</strong>.`,
+        "Antragsberechtigt sind gemäß Art. 134/2 İİK der betreibende Gläubiger, der Schuldner, im Register eingetragene Beteiligte, Inhaber beschränkter dinglicher Rechte sowie mitbietende Auktionsteilnehmer bei nachgewiesenem Rechtsinteresse.",
+      ],
+      grounds: [
+        {
+          tag: "ZUSTELLUNG / VERFAHREN",
+          text: "Fehlende oder fehlerhafte Zustellung der Verkaufsanzeige, Durchführung vor Rechtskraft der Schätzung oder nach Ablauf ihrer 2-jährigen Gültigkeitsdauer.",
+        },
+        {
+          tag: "BIETEN / e-SATIŞ",
+          text: "Technische Portalstörungen, die Gebote verhindern, Zuschlag unterhalb der Schwelle nach Art. 129 İİK oder Verstoß gegen die Auktionsbedingungen.",
+        },
+        {
+          tag: "ABSPRACHEN / WETTBEWERB",
+          text: "Behinderung von Bietern, unzulässige Absprachen oder Beeinträchtigung des freien Wettbewerbs während der Versteigerung.",
+        },
+        {
+          tag: "WESENTLICHER IRRTUM",
+          text: "Gravierende Abweichungen zwischen ausgeschriebener Fläche, Baurecht oder Grundbucheintrag und den tatsächlichen Verhältnissen.",
+        },
+      ],
+      callout: {
+        title: "Geldstrafe, Gebühren & Sicherheitsleistung:",
+        text: "Wird der Anfechtungsantrag in der Sache abgewiesen, kann eine Strafe von bis zu <strong>10 % des Zuschlagspreises</strong> verhängt werden; je nach Rolle des Antragstellers fallen zudem verhältnismäßige Gebühren und Sicherheiten an.",
+      },
+    },
+  ]}
+  tableSection={{
+    id: "deadlines",
+    eyebrow: "04 / FRISTEN, GERICHTE & UNTERLAGEN",
+    heading: "Übersichtstabelle: Gesetzliche Fristen & Zuständigkeiten",
+    intro:
+      "Fristen im türkischen Vollstreckungsrecht gehören zur öffentlichen Ordnung und werden von Amts wegen geprüft.",
+    regionLabel: "Tabelle der Fristen im Vollstreckungsrecht",
+    headers: ["Maßnahme / Grundlage", "Frist", "Zuständige Stelle", "Wichtige Unterlagen"],
+    rows: [
+      {
+        code: "İİK Art. 62",
+        action: "Widerspruch gegen Zahlungsbefehl",
+        period: "7 Tage",
+        court: "Vollstreckungsamt (z. B. Fethiye)",
+        docs: "Zahlungsbefehl, Zustellungsbeleg, Einspruch, Zahlungsnachweise",
+      },
+      {
+        code: "İİK Art. 168",
+        action: "Einwand bei Scheck- / Wechselverfahren",
+        period: "5 Tage",
+        court: "Vollstreckungsgericht (İcra Hukuk)",
+        docs: "Vollstreckungsantrag, Urkundenkopie, Unterschrifts- oder Schuldeinwand",
+      },
+      {
+        code: "İİK Art. 128/a",
+        action: "Einwand gegen Wertschätzung",
+        period: "7 Tage",
+        court: "Vollstreckungsgericht (Teilung: Friedensgericht)",
+        docs: "Gutachten, Zustellungsnachweis, Vergleichsdaten",
+      },
+      {
+        code: "İİK Art. 134",
+        action: "Anfechtung der Versteigerung (Regel / Grenze)",
+        period: "7 Tage / 1 Jahr",
+        court: "Vollstreckungsgericht / Friedenszivilgericht",
+        docs: "Verkaufsanzeige, Zustellungen, UYAP e-Satış Protokoll, Tapu",
+      },
+    ],
+  }}
+  regionalSection={{
+    id: "regional",
+    eyebrow: "05 / REGIONALE PRAXIS",
+    heading: "Vollstreckungs- und Auktionspraxis in Muğla & Istanbul",
+    paragraphs: [
+      "Vor dem <strong>Vollstreckungsamt und Vollstreckungsgericht Fethiye</strong> stehen Schätzungs- und Zustellungsfragen bei geteilten Agrarflächen rund um Göcek, Seydikemer und Dalaman häufig im Vordergrund. In <strong>Bodrum, Marmaris, Milas, Ortaca, Datça und Menteşe</strong> dominieren Ferienimmobilien und Hypothekenverwertungen.",
+      `<a href="${ROUTES.home.de}" class="inline-link">Kanzlei Av. Mustafa Turgut</a> koordiniert Mandate in Istanbul und Muğla über UYAP und persönliche Termine. Siehe auch <a href="${ROUTES.gayrimenkul.de}" class="inline-link">Immobilienrecht &amp; Teilungsklagen</a> sowie <a href="${ROUTES.isKira.de}" class="inline-link">Arbeits-, Miet- &amp; Tourismusrecht</a>.`,
+    ],
+  }}
+  faqSection={{
+    id: "faq",
+    eyebrow: "06 / HÄUFIGE FRAGEN",
+    heading: "Häufig gestellte Fragen",
+    items: [
+      {
+        q: "Welche Frist gilt für die Anfechtung einer Zwangsversteigerung in der Türkei?",
+        a: "Nach Art. 134 İİK grundsätzlich 7 Tage ab Auktionstermin beim Vollstreckungsgericht. Bei fehlender Zustellung läuft die 7-Tages-Frist ab Kenntnis, maximal jedoch 1 Jahr ab Versteigerung.",
+      },
+      {
+        q: "Droht bei Abweisung des Antrags eine Geldstrafe?",
+        a: "Ja. Bei Abweisung in der Sache kann eine Strafe bis 10 % des Zuschlagspreises verhängt werden; je nach Beteiligtenstellung kommen Gebühren und Sicherheitsleistungen hinzu.",
+      },
+      {
+        q: "Welches Gericht entscheidet bei Teilungsversteigerungen (İzale-i Şuyu)?",
+        a: "Zuständig ist das Friedenszivilgericht, dem das Verkaufsamt untersteht (z. B. Fethiye oder Bodrum), nicht das Vollstreckungsgericht.",
+      },
+      {
+        q: "Kann man eine Auktion allein wegen zu niedrigem Preis anfechten?",
+        a: "Wurde das Gutachten ordnungsgemäß zugestellt und binnen 7 Tagen nicht beanstandet, reicht ein niedriger Schätzwert allein nicht. Zustellungsfehler oder abgelaufene 2-Jahres-Gutachten sind jedoch angreifbar.",
+      },
+      {
+        q: "Wie können Eigentümer aus Deutschland Vollstreckungsakten prüfen lassen?",
+        a: "Mit einer notariellen oder konsularischen Vollmacht (mit Apostille) können UYAP-Akten, Zustellungen und Fristen aus der Ferne geprüft und gewahrt werden.",
+      },
+    ],
+  }}
+  disclaimer="Dieser Inhalt dient ausschließlich der allgemeinen Information; jeder Einzelfall ist anhand seiner eigenen Unterlagen und gesetzlichen Fristen zu prüfen."
+  sidebarMetricsHeading="KRITISCHE FRISTEN"
+  sidebarMetrics={[
+    { value: "7 Tage", label: "Versteigerungsanfechtung & Schätzungseinwand" },
+    { value: "5 Tage", label: "Einwand im Wechsel- / Scheckverfahren" },
+    { value: "1 Jahr", label: "Höchstfrist bei Zustellungsmängeln" },
+  ]}
+  sidebarMetricsNote="Alle Fristen müssen individuell anhand der Zustellungsbelege und UYAP-Daten bestimmt werden."
+  sidebarContactHeading="DIREKTER KONTAKT"
+  sidebarContactText="Kontaktieren Sie unsere Kanzlei direkt bei Fragen zu Vollstreckung oder Auktionen in Muğla und Istanbul."
+  sidebarContactLinkLabel="Kontakt & Anfrage →"
+  relatedEyebrow="WEITERE THEMEN"
+  relatedHeading="Weitere Tätigkeitsbereiche"
+  relatedLinkLabel="Leitfaden lesen →"
+  relatedAreas={[
+    {
+      code: "01 / IMMOBILIEN & TEILUNG",
+      href: ROUTES.gayrimenkul.de,
+      title: "Immobilienrecht & Teilungsklagen",
+      desc: "Miteigentum, Agrarland (Gesetz Nr. 5403), Vorkaufsrecht und İzale-i Şuyu.",
+    },
+    {
+      code: "03 / ARBEIT, MIETE & TOURISMUS",
+      href: ROUTES.isKira.de,
+      title: "Arbeits-, Miet- & Tourismusrecht",
+      desc: "Mietrückstände, Räumungsklagen und Kurzzeitvermietung nach Gesetz Nr. 7464.",
+    },
+  ]}
+  serviceTypes={[
+    "Türkisches Zwangsvollstreckungsrecht",
+    "Schätzungseinwand (Art. 128/a İİK)",
+    "Anfechtung von Zwangsversteigerungen (Art. 134 İİK)",
+    "UYAP e-Satış Prüfung",
+  ]}
+  areaServedSchema={[
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Istanbul" },
+  ]}
+/>

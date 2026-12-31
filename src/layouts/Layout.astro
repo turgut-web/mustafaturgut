@@ -1,15 +1,26 @@
 ---
 import { CONTACT, WHATSAPP_MESSAGES, getTelegramLink, getWhatsAppLink } from "../config/contact";
+import {
+  UI_STRINGS,
+  ROUTES,
+  getAlternateUrls,
+  getLanguageSwitchLinks,
+  type Locale,
+  type PageKey,
+} from "../config/i18n";
 
 interface Props {
   title: string;
   description?: string;
-  lang?: "tr" | "en";
+  lang?: Locale;
+  pageKey?: PageKey;
   canonical?: string;
   ogType?: "website" | "article";
   ogImage?: string;
   alternateTr?: string;
   alternateEn?: string;
+  alternateRu?: string;
+  alternateDe?: string;
   whatsappMessage?: string;
   robots?: string;
   omitCanonical?: boolean;
@@ -20,26 +31,23 @@ const {
   title,
   description,
   lang = "tr",
+  pageKey,
   canonical,
   ogType = "website",
-  ogImage = "/images/logo-mustafa-turgut.png",
+  ogImage = CONTACT.portraitImage,
   alternateTr,
   alternateEn,
+  alternateRu,
+  alternateDe,
   whatsappMessage,
   robots = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   omitCanonical = false,
   jsonLd,
 } = Astro.props;
 
-const isEn = lang === "en";
-const siteName = isEn
-  ? "Av. Mustafa Turgut Law Office"
-  : CONTACT.officeName;
-const metaDescription =
-  description ||
-  (isEn
-    ? "Av. Mustafa Turgut Law Office — Legal information and representation across Muğla (Fethiye, Bodrum, Marmaris) and Istanbul."
-    : "Av. Mustafa Turgut Hukuk Bürosu — Muğla ilçeleri ve İstanbul ekseninde taşınmaz, icra, ihalenin feshi, kira ve iş hukuku bilgilendirme platformu.");
+const ui = UI_STRINGS[lang];
+const siteName = ui.siteName;
+const metaDescription = description || ui.defaultDescription;
 const fullTitle = title.includes("Av. Mustafa Turgut")
   ? title
   : `${title} | Av. Mustafa Turgut`;
@@ -53,10 +61,26 @@ const ogImageUrl = ogImage.startsWith("http")
   ? ogImage
   : `${siteOrigin}${ogImage.startsWith("/") ? ogImage : `/${ogImage}`}`;
 
-const floatingWaHref = getWhatsAppLink(
-  whatsappMessage || (isEn ? WHATSAPP_MESSAGES.en : WHATSAPP_MESSAGES.home)
-);
+const altMap = pageKey ? getAlternateUrls(pageKey) : null;
+const hreflangTr = alternateTr || altMap?.tr;
+const hreflangEn = alternateEn || altMap?.en;
+const hreflangRu = alternateRu || altMap?.ru;
+const hreflangDe = alternateDe || altMap?.de;
+const langLinks = getLanguageSwitchLinks(pageKey);
+
+const defaultWaMsg =
+  lang === "en"
+    ? WHATSAPP_MESSAGES.en
+    : lang === "ru"
+    ? WHATSAPP_MESSAGES.ru
+    : lang === "de"
+    ? WHATSAPP_MESSAGES.de
+    : WHATSAPP_MESSAGES.home;
+
+const floatingWaHref = getWhatsAppLink(whatsappMessage || defaultWaMsg);
 const floatingTgHref = getTelegramLink();
+const homeHref = ROUTES.home[lang];
+const contactHref = ROUTES.contact[lang];
 
 const websiteSchema = {
   "@context": "https://schema.org",
@@ -64,26 +88,11 @@ const websiteSchema = {
   "@id": `${siteOrigin}/#website`,
   url: `${siteOrigin}/`,
   name: CONTACT.officeName,
-  inLanguage: isEn ? "en-US" : "tr-TR",
+  inLanguage: ui.inLanguage,
 };
 
 const pageSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const schemas = [websiteSchema, ...pageSchemas];
-
-const nav = isEn
-  ? [
-      { href: "/en/", label: "Home" },
-      { href: "/iletisim/", label: "Contact" },
-      { href: "/", label: "Türkçe" },
-    ]
-  : [
-      { href: "/", label: "Ana Sayfa" },
-      { href: "/icra-ve-ihalenin-feshi/", label: "İcra ve İhale" },
-      { href: "/gayrimenkul-ve-izale-i-suyu/", label: "Gayrimenkul" },
-      { href: "/is-kira-ve-turizm-uyusmazliklari/", label: "İş ve Kira" },
-      { href: "/iletisim/", label: "İletişim" },
-      { href: "/en/", label: "EN" },
-    ];
 ---
 <!doctype html>
 <html lang={lang}>
@@ -95,9 +104,11 @@ const nav = isEn
     <meta name="description" content={metaDescription} />
     {!omitCanonical && <link rel="canonical" href={canonicalUrl} />}
 
-    {alternateTr && <link rel="alternate" hreflang="tr" href={alternateTr} />}
-    {alternateEn && <link rel="alternate" hreflang="en" href={alternateEn} />}
-    {alternateTr && <link rel="alternate" hreflang="x-default" href={alternateTr} />}
+    {!omitCanonical && hreflangTr && <link rel="alternate" hreflang="tr" href={hreflangTr} />}
+    {!omitCanonical && hreflangEn && <link rel="alternate" hreflang="en" href={hreflangEn} />}
+    {!omitCanonical && hreflangRu && <link rel="alternate" hreflang="ru" href={hreflangRu} />}
+    {!omitCanonical && hreflangDe && <link rel="alternate" hreflang="de" href={hreflangDe} />}
+    {!omitCanonical && hreflangTr && <link rel="alternate" hreflang="x-default" href={hreflangTr} />}
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
@@ -109,7 +120,7 @@ const nav = isEn
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={siteName} />
-    <meta property="og:locale" content={isEn ? "en_US" : "tr_TR"} />
+    <meta property="og:locale" content={ui.ogLocale} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonicalUrl} />
@@ -126,9 +137,9 @@ const nav = isEn
     <slot name="head" />
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header" id="site-header">
       <div class="nav-wrap">
-        <a href={isEn ? "/en/" : "/"} class="brand" aria-label={siteName}>
+        <a href={homeHref} class="brand" aria-label={siteName}>
           <img
             src="/images/logo-mustafa-turgut.png"
             alt={CONTACT.officeName}
@@ -140,9 +151,9 @@ const nav = isEn
           />
         </a>
 
-        <nav class="nav-links" aria-label={isEn ? "Main navigation" : "Ana menü"}>
-          {nav.map((item) => {
-            const isCurrent = Astro.url.pathname === item.href;
+        <nav class="nav-links" aria-label={ui.navAriaLabel}>
+          {ui.navItems.map((item) => {
+            const isCurrent = normalizedPath === item.href;
             return (
               <a href={item.href} aria-current={isCurrent ? "page" : undefined}>
                 {item.label}
@@ -151,47 +162,130 @@ const nav = isEn
           })}
         </nav>
 
-        <div class="header-contact">
+        <div class="header-right">
+          <div class="lang-switch desktop-lang" role="navigation" aria-label={ui.langAriaLabel}>
+            {langLinks.map((l) => (
+              <a
+                href={l.href}
+                title={l.title}
+                hreflang={l.code}
+                class={l.code === lang ? "lang-pill is-active" : "lang-pill"}
+                aria-current={l.code === lang ? "true" : undefined}
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+
           <div class="phone-stack">
             <a href={CONTACT.mobileTelHref} class="phone-link">
-              {isEn ? CONTACT.mobileInternationalDisplay : CONTACT.mobileDisplay}
+              {lang === "tr" ? CONTACT.mobileDisplay : CONTACT.mobileInternationalDisplay}
             </a>
             <a href={CONTACT.landlineTelHref} class="phone-link sub">
               {CONTACT.landlineDisplay}
             </a>
           </div>
-          <a href={isEn ? "#iletisim-kutusu" : "/iletisim/"} class="header-btn">
-            {isEn ? "Ask a Lawyer" : "Avukata Sor"}
+
+          <a href={contactHref} class="header-btn">
+            {ui.headerCtaLabel}
           </a>
+        </div>
+
+        <div class="mobile-bar-actions">
+          <div class="lang-switch mobile-lang" role="navigation" aria-label={ui.langAriaLabel}>
+            {langLinks.map((l) => (
+              <a
+                href={l.href}
+                title={l.title}
+                hreflang={l.code}
+                class={l.code === lang ? "lang-pill is-active" : "lang-pill"}
+                aria-current={l.code === lang ? "true" : undefined}
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label={ui.menuOpenLabel}
+            data-label-open={ui.menuOpenLabel}
+            data-label-close={ui.menuCloseLabel}
+          >
+            <svg class="icon-open" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M6 6l12 12M18 6l-12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <div class="drawer-inner">
+          <nav class="drawer-nav" aria-label={ui.navAriaLabel}>
+            {ui.navItems.map((item) => {
+              const isCurrent = normalizedPath === item.href;
+              return (
+                <a href={item.href} aria-current={isCurrent ? "page" : undefined}>
+                  {item.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <div class="drawer-contact">
+            <a href={CONTACT.mobileTelHref} class="drawer-phone">
+              {lang === "tr" ? CONTACT.mobileDisplay : CONTACT.mobileInternationalDisplay}
+            </a>
+            <a href={CONTACT.landlineTelHref} class="drawer-phone sub">
+              {CONTACT.landlineDisplay}
+            </a>
+            <a href={contactHref} class="drawer-cta">
+              {ui.headerCtaLabel}
+            </a>
+          </div>
         </div>
       </div>
     </header>
 
     <main><slot /></main>
 
-    <div class="float-cta" aria-label={isEn ? "Direct messaging" : "Doğrudan mesajlaşma"}>
+    <div class="float-cta" aria-label={ui.directMessagingLabel}>
       <a
         href={floatingWaHref}
         target="_blank"
         rel="noopener noreferrer"
         class="cta-wa"
+        aria-label="WhatsApp"
       >
-        WhatsApp
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.44 15.08L2 22l5.05-1.56A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3 .93.96-2.92-.2-.31A8.2 8.2 0 1 1 12.04 20.1Zm4.5-6.15c-.25-.12-1.46-.72-1.68-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.53.06a6.73 6.73 0 0 1-1.98-1.22 7.42 7.42 0 0 1-1.37-1.7c-.14-.25-.02-.38.1-.5.12-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.16 0-.43.06-.66.31-.22.25-.86.85-.86 2.06 0 1.22.88 2.4 1 2.56.13.17 1.74 2.66 4.21 3.73.59.25 1.05.4 1.4.52.6.19 1.13.16 1.56.1.48-.07 1.46-.6 1.66-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29Z" />
+        </svg>
+        <span class="float-text">WhatsApp</span>
       </a>
       <a
         href={floatingTgHref}
         target="_blank"
         rel="noopener noreferrer"
         class="cta-tg"
+        aria-label="Telegram"
       >
-        Telegram
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="currentColor" d="M21.9 4.6c.24-.98-.4-1.6-1.35-1.26L2.88 10.17c-.95.37-.94.9-.17 1.14l4.53 1.41 10.52-6.64c.5-.3.95-.14.58.19l-8.52 7.69-.31 4.68c.46 0 .66-.21.92-.46l2.2-2.14 4.58 3.38c.84.47 1.45.23 1.66-.78L21.9 4.6Z" />
+        </svg>
+        <span class="float-text">Telegram</span>
       </a>
     </div>
 
     <footer class="site-footer">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href={isEn ? "/en/" : "/"}>
+          <a href={homeHref}>
             <img
               src="/images/logo-mustafa-turgut.png"
               alt={CONTACT.officeName}
@@ -201,53 +295,54 @@ const nav = isEn
               decoding="async"
             />
           </a>
-          <p class="footer-desc">
-            {isEn
-              ? "Istanbul headquarters with Muğla province coverage (Fethiye, Göcek, Bodrum, Marmaris, Dalaman, Seydikemer) and physical Fethiye office opening April 2027."
-              : "Bakırköy/İstanbul merkezli ofisimizle Muğla ilinin tüm ilçelerinde (Fethiye, Göcek, Seydikemer, Dalaman, Ortaca, Bodrum, Marmaris, Milas, Menteşe, Datça) hukuki danışmanlık ve dava takibi."}
-          </p>
+          <p class="footer-desc">{ui.footerDesc}</p>
         </div>
 
         <div class="footer-col">
-          <h4>{isEn ? "Contact & Office" : "İletişim ve Adres"}</h4>
+          <h4>{ui.footerContactHeading}</h4>
           <p>
             {CONTACT.address.line1}<br />
             {CONTACT.address.line2}
           </p>
           <p class="footer-phones">
-            <strong>{isEn ? "Office:" : "Tel:"}</strong>{" "}
+            <strong>{ui.footerOfficeLabel}</strong>{" "}
             <a href={CONTACT.landlineTelHref}>{CONTACT.landlineDisplay}</a><br />
-            <strong>{isEn ? "Mobile / WhatsApp:" : "Cep / WhatsApp:"}</strong>{" "}
+            <strong>{ui.footerMobileLabel}</strong>{" "}
             <a href={CONTACT.mobileTelHref}>
-              {isEn ? CONTACT.mobileInternationalDisplay : CONTACT.mobileDisplay}
+              {lang === "tr" ? CONTACT.mobileDisplay : CONTACT.mobileInternationalDisplay}
             </a><br />
             <strong>Telegram:</strong>{" "}
             <a href={floatingTgHref} target="_blank" rel="noopener noreferrer">
-              {isEn ? "Message on Telegram" : "Telegram'dan Ulaşın"}
+              {ui.footerTelegramCta}
             </a>
           </p>
         </div>
 
         <div class="footer-col">
-          <h4>{isEn ? "Practice Areas" : "Çalışma Alanları"}</h4>
+          <h4>{ui.footerAreasHeading}</h4>
           <ul class="footer-list">
-            <li><a href="/icra-ve-ihalenin-feshi/">{isEn ? "Enforcement & Auction Law (TR)" : "İcra Hukuku ve İhalenin Feshi"}</a></li>
-            <li><a href="/gayrimenkul-ve-izale-i-suyu/">{isEn ? "Real Estate & Partition (TR)" : "Gayrimenkul ve İzale-i Şuyu"}</a></li>
-            <li><a href="/is-kira-ve-turizm-uyusmazliklari/">{isEn ? "Labor, Lease & Tourism (TR)" : "İş, Kira ve Turizm Uyuşmazlıkları"}</a></li>
-            <li><a href="/iletisim/">{isEn ? "Contact Page (TR)" : "İletişim"}</a></li>
-            <li><a href={isEn ? "/" : "/en/"}>{isEn ? "Türkçe Sürüm" : "English"}</a></li>
+            {ui.footerLinks.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
           </ul>
+          <div class="footer-langs" aria-label={ui.langAriaLabel}>
+            {langLinks.map((l) => (
+              <a
+                href={l.href}
+                hreflang={l.code}
+                class={l.code === lang ? "is-active" : undefined}
+              >
+                {l.title}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
 
       <div class="footer-bottom">
         <div class="footer-bottom-inner">
-          <p>&copy; {new Date().getFullYear()} {CONTACT.officeName}. {isEn ? "All rights reserved." : "Tüm hakları saklıdır."}</p>
-          <p class="disc">
-            {isEn
-              ? "Provided for general informational purposes only in accordance with Turkish Bar Association regulations; does not constitute legal advice or establish an attorney-client relationship."
-              : "Bu internet sitesindeki içerikler 1136 sayılı Avukatlık Kanunu ve Türkiye Barolar Birliği Reklam Yasağı Yönetmeliği çerçevesinde yalnızca genel bilgilendirme amaçlıdır; hukuki mütalaa veya vekalet ilişkisi doğurmaz."}
-          </p>
+          <p>&copy; {new Date().getFullYear()} {CONTACT.officeName}. {ui.footerRights}</p>
+          <p class="disc">{ui.footerDisclaimer}</p>
         </div>
       </div>
     </footer>
@@ -264,11 +359,48 @@ const nav = isEn
               }
             });
           },
-          { threshold: 0.1 }
+          { threshold: 0.08 }
         );
         items.forEach((el) => io.observe(el));
       } else {
         items.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      const toggleBtn = document.getElementById("menu-toggle");
+      const drawer = document.getElementById("mobile-drawer");
+      const header = document.getElementById("site-header");
+
+      if (toggleBtn && drawer) {
+        const closeDrawer = () => {
+          toggleBtn.setAttribute("aria-expanded", "false");
+          toggleBtn.setAttribute("aria-label", toggleBtn.dataset.labelOpen || "Menu");
+          drawer.hidden = true;
+        };
+
+        toggleBtn.addEventListener("click", () => {
+          const isOpen = toggleBtn.getAttribute("aria-expanded") === "true";
+          if (isOpen) {
+            closeDrawer();
+          } else {
+            toggleBtn.setAttribute("aria-expanded", "true");
+            toggleBtn.setAttribute("aria-label", toggleBtn.dataset.labelClose || "Close");
+            drawer.hidden = false;
+          }
+        });
+
+        drawer.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", closeDrawer);
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeDrawer();
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!drawer.hidden && header && !header.contains(e.target as Node)) {
+            closeDrawer();
+          }
+        });
       }
     </script>
 
@@ -290,9 +422,13 @@ const nav = isEn
       }
       html {
         scroll-behavior: smooth;
+        max-width: 100%;
+        overflow-x: clip;
       }
       body {
         margin: 0;
+        max-width: 100%;
+        overflow-x: clip;
         background: var(--paper);
         color: var(--ink);
         font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -304,21 +440,22 @@ const nav = isEn
       .site-header {
         position: sticky;
         top: 0;
-        z-index: 40;
-        background: rgba(255, 255, 255, 0.97);
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.98);
         backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--line);
         box-shadow: 0 2px 14px rgba(20, 55, 138, 0.05);
       }
       .nav-wrap {
-        max-width: 1180px;
+        max-width: 1240px;
         margin: 0 auto;
-        padding: 0.65rem 1.5rem;
+        padding: 0 1.4rem;
+        height: 74px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 1.25rem;
-        flex-wrap: wrap;
+        gap: 1rem;
+        flex-wrap: nowrap;
       }
       .brand {
         display: inline-flex;
@@ -329,23 +466,24 @@ const nav = isEn
       .brand-logo {
         display: block;
         width: auto;
-        height: 48px;
-        max-width: 210px;
+        height: 46px;
+        max-width: 192px;
         object-fit: contain;
       }
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 1.35rem;
-        flex-wrap: wrap;
+        gap: 1.05rem;
+        flex-wrap: nowrap;
       }
       .nav-links a {
         position: relative;
         color: #243247;
         text-decoration: none;
-        font-size: 0.92rem;
+        font-size: 0.87rem;
         font-weight: 600;
         padding: 0.3rem 0;
+        white-space: nowrap;
         transition: color 0.2s ease;
       }
       .nav-links a::after {
@@ -366,10 +504,40 @@ const nav = isEn
       .nav-links a[aria-current="page"]::after {
         width: 100%;
       }
-      .header-contact {
+      .header-right {
         display: flex;
         align-items: center;
-        gap: 1rem;
+        gap: 0.85rem;
+        flex-shrink: 0;
+      }
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        padding: 2px;
+        border-radius: 6px;
+        background: var(--blue-soft);
+        border: 1px solid var(--line);
+      }
+      .lang-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.22rem 0.42rem;
+        border-radius: 4px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--muted);
+        text-decoration: none;
+        line-height: 1.2;
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+      .lang-pill:hover {
+        color: var(--blue-dark);
+      }
+      .lang-pill.is-active {
+        background: var(--blue);
+        color: #ffffff;
       }
       .phone-stack {
         display: flex;
@@ -380,13 +548,14 @@ const nav = isEn
       .phone-link {
         color: var(--ink);
         text-decoration: none;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         font-weight: 700;
+        white-space: nowrap;
       }
       .phone-link.sub {
         color: var(--muted);
         font-weight: 600;
-        font-size: 0.8rem;
+        font-size: 0.76rem;
       }
       .phone-link:hover {
         color: var(--blue);
@@ -395,19 +564,111 @@ const nav = isEn
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 0.62rem 1.15rem;
+        padding: 0.58rem 1rem;
         border-radius: 6px;
         background: var(--blue);
         color: #ffffff;
         text-decoration: none;
-        font-size: 0.86rem;
+        font-size: 0.83rem;
         font-weight: 600;
-        letter-spacing: 0.01em;
+        white-space: nowrap;
         transition: background 0.2s ease, transform 0.2s ease;
       }
       .header-btn:hover {
         background: var(--blue-dark);
         transform: translateY(-1px);
+      }
+
+      /* Mobile Controls (Hidden on Desktop) */
+      .mobile-bar-actions {
+        display: none;
+        align-items: center;
+        gap: 0.45rem;
+        flex-shrink: 0;
+      }
+      .menu-toggle {
+        width: 40px;
+        height: 40px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--blue-dark);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+      }
+      .menu-toggle .icon-close {
+        display: none;
+      }
+      .menu-toggle[aria-expanded="true"] .icon-open {
+        display: none;
+      }
+      .menu-toggle[aria-expanded="true"] .icon-close {
+        display: block;
+      }
+      .mobile-drawer {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-bottom: 2px solid var(--blue);
+        box-shadow: 0 18px 36px rgba(12, 35, 92, 0.16);
+        max-height: calc(100dvh - 64px);
+        overflow-y: auto;
+        z-index: 49;
+      }
+      .drawer-inner {
+        padding: 1rem 1.15rem 1.35rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .drawer-nav {
+        display: flex;
+        flex-direction: column;
+      }
+      .drawer-nav a {
+        padding: 0.72rem 0.25rem;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 0.96rem;
+        font-weight: 600;
+        border-bottom: 1px solid #edf2fa;
+      }
+      .drawer-nav a[aria-current="page"] {
+        color: var(--blue);
+      }
+      .drawer-contact {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+      }
+      .drawer-phone {
+        color: var(--blue-dark);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.94rem;
+      }
+      .drawer-phone.sub {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.86rem;
+      }
+      .drawer-cta {
+        margin-top: 0.4rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.78rem 1rem;
+        border-radius: 8px;
+        background: var(--blue);
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.93rem;
       }
 
       /* Reveal Animation */
@@ -425,19 +686,23 @@ const nav = isEn
       /* Floating Messaging */
       .float-cta {
         position: fixed;
-        right: 1.25rem;
-        bottom: 1.25rem;
+        right: 1.15rem;
+        bottom: 1.15rem;
         display: flex;
         flex-direction: column;
         gap: 0.5rem;
         z-index: 35;
       }
       .float-cta a {
-        padding: 0.6rem 1rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        padding: 0.58rem 0.95rem;
         border-radius: 999px;
         color: #ffffff;
         text-decoration: none;
-        font-size: 0.83rem;
+        font-size: 0.82rem;
         font-weight: 600;
         box-shadow: 0 8px 22px rgba(12, 35, 92, 0.2);
         transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -465,7 +730,7 @@ const nav = isEn
         margin: 0 auto;
         padding: 3rem 1.5rem 2.25rem;
         display: grid;
-        grid-template-columns: 1.3fr 1fr 1fr;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
         gap: 2.25rem;
       }
       .footer-brand img {
@@ -480,9 +745,12 @@ const nav = isEn
         line-height: 1.65;
         max-width: 44ch;
       }
+      .footer-col {
+        min-width: 0;
+      }
       .footer-col h4 {
         margin: 0 0 0.85rem;
-        font-size: 0.92rem;
+        font-size: 0.9rem;
         font-weight: 700;
         color: var(--blue-dark);
         letter-spacing: 0.02em;
@@ -519,6 +787,24 @@ const nav = isEn
         color: var(--blue);
         text-decoration: underline;
       }
+      .footer-langs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.8rem;
+        margin-top: 1rem;
+        padding-top: 0.85rem;
+        border-top: 1px solid var(--line);
+      }
+      .footer-langs a {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .footer-langs a.is-active,
+      .footer-langs a:hover {
+        color: var(--blue);
+      }
       .footer-bottom {
         background: var(--blue-tint);
         border-top: 1px solid var(--line);
@@ -538,25 +824,79 @@ const nav = isEn
         margin-top: 0.4rem !important;
       }
 
-      @media (max-width: 960px) {
+      @media (max-width: 1240px) {
         .phone-stack {
           display: none;
         }
+      }
+      @media (max-width: 1080px) {
+        .nav-wrap {
+          height: 64px;
+          padding: 0 1rem;
+        }
+        .brand-logo {
+          height: 36px;
+          max-width: 146px;
+        }
+        .nav-links,
+        .header-right {
+          display: none;
+        }
+        .mobile-bar-actions {
+          display: inline-flex;
+        }
+        .mobile-lang .lang-pill {
+          padding: 0.24rem 0.36rem;
+          font-size: 0.7rem;
+        }
+      }
+      @media (max-width: 960px) {
         .footer-grid {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
           gap: 1.75rem;
+          padding: 2.4rem 1.15rem 1.85rem;
         }
       }
       @media (max-width: 680px) {
+        .float-cta {
+          right: 0.8rem;
+          bottom: 0.8rem;
+          gap: 0.45rem;
+        }
+        .float-cta a {
+          width: 44px;
+          height: 44px;
+          padding: 0;
+          border-radius: 50%;
+          box-shadow: 0 6px 18px rgba(12, 35, 92, 0.24);
+        }
+        .float-text {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+        }
+        .footer-bottom {
+          padding: 1.15rem 1.15rem 4.75rem;
+        }
+      }
+      @media (max-width: 390px) {
         .brand-logo {
-          height: 40px;
+          height: 32px;
+          max-width: 122px;
         }
-        .nav-links {
-          gap: 0.9rem;
+        .mobile-bar-actions {
+          gap: 0.35rem;
         }
-        .header-btn {
-          padding: 0.5rem 0.85rem;
-          font-size: 0.8rem;
+        .mobile-lang .lang-pill {
+          padding: 0.22rem 0.3rem;
+          font-size: 0.68rem;
+        }
+        .menu-toggle {
+          width: 36px;
+          height: 36px;
         }
       }
       @media (prefers-reduced-motion: reduce) {

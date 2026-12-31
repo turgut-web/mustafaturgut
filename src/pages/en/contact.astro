@@ -1,0 +1,70 @@
+---
+import ContactPageView from "../../components/ContactPageView.astro";
+import { WHATSAPP_MESSAGES } from "../../config/contact";
+import { ROUTES } from "../../config/i18n";
+---
+
+<ContactPageView
+  lang="en"
+  pageTitle="Contact | Muğla, Fethiye & Istanbul | Av. Mustafa Turgut"
+  pageDescription="Contact Av. Mustafa Turgut Law Office in Bakırköy/Istanbul and Muğla (Fethiye, Bodrum, Marmaris): direct office phone, WhatsApp, and Telegram channels."
+  whatsappMessage={WHATSAPP_MESSAGES.enContact}
+  homeLabel="Home"
+  crumbLabel="Contact"
+  eyebrow="DIRECT COMMUNICATION CHANNELS"
+  h1="Contact & Office Information"
+  heroLead="Reach our office directly by phone, WhatsApp, or Telegram regarding legal matters before the Istanbul and Muğla courts (Fethiye, Bodrum, Marmaris, Göcek, Dalaman, Seydikemer) for in-person or remote coordination."
+  waTag="WHATSAPP & MOBILE LINE"
+  waDesc="Briefly outline your legal question in a few sentences to reach us directly. Remote coordination is available across Turkey and from abroad."
+  waBtn="Message on WhatsApp"
+  callBtn="Call Mobile"
+  tgTag="TELEGRAM CONTACT"
+  tgHeading="Telegram Initial Inquiry"
+  tgDesc="Send a direct message via Telegram to request initial information on enforcement, auction, real estate, lease, or employment matters."
+  tgBtn="Message on Telegram"
+  officeTag="HEADQUARTERS & LANDLINE"
+  officeLabel="Bakırköy / Istanbul Office:"
+  regionLabel="Muğla / Fethiye Coverage:"
+  regionText="Active UYAP and hearing representation in Fethiye, Göcek, Seydikemer, Dalaman, Ortaca, Bodrum, Marmaris, Milas, Datça, and Menteşe courts; physical Fethiye office transition planned for April 2027."
+  kvkkNote="Contacting via WhatsApp or Telegram does not establish an attorney-client relationship; please do not share ID copies or sensitive documents at this stage."
+  officePhotoAlt="Av. Mustafa Turgut Law Office interior in Bakırköy, Istanbul"
+  officeCardEyebrow="OFFICE & COORDINATION"
+  officeCardHeading="Istanbul & Muğla Jurisdiction"
+  officeCardText="In-person meetings are held at our Bakırköy/Istanbul office, while lawsuits and enforcement proceedings across Fethiye, Bodrum, Marmaris, and all Muğla districts are handled through UYAP coordination and on-site hearings."
+  portraitAlt="Portrait of Attorney Mustafa Turgut in court robe"
+  aboutLinkLabel="About & Working Principles →"
+  prepHeading="Helpful Details to Share Before Your Inquiry"
+  prepItems={[
+    {
+      title: "1. Subject of the Matter",
+      text: "The main topic such as debt enforcement, auction cancellation, shared title deed / partition lawsuit, lease eviction, or labor claim.",
+    },
+    {
+      title: "2. Service or Auction Date",
+      text: "Because enforcement and auction disputes carry strict 5- and 7-day statutory deadlines, noting the delivery date of any notice is essential.",
+    },
+    {
+      title: "3. Relevant Courthouse / District",
+      text: "The city or court handling the file or property (e.g., Fethiye Enforcement Office, Muğla Labor Court, Bakırköy Courthouse).",
+    },
+  ]}
+  guidesLabel="Related Legal Guides:"
+  guides={[
+    { href: ROUTES.icra.en, label: "Enforcement & Auction Cancellation" },
+    { href: ROUTES.gayrimenkul.en, label: "Real Estate & Partition Lawsuits" },
+    { href: ROUTES.isKira.en, label: "Labor, Lease & Tourism Disputes" },
+  ]}
+  areaServedSchema={[
+    "Muğla",
+    "Fethiye",
+    "Göcek",
+    "Seydikemer",
+    "Dalaman",
+    "Ortaca",
+    "Bodrum",
+    "Marmaris",
+    "Milas",
+    "Datça",
+    "Istanbul",
+  ]}
+/>

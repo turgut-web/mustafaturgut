@@ -1,0 +1,158 @@
+---
+import { CONTACT } from "../config/contact";
+import { ROUTES, type Locale } from "../config/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "tr" } = Astro.props;
+
+const content = {
+  tr: {
+    eyebrow: "YAZAR / AVUKAT BİLGİSİ",
+    name: CONTACT.lawyerName,
+    role: "İstanbul ve Muğla (Fethiye, Bodrum, Marmaris) Adliyeleri • TBB Temel Arabuluculuk Eğitimli",
+    bio: "Yılları aşkın aktif avukatlık pratiğiyle taşınmaz, icra ve ihalenin feshi, kira tahliyesi ile iş ve turizm hukuku uyuşmazlıklarında mevzuat ve Yargıtay içtihatlarına dayalı, sistematik ve şeffaf dosya stratejisi yürütmektedir.",
+    linkLabel: "Hakkımda ve Çalışma İlkeleri →",
+    alt: "Av. Mustafa Turgut cübbeli portre fotoğrafı",
+  },
+  en: {
+    eyebrow: "AUTHOR / ATTORNEY",
+    name: CONTACT.lawyerName,
+    role: "Istanbul & Muğla Courts (Fethiye, Bodrum, Marmaris) • TBB Mediation-Trained Attorney",
+    bio: "With years of active litigation and enforcement practice, Av. Mustafa Turgut manages real estate, auction cancellation, lease, and labor/tourism disputes through systematic, statute- and precedent-grounded file strategy.",
+    linkLabel: "About the Practice →",
+    alt: "Portrait of Attorney Mustafa Turgut in court robe",
+  },
+  ru: {
+    eyebrow: "АВТОР / АДВОКАТ",
+    name: CONTACT.lawyerName,
+    role: "Суды Стамбула и Муглы (Фетхие, Бодрум, Мармарис) • Базовая подготовка медиатора TBB",
+    bio: "Ведёт судебную и исполнительную практику по спорам о недвижимости, отмене торгов, аренде и трудовом праве в сфере туризма с опорой на действующее законодательство и практику Кассационного суда Турции (Yargıtay).",
+    linkLabel: "Подробнее об адвокате →",
+    alt: "Портрет адвоката Мустафы Тургута в мантии",
+  },
+  de: {
+    eyebrow: "AUTOR / RECHTSANWALT",
+    name: CONTACT.lawyerName,
+    role: "Gerichte in Istanbul & Muğla (Fethiye, Bodrum, Marmaris) • TBB-Mediationsausbildung",
+    bio: "Mit langjähriger aktiver Prozess- und Vollstreckungspraxis betreut Av. Mustafa Turgut Mandate im Immobilien-, Versteigerungs-, Miet- und Arbeitsrecht strukturiert sowie auf Grundlage von Gesetzgebung und Yargıtay-Rechtsprechung.",
+    linkLabel: "Über mich & Arbeitsweise →",
+    alt: "Porträt von Rechtsanwalt Mustafa Turgut in Robe",
+  },
+}[lang];
+
+const aboutHref = ROUTES.about[lang];
+---
+
+<aside class="author-box" aria-label={content.eyebrow} data-reveal>
+  <img
+    src={CONTACT.portraitImage}
+    srcset={`${CONTACT.portraitImageSmall} 320w, ${CONTACT.portraitImage} 640w`}
+    sizes="(max-width: 680px) 90px, 108px"
+    alt={content.alt}
+    width="108"
+    height="108"
+    loading="lazy"
+    decoding="async"
+    class="author-photo"
+  />
+  <div class="author-copy">
+    <span class="author-eyebrow">{content.eyebrow}</span>
+    <strong class="author-name">{content.name}</strong>
+    <span class="author-role">{content.role}</span>
+    <p class="author-bio">{content.bio}</p>
+    <a href={aboutHref} class="author-link">{content.linkLabel}</a>
+  </div>
+</aside>
+
+<style>
+  .author-box {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    margin-top: 2rem;
+    padding: 1.35rem 1.45rem;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(20, 55, 138, 0.04);
+  }
+  .author-photo {
+    width: 108px;
+    height: 108px;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center 14%;
+    display: block;
+    border: 2px solid var(--blue-soft);
+    background: var(--blue-soft);
+  }
+  .author-copy {
+    min-width: 0;
+  }
+  .author-eyebrow {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--blue);
+    margin-bottom: 0.2rem;
+  }
+  .author-name {
+    display: block;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 1.15rem;
+    color: var(--blue-dark);
+    line-height: 1.25;
+  }
+  .author-role {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin: 0.2rem 0 0.55rem;
+  }
+  .author-bio {
+    margin: 0 0 0.65rem;
+    font-size: 0.89rem;
+    line-height: 1.62;
+    color: #2f3d52;
+  }
+  .author-link {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .author-link:hover {
+    text-decoration: underline;
+  }
+  @media (max-width: 680px) {
+    .author-box {
+      grid-template-columns: 90px minmax(0, 1fr);
+      gap: 0.95rem;
+      padding: 1.1rem;
+    }
+    .author-photo {
+      width: 90px;
+      height: 90px;
+      border-radius: 12px;
+    }
+    .author-name {
+      font-size: 1.04rem;
+    }
+    .author-bio {
+      font-size: 0.85rem;
+    }
+  }
+  @media (max-width: 400px) {
+    .author-box {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

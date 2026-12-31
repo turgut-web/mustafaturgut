@@ -1,0 +1,226 @@
+---
+import GuidePageView from "../../components/GuidePageView.astro";
+import { WHATSAPP_MESSAGES } from "../../config/contact";
+import { ROUTES } from "../../config/i18n";
+---
+
+<GuidePageView
+  lang="de"
+  pageKey="gayrimenkul"
+  pageTitle="Immobilienrecht & Teilungsklage (TR) | Av. Mustafa Turgut"
+  pageDescription="Türkisches Immobilienrecht: Teilungsklage (İzale-i Şuyu), Pflichtmediation, Agrarland (Gesetz Nr. 5403), Vorkaufsrecht und Grundbuchklagen in Muğla."
+  headline="Immobilienrecht, Agrarland & Teilungsklagen (İzale-i Şuyu) in der Türkei"
+  whatsappMessage={WHATSAPP_MESSAGES.deGayrimenkul}
+  homeLabel="Startseite"
+  crumbLabel="Immobilien & Teilungsklagen"
+  metaStrip={[
+    "TÜRKISCHES ZGB (TMK) & GESETZ NR. 5403",
+    "GERICHTE IN MUĞLA • ISTANBUL",
+    "TAPU & MITEIGENTUMSRECHT",
+  ]}
+  heroLead="Sachlicher Leitfaden zur Aufhebung von Miteigentumsgemeinschaften in der Türkei, zur obligatorischen Mediation, zu Teilungsbeschränkungen für Agrarflächen (Gesetz Nr. 5403) sowie zu Grundbuch- und Vorkaufsrechtsklagen."
+  directEyebrow="DIREKTE ANTWORT / KERNPUNKTE"
+  directAnswer={`Eine <strong>Teilungsklage (<em>İzale-i Şuyu</em>)</strong> beendet Miteigentum oder Erbengemeinschaften, wenn keine gütliche Einigung gelingt. <strong>Seit dem 1. September 2023 ist die Mediation zwingende Klagevoraussetzung.</strong> Scheitert sie, ordnet das <strong>Friedenszivilgericht (<em>Sulh Hukuk Mahkemesi</em>)</strong> die Realteilung an oder — falls rechtlich ausgeschlossen — den Verkauf über UYAP e-Satış mit anteiliger Auskehr des Erlöses.`}
+  tocHeading="INHALT"
+  jumpPills={[
+    { id: "direct-summary", label: "Überblick" },
+    { id: "partition", label: "Teilung & Mediation" },
+    { id: "farmland", label: "Agrarland & Aufbauten" },
+    { id: "title-actions", label: "Tapu, Şufa & Ecrimisil" },
+    { id: "deadlines", label: "Fristen & Unterlagen" },
+    { id: "regional", label: "Regionale Praxis" },
+    { id: "faq", label: "FAQ" },
+    { id: "iletisim-kutusu", label: "Direkter Kontakt" },
+  ]}
+  sections={[
+    {
+      id: "partition",
+      eyebrow: "01 / AUFHEBUNG VON MITEIGENTUM",
+      heading: "Teilungsklage (İzale-i Şuyu) & obligatorische Mediation",
+      paragraphs: [
+        "Nach Art. 698 des türkischen Zivilgesetzbuchs (TMK) kann jeder Miteigentümer die Teilung verlangen, sofern keine vertragliche oder zweckgebundene Bindung entgegensteht.",
+      ],
+      steps: [
+        {
+          num: "01",
+          title: "Pflichtmediation (Art. 18/B Gesetz Nr. 6325)",
+          text: "Vor Klageerhebung ist das Mediationsbüro am Lageort anzurufen. Eine gütliche Übernahme, ein Tausch oder eine Realteilung vermeidet Versteigerungskosten und Preisabschläge.",
+        },
+        {
+          num: "02",
+          title: "Beteiligtenstellung, Ortstermin & Gutachten",
+          text: "Alle eingetragenen Eigentümer und Erben verstorbener Miteigentümer sind einzubeziehen. Das Gericht prüft Baurecht, Teilbarkeit und Verkehrswert per Sachverständigengutachten.",
+        },
+        {
+          num: "03",
+          title: "Verkaufsamt & UYAP e-Satış",
+          text: `Nach Rechtskraft des Verkaufsurteils übernimmt das Verkaufsamt. Details zu Wertschätzung und Aufhebung finden Sie im <a href="${ROUTES.icra.de}" class="inline-link">Leitfaden Zwangsvollstreckung &amp; Versteigerung</a>.`,
+        },
+      ],
+    },
+    {
+      id: "farmland",
+      eyebrow: "02 / AGRARFLÄCHEN & MUHDESAT",
+      heading: "Bodenschutzgesetz Nr. 5403 & Eigentum an Aufbauten",
+      paragraphs: [
+        "Das <strong>Bodenschutzgesetz Nr. 5403</strong> verbietet die Zersplitterung von Agrarflächen, Olivenhainen und Zitrusgärten unterhalb gesetzlicher Mindestgrößen. Eine Realteilung ist bei ländlichen Grundstücken daher häufig nicht zulässig.",
+      ],
+      cards: [
+        {
+          title: "Realteilung oder Wohnungseigentum",
+          text: "Bei Gebäuden mit mehreren selbstständigen Einheiten kann bei passender Baugenehmigung <strong>Wohnungseigentum (kat mülkiyeti)</strong> begründet werden statt das Gesamtobjekt zu versteigern.",
+        },
+        {
+          title: "Feststellung von Aufbauten (Muhdesat)",
+          text: "Wurden Haus, Gewächshaus, Brunnen oder Bäume durch einen einzelnen Miteigentümer errichtet, sichert eine Feststellungsklage vor dem <strong>Zivilgericht erster Instanz</strong> die gerechte Erlösverteilung.",
+        },
+      ],
+      callout: {
+        title: "Auktion nur unter Miteigentümern:",
+        text: "Gemäß Art. 699/3 TMK darf das Bieterverfahren nur dann auf die Miteigentümer beschränkt werden, wenn <strong>alle Miteigentümer ausdrücklich zustimmen</strong>; andernfalls erfolgt eine öffentliche Auktion.",
+      },
+    },
+    {
+      id: "title-actions",
+      eyebrow: "03 / GRUNDBUCH & EIGENTUMSSCHUTZ",
+      heading: "Grundbuchanfechtung, Vorkaufsrecht (Şufa) & Ecrimisil",
+      paragraphs: [
+        "Neben Teilungsklagen spielen im türkischen Immobilienrecht insbesondere folgende Klagearten eine zentrale Rolle:",
+      ],
+      grounds: [
+        {
+          tag: "GRUNDBUCHKLAGE (TAPU)",
+          text: "Klagen auf Aufhebung und Neueintragung wegen Scheingeschäften zum Nachteil von Erben (<em>muris muvazaası</em>), Vollmachtsmissbrauch oder fehlerhafter Eintragung.",
+        },
+        {
+          tag: "VORKAUFSRECHT (ŞUFA)",
+          text: "Veräußert ein Miteigentümer seinen Anteil an Dritte, kann binnen <strong>3 Monaten</strong> ab notarieller Mitteilung bzw. binnen <strong>2 Jahren</strong> ab Verkauf das Vorkaufsrecht ausgeübt werden.",
+        },
+        {
+          tag: "STÖRUNGSABWEHR",
+          text: "Klage auf Unterlassung unbefugter Einwirkung (<em>elatmanın önlenmesi</em>) gegen Dritte oder einen den Mitgebrauch blockierenden Miteigentümer.",
+        },
+        {
+          tag: "NUTZUNGSENTSCHÄDIGUNG",
+          text: "Rückwirkende Entschädigung (<em>ecrimisil</em>) für bis zu <strong>5 Jahre</strong> bei unbefugter oder alleiniger Nutzung (unter Beachtung der vorherigen Abmahnung).",
+        },
+      ],
+    },
+  ]}
+  tableSection={{
+    id: "deadlines",
+    eyebrow: "04 / FRISTEN, GERICHTE & UNTERLAGEN",
+    heading: "Übersichtstabelle zum türkischen Immobilienrecht",
+    intro:
+      "Nach Art. 12 der türkischen ZPO (HMK) gilt für Immobilienklagen der ausschließliche Gerichtsstand der belegenen Sache.",
+    regionLabel: "Übersichtstabelle Immobilienrecht",
+    headers: ["Klage / Grundlage", "Frist / Voraussetzung", "Zuständiges Gericht", "Wichtige Unterlagen"],
+    rows: [
+      {
+        code: "TMK Art. 698 / Nr. 6325",
+        action: "Teilungsklage (İzale-i Şuyu)",
+        period: "Pflichtmediation",
+        court: "Friedenszivilgericht (z. B. Fethiye)",
+        docs: "Grundbuchauszug (Tapu), Erbschein, Mediationsprotokoll, Plan",
+      },
+      {
+        code: "TMK Art. 732–734",
+        action: "Gesetzliches Vorkaufsrecht (Şufa)",
+        period: "3 Mon. / 2 Jahre",
+        court: "Zivilgericht erster Instanz (Asliye Hukuk)",
+        docs: "Kaufurkunde, notarielle Mitteilung, Anteil-/Preisnachweis",
+      },
+      {
+        code: "TMK Art. 684 / HMK",
+        action: "Feststellung Aufbauten (Muhdesat)",
+        period: "Während Teilung",
+        court: "Zivilgericht erster Instanz",
+        docs: "Baugenehmigungen, Belege, Katasterdaten, Zeugen",
+      },
+      {
+        code: "TMK Art. 683, 995",
+        action: "Störungsabwehr & Ecrimisil",
+        period: "5 Jahre rückwirkend",
+        court: "Zivilgericht erster Instanz",
+        docs: "Tapu, Nutzungsaufforderung, Vergleichsmieten",
+      },
+    ],
+  }}
+  regionalSection={{
+    id: "regional",
+    eyebrow: "05 / REGIONALE PRAXIS",
+    heading: "Immobilienprozesse in Muğla und Istanbul",
+    paragraphs: [
+      "Vor den Gerichten in <strong>Fethiye, Seydikemer, Göcek, Dalaman, Ortaca und Köyceğiz</strong> prägen geteilte Agrarflächen, Olivenhaine und Katasterfragen die Verfahren. In <strong>Bodrum, Marmaris, Milas, Datça und Menteşe</strong> stehen Wohnanlagen, Aufbautenfeststellungen und Teilungsversteigerungen im Vordergrund.",
+      `<a href="${ROUTES.home.de}" class="inline-link">Kanzlei Av. Mustafa Turgut</a> betreut Immobilienverfahren in Istanbul und Muğla über UYAP und persönliche Ortstermine. Siehe auch <a href="${ROUTES.isKira.de}" class="inline-link">Arbeits-, Miet- &amp; Tourismusrecht</a>.`,
+    ],
+  }}
+  faqSection={{
+    id: "faq",
+    eyebrow: "06 / HÄUFIGE FRAGEN",
+    heading: "Häufig gestellte Fragen",
+    items: [
+      {
+        q: "Ist eine Mediation vor der Teilungsklage in der Türkei zwingend?",
+        a: "Ja. Seit dem 1. September 2023 ist die vorherige Mediation nach Art. 18/B Gesetz Nr. 6325 verbindliche Klagevoraussetzung.",
+      },
+      {
+        q: "Was passiert, wenn Agrarland nicht real geteilt werden darf?",
+        a: "Unterschreitet ein Grundstück die Mindestgröße nach Gesetz Nr. 5403, ordnet das Gericht die Versteigerung über UYAP e-Satış und die anteilige Erlösverteilung an.",
+      },
+      {
+        q: "Wie werden eigene Bauten oder Pflanzungen eines Miteigentümers geschützt?",
+        a: "Bei Streit über die Zuordnung sichert eine Muhdesat-Feststellungsklage vor dem Zivilgericht erster Instanz den Anteil bei der Verteilung des Versteigerungserlöses.",
+      },
+      {
+        q: "Gilt das Vorkaufsrecht (Şufa) auch bei Zwangsversteigerungen?",
+        a: "Nein. Es greift nur bei freiwilligem Privatverkauf an Dritte, nicht bei gerichtlichen Versteigerungen.",
+      },
+      {
+        q: "Kann eine fehlerhafte Teilungsversteigerung angefochten werden?",
+        a: "Ja. Verfahrensmängel können binnen 7 Tagen beim zuständigen Friedenszivilgericht gerügt werden.",
+      },
+    ],
+  }}
+  disclaimer="Dieser Inhalt dient ausschließlich der allgemeinen Information; jeder Einzelfall ist anhand seiner eigenen Unterlagen und gesetzlichen Fristen zu prüfen."
+  sidebarMetricsHeading="WICHTIGE HINWEISE"
+  sidebarMetrics={[
+    { value: "Mediation", label: "Zwingende Vorstufe vor Teilungsklage" },
+    { value: "3 Mon. / 2 J.", label: "Ausschlussfristen beim Vorkaufsrecht" },
+    { value: "Lageort", label: "Ausschließlicher Gerichtsstand" },
+  ]}
+  sidebarMetricsNote="Tapu-Auszug, Bebauungsplan und Erbschein bilden die Grundlage jeder Prüfung."
+  sidebarContactHeading="DIREKTER KONTAKT"
+  sidebarContactText="Kontaktieren Sie unsere Kanzlei direkt bei Fragen zu Teilungsklagen, Agrarland oder Tapu-Streitigkeiten."
+  sidebarContactLinkLabel="Kontakt & Anfrage →"
+  relatedEyebrow="WEITERE THEMEN"
+  relatedHeading="Weitere Tätigkeitsbereiche"
+  relatedLinkLabel="Leitfaden lesen →"
+  relatedAreas={[
+    {
+      code: "02 / VOLLSTRECKUNG & AUKTION",
+      href: ROUTES.icra.de,
+      title: "Zwangsvollstreckung & Versteigerung",
+      desc: "Schätzungseinwand, UYAP e-Satış Prüfung und Anfechtung nach Art. 134 İİK.",
+    },
+    {
+      code: "03 / ARBEIT, MIETE & TOURISMUS",
+      href: ROUTES.isKira.de,
+      title: "Arbeits-, Miet- & Tourismusrecht",
+      desc: "Räumungsklagen, Mietfestsetzung und Kurzzeitvermietung nach Gesetz Nr. 7464.",
+    },
+  ]}
+  serviceTypes={[
+    "Türkisches Immobilienrecht",
+    "Teilungsklagen (İzale-i Şuyu)",
+    "Agrarland (Gesetz Nr. 5403)",
+    "Grundbuchklagen & Vorkaufsrecht (Şufa)",
+  ]}
+  areaServedSchema={[
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Istanbul" },
+  ]}
+/>

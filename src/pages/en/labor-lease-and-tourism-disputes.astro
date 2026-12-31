@@ -1,0 +1,209 @@
+---
+import GuidePageView from "../../components/GuidePageView.astro";
+import { WHATSAPP_MESSAGES } from "../../config/contact";
+import { ROUTES } from "../../config/i18n";
+---
+
+<GuidePageView
+  lang="en"
+  pageKey="isKira"
+  pageTitle="Labor, Lease & Tourism Law (Muğla) | Av. Mustafa Turgut"
+  pageDescription="Guide to hospitality labor claims, tenant eviction lawsuits, rent determination, and Law No. 7464 short-term tourism rentals in Muğla and Istanbul."
+  headline="Labor Law, Tenant Evictions & Tourism-Region Disputes in Turkey"
+  whatsappMessage={WHATSAPP_MESSAGES.enIsKira}
+  homeLabel="Home"
+  crumbLabel="Labor, Lease & Tourism"
+  metaStrip={[
+    "LABOR ACT NO. 4857 & TBK NO. 6098",
+    "MUĞLA LABOR & PEACE COURTS",
+    "LAW NO. 7464 TOURISM RENTALS",
+  ]}
+  heroLead="An objective legal guide covering seasonal hotel and tourism employment claims, residential and commercial eviction rules, rent determination lawsuits, and short-term villa/apartment rentals under Law No. 7464."
+  directEyebrow="DIRECT ANSWER / CORE FRAMEWORK"
+  directAnswer={`In Turkey, <strong>mandatory mediation is required before filing court actions</strong> for both <strong>employment claims/reinstatement</strong> and <strong>lease eviction/rent determination disputes</strong> (excluding non-judgment enforcement eviction for unpaid rent). Employment receivables carry a <strong>5-year limitation period</strong> and reinstatement requires filing within <strong>1 month</strong> before the <strong>Labor Court</strong>; lease disputes are heard by the <strong>Civil Court of Peace</strong>.`}
+  tocHeading="ON THIS PAGE"
+  jumpPills={[
+    { id: "direct-summary", label: "Summary" },
+    { id: "labor", label: "Labor & Tourism" },
+    { id: "lease", label: "Lease & Eviction" },
+    { id: "short-term", label: "Law No. 7464 Rentals" },
+    { id: "deadlines", label: "Deadlines & Documents" },
+    { id: "regional", label: "Regional Practice" },
+    { id: "faq", label: "FAQ" },
+    { id: "iletisim-kutusu", label: "Direct Contact" },
+  ]}
+  sections={[
+    {
+      id: "labor",
+      eyebrow: "01 / LABOR & HOSPITALITY LAW",
+      heading: "Employee Receivables, Seasonal Work & Hotel Sector Practice",
+      paragraphs: [
+        "Under Labor Act No. 4857, severance pay, notice pay, overtime, national/public holiday wages, weekly rest pay, and unused annual leave depend on termination grounds, attendance records, and actual working patterns.",
+      ],
+      cards: [
+        {
+          title: "Seasonal Contracts & Suspension",
+          text: "For seasonal staff in hotels, restaurants, and yachting, contracts are generally suspended off-season. Failure to recall the employee the next season constitutes employer termination, aggregating prior seasons for severance calculation.",
+        },
+        {
+          title: "Overtime, Tips & Payroll Audit",
+          text: "Peak-season overtime, night shifts, accommodation/meal benefits, and cash-wage allegations are assessed alongside SGK filings, bank records, and comparable wage inquiries.",
+        },
+      ],
+    },
+    {
+      id: "lease",
+      eyebrow: "02 / LEASE & EVICTION LAW",
+      heading: "Eviction Grounds & Rent Determination Under Turkish Law",
+      paragraphs: [
+        "Under the Turkish Code of Obligations (TBK No. 6098), landlords cannot evict residential or roofed commercial tenants solely because a fixed-term lease expires; statutory grounds must be established.",
+      ],
+      grounds: [
+        {
+          tag: "EVICTION UNDERTAKING",
+          text: "Based on a valid written eviction undertaking signed after delivery of the premises, enforcement or litigation must begin within <strong>1 month</strong> of the stated vacate date.",
+        },
+        {
+          tag: "OWNER NEED / NEW BUYER",
+          text: "Genuine residential or business need of the landlord, new owner, spouse, or statutory dependents permits eviction subject to strict notice periods.",
+        },
+        {
+          tag: "DEFAULT / TWO NOTICES",
+          text: `Unpaid rent allows a <strong>30-day payment-warning eviction track</strong> (see <a href="${ROUTES.icra.en}" class="inline-link">Enforcement Guide</a>) or eviction after two justified written notices within one lease year.`,
+        },
+        {
+          tag: "5-YEAR RENT DETERMINATION",
+          text: "After 5 years of tenancy, either party may ask the Civil Court of Peace to reset rent reflecting comparable market rates and statutory equity adjustments.",
+        },
+      ],
+    },
+    {
+      id: "short-term",
+      eyebrow: "03 / SHORT-TERM & SEASONAL RENTALS",
+      heading: "Law No. 7464: Tourism-Purpose Residential Rentals",
+      paragraphs: [
+        "Single rentals of <strong>100 days or fewer</strong> fall under Law No. 7464 on Tourism-Purpose Rental of Residences. Renting villas or apartments short-term without a Ministry permit carries substantial administrative fines and suspension orders.",
+      ],
+      callout: {
+        title: "Unanimous Owner Consent & Long-Term Leases:",
+        text: "In multi-unit buildings, obtaining a tourism rental permit requires <strong>unanimous consent of all condominium owners</strong>. Leases exceeding 100 days remain governed by general TBK lease rules, making clear written terms and deposits vital.",
+      },
+    },
+  ]}
+  tableSection={{
+    id: "deadlines",
+    eyebrow: "04 / DEADLINES, COURTS & DOCUMENTS",
+    heading: "Summary Table: Labor & Lease Statutory Limits",
+    intro:
+      "Proper mediation minutes and timely notice dates directly govern admissibility before Turkish courts.",
+    regionLabel: "Labor and lease deadlines table",
+    headers: ["Dispute / Legal Basis", "Period / Limitation", "Competent Authority", "Key Documents"],
+    rows: [
+      {
+        code: "Law 4857 / Law 7036",
+        action: "Reinstatement Lawsuit",
+        period: "1 Month (Mediation)",
+        court: "Labor Court (e.g., Muğla Labor Courts)",
+        docs: "Termination notice, SGK service record, contract, mediation minutes",
+      },
+      {
+        code: "Law 4857 Annex Art. 3",
+        action: "Severance, Notice, Overtime & Leave Claims",
+        period: "5-Year Limitation",
+        court: "Labor Court (Post-Mediation)",
+        docs: "SGK filings, payslips, bank receipts, shift logs, witness list",
+      },
+      {
+        code: "TBK Art. 352 / İİK Art. 272",
+        action: "Eviction via Written Undertaking",
+        period: "1 Month",
+        court: "Civil Court of Peace or Enforcement Office",
+        docs: "Lease agreement, valid written undertaking, formal notice",
+      },
+      {
+        code: "TBK Art. 344, 350",
+        action: "Rent Determination & Need-Based Eviction",
+        period: "5 Years / 1 Month",
+        court: "Civil Court of Peace (Post-Mediation)",
+        docs: "Lease contract, payment receipts, notary warning, mediation minutes",
+      },
+    ],
+  }}
+  regionalSection={{
+    id: "regional",
+    eyebrow: "05 / REGIONAL COURT PRACTICE",
+    heading: "Labor, Lease & Tourism Files in Muğla and Istanbul",
+    paragraphs: [
+      "Across <strong>Muğla Labor Courts</strong> and <strong>Fethiye, Bodrum, Marmaris, Milas, Dalaman, Ortaca, and Datça</strong> courthouses, seasonal hospitality claims and wage disputes are frequent. In Göcek, Köyceğiz, Seydikemer, and Menteşe, holiday home evictions, rent adjustments, and Law No. 7464 compliance disputes are widespread.",
+      `<a href="${ROUTES.home.en}" class="inline-link">Av. Mustafa Turgut Law Office</a> coordinates Istanbul and Muğla mediation and litigation files. For property ownership matters, see <a href="${ROUTES.gayrimenkul.en}" class="inline-link">Real Estate &amp; Partition Lawsuits</a> or visit <a href="${ROUTES.contact.en}" class="inline-link">Contact</a>.`,
+    ],
+  }}
+  faqSection={{
+    id: "faq",
+    eyebrow: "06 / FREQUENTLY ASKED QUESTIONS",
+    heading: "Frequently Asked Questions",
+    items: [
+      {
+        q: "What are the deadlines for labor claims and reinstatement in Turkey?",
+        a: "Severance, notice, overtime, and annual leave claims carry a 5-year limitation period. Reinstatement requires applying to mandatory mediation within 1 month of termination notice.",
+      },
+      {
+        q: "Is mediation required for lease eviction and rent lawsuits?",
+        a: "Yes. Since September 1, 2023, mediation is mandatory before filing eviction, rent determination, or adaptation lawsuits, except for non-judgment enforcement eviction for unpaid rent.",
+      },
+      {
+        q: "How long is a written eviction undertaking valid to enforce?",
+        a: "Under TBK Art. 352/1, enforcement or court action must start within 1 month of the vacate date specified in a valid post-delivery written undertaking.",
+      },
+      {
+        q: "Do seasonal hotel workers qualify for severance pay?",
+        a: "If a seasonal worker is not recalled for the next season, termination occurs; if total days worked across seasons exceed 1 year, severance may apply.",
+      },
+      {
+        q: "What rules apply to villa or apartment rentals of 100 days or less?",
+        a: "Under Law No. 7464, rentals of 100 days or fewer require a permit from the Ministry of Culture and Tourism and unanimous consent of all building co-owners.",
+      },
+    ],
+  }}
+  disclaimer="This content is for general informational purposes only; each concrete matter must be assessed based on its own documents and statutory deadlines."
+  sidebarMetricsHeading="CRITICAL DEADLINES"
+  sidebarMetrics={[
+    { value: "1 Month", label: "Reinstatement & eviction undertaking" },
+    { value: "5 Years", label: "Labor claims / rent determination" },
+    { value: "100 Days", label: "Law No. 7464 short-term threshold" },
+  ]}
+  sidebarMetricsNote="Mandatory mediation pauses limitation periods; dates must be verified from source documents."
+  sidebarContactHeading="DIRECT CONTACT"
+  sidebarContactText="Reach our office directly regarding hospitality employment claims, eviction notices, or rental disputes."
+  sidebarContactLinkLabel="Contact & Ask a Lawyer →"
+  relatedEyebrow="INTERNAL LINKS"
+  relatedHeading="Other Focus Practice Areas"
+  relatedLinkLabel="Read Guide →"
+  relatedAreas={[
+    {
+      code: "01 / REAL ESTATE & PARTITION",
+      href: ROUTES.gayrimenkul.en,
+      title: "Real Estate & Partition Lawsuits",
+      desc: "Shared title deeds, farmland restrictions (Law No. 5403), and İzale-i Şuyu partition claims.",
+    },
+    {
+      code: "02 / ENFORCEMENT & AUCTIONS",
+      href: ROUTES.icra.en,
+      title: "Enforcement & Auction Cancellation",
+      desc: "Rent arrears enforcement, judgment recovery, and Art. 134 auction cancellation actions.",
+    },
+  ]}
+  serviceTypes={[
+    "Turkish Labor & Employment Law",
+    "Hospitality & Seasonal Worker Claims",
+    "Lease Eviction & Rent Determination",
+    "Law No. 7464 Tourism Rental Compliance",
+  ]}
+  areaServedSchema={[
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Istanbul" },
+  ]}
+/>

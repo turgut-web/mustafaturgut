@@ -1,217 +1,93 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import ContactCta from "../../components/ContactCta.astro";
-import { CONTACT, WHATSAPP_MESSAGES, getTelegramLink, getWhatsAppLink } from "../../config/contact";
-
-const pageUrl = "https://mustafaturgut.av.tr/en/";
-const pageTitle = "Law Office in Muğla & Istanbul | Av. Mustafa Turgut";
-const pageDescription =
-  "Av. Mustafa Turgut Law Office: legal counsel in Muğla (Fethiye, Bodrum, Marmaris) and Istanbul for real estate, auctions, lease, and labor disputes.";
-
-const enSchema = {
-  "@context": "https://schema.org",
-  "@type": "LegalService",
-  "@id": "https://mustafaturgut.av.tr/#legalservice",
-  name: "Av. Mustafa Turgut Law Office",
-  url: pageUrl,
-  logo: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
-  image: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
-  description: pageDescription,
-  telephone: [CONTACT.landlineSchema, CONTACT.mobileSchema],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: CONTACT.address.streetAddress,
-    addressLocality: CONTACT.address.locality,
-    addressRegion: CONTACT.address.region,
-    addressCountry: CONTACT.address.country,
-  },
-  areaServed: [
-    "Muğla",
-    "Fethiye",
-    "Göcek",
-    "Bodrum",
-    "Marmaris",
-    "Dalaman",
-    "Seydikemer",
-    "Ortaca",
-    "Milas",
-    "Datça",
-    "Istanbul",
-    "Turkey",
-  ],
-  availableLanguage: ["English", "Turkish"],
-};
+import HomePageView from "../../components/HomePageView.astro";
+import { WHATSAPP_MESSAGES } from "../../config/contact";
+import { ROUTES } from "../../config/i18n";
 ---
 
-<Layout
-  title={pageTitle}
-  description={pageDescription}
+<HomePageView
   lang="en"
-  canonical={pageUrl}
-  alternateTr="https://mustafaturgut.av.tr/"
-  alternateEn={pageUrl}
+  pageTitle="Law Office in Muğla & Istanbul | Av. Mustafa Turgut"
+  pageDescription="Av. Mustafa Turgut Law Office: legal counsel in Muğla (Fethiye, Bodrum, Marmaris) and Istanbul for real estate, auctions, lease, and labor disputes."
   whatsappMessage={WHATSAPP_MESSAGES.en}
-  jsonLd={enSchema}
->
-  <section class="en-hero">
-    <div class="container">
-      <span class="eyebrow">AV. MUSTAFA TURGUT LAW OFFICE</span>
-      <h1>Legal Representation in Muğla and Istanbul</h1>
-      <p class="lead">
-        Solution-oriented legal counsel and litigation across Istanbul and all Muğla districts
-        (Fethiye, Göcek, Bodrum, Marmaris, Dalaman, Seydikemer, Ortaca, Datça, Milas).
-      </p>
-      <div class="en-actions">
-        <a
-          href={getWhatsAppLink(WHATSAPP_MESSAGES.en)}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-primary"
-        >
-          Message on WhatsApp
-        </a>
-        <a
-          href={getTelegramLink()}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-outline"
-        >
-          Message on Telegram
-        </a>
-      </div>
-      <p class="hero-note">
-        Contacting via WhatsApp or Telegram does not establish an attorney-client relationship;
-        please do not share sensitive documents at this stage.
-      </p>
-    </div>
-  </section>
-
-  <section class="container en-section">
-    <h2>Core Focus Areas</h2>
-    <div class="grid">
-      <article class="card">
-        <h3>Real Estate &amp; Partition Lawsuits</h3>
-        <p>Shared title deeds, agricultural lands, and judicial partition (izale-i şuyu) proceedings.</p>
-      </article>
-      <article class="card">
-        <h3>Enforcement &amp; Judicial Auctions</h3>
-        <p>Debt recovery, property valuation objections, and UYAP e-Sale auction cancellation actions.</p>
-      </article>
-      <article class="card">
-        <h3>Lease, Eviction &amp; Tourism Property</h3>
-        <p>Residential and seasonal rental disputes, eviction proceedings, and foreign property owner guidance.</p>
-      </article>
-      <article class="card">
-        <h3>Labor &amp; Employment Law</h3>
-        <p>Severance, notice pay, overtime claims, and hospitality/tourism employment disputes.</p>
-      </article>
-    </div>
-  </section>
-
-  <ContactCta lang="en" whatsappMessage={WHATSAPP_MESSAGES.en} />
-</Layout>
-
-<style>
-  .container {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-  .en-hero {
-    padding: 4.25rem 0 3.5rem;
-    background: linear-gradient(180deg, #eef3fb 0%, #ffffff 100%);
-    border-bottom: 1px solid var(--line);
-  }
-  .eyebrow {
-    display: inline-block;
-    font-size: 0.76rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: var(--blue);
-    background: rgba(20, 55, 138, 0.08);
-    padding: 0.28rem 0.7rem;
-    border-radius: 4px;
-    margin-bottom: 0.9rem;
-  }
-  h1 {
-    font-family: "Georgia", serif;
-    font-size: clamp(2rem, 4vw, 3rem);
-    color: var(--blue-dark);
-    margin: 0 0 1rem;
-  }
-  .lead {
-    max-width: 64ch;
-    color: var(--muted);
-    font-size: 1.04rem;
-    margin: 0 0 1.8rem;
-  }
-  .en-actions {
-    display: flex;
-    gap: 0.85rem;
-    flex-wrap: wrap;
-  }
-  .btn-primary,
-  .btn-outline {
-    padding: 0.8rem 1.3rem;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.92rem;
-    transition: transform 0.2s ease, background 0.2s ease;
-  }
-  .btn-primary {
-    background: var(--blue);
-    color: #ffffff;
-  }
-  .btn-primary:hover {
-    background: var(--blue-dark);
-    transform: translateY(-1px);
-  }
-  .btn-outline {
-    border: 1.5px solid var(--blue);
-    color: var(--blue);
-    background: #ffffff;
-  }
-  .btn-outline:hover {
-    background: var(--blue-soft);
-    transform: translateY(-1px);
-  }
-  .hero-note {
-    margin: 1rem 0 0;
-    font-size: 0.8rem;
-    color: var(--muted);
-    max-width: 68ch;
-  }
-  .en-section {
-    padding: 3.5rem 1.5rem 0.5rem;
-  }
-  .en-section h2 {
-    font-family: "Georgia", serif;
-    color: var(--blue-dark);
-    font-size: 1.85rem;
-    margin: 0 0 1.5rem;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1.25rem;
-  }
-  .card {
-    background: #ffffff;
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--blue);
-    border-radius: 10px;
-    padding: 1.5rem;
-  }
-  .card h3 {
-    font-family: "Georgia", serif;
-    color: var(--blue-dark);
-    font-size: 1.12rem;
-    margin: 0 0 0.55rem;
-  }
-  .card p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.93rem;
-  }
-</style>
+  eyebrow="AV. MUSTAFA TURGUT LAW OFFICE"
+  h1="Effective, Solution-Oriented Legal Counsel in Muğla & Istanbul"
+  lead="From our Bakırköy/Istanbul headquarters — with our planned Fethiye physical office transition in April 2027 — we represent local and international clients across all Muğla districts and Istanbul in real estate, debt enforcement, auction cancellation, lease, and labor disputes."
+  primaryCtaLabel="Enforcement & Auction Guide"
+  primaryCtaHref={ROUTES.icra.en}
+  secondaryCtaLabel="Ask a Lawyer"
+  secondaryCtaHref={ROUTES.contact.en}
+  panelTitle="Litigation & Legal Counsel"
+  panelSubtitle="In-Person & UYAP-Based Case Management"
+  portraitAlt="Portrait of Attorney Mustafa Turgut in court robe"
+  aboutLinkLabel="About & Working Principles →"
+  panelItems={[
+    {
+      label: "Jurisdiction:",
+      text: "Istanbul courthouses and all Muğla courts (Fethiye, Bodrum, Marmaris, Milas, Ortaca, Dalaman, Menteşe, Datça).",
+    },
+    {
+      label: "Procedural Discipline:",
+      text: "Systematic review of statutory deadlines, service of process records, and UYAP filings.",
+    },
+    {
+      label: "Remote Coordination:",
+      text: "Direct communication and transparent progress updates for title deed, auction, and litigation files handled from abroad.",
+    },
+  ]}
+  areasEyebrow="PRACTICE AREAS"
+  areasHeading="Core Focus Areas & Legal Guides"
+  areasSub="Every legal matter is assessed strictly on its own documents, competent court, and statutory deadlines. Explore our informational guides below."
+  areaLinkLabel="Read Guide →"
+  areas={[
+    {
+      code: "01 / REAL ESTATE & PARTITION",
+      href: ROUTES.gayrimenkul.en,
+      title: "Real Estate, Shared Land & Partition Lawsuits",
+      desc: "Shared title deeds (tapu), agricultural land rules (Law No. 5403), title cancellation, pre-emption, and İzale-i Şuyu proceedings.",
+    },
+    {
+      code: "02 / ENFORCEMENT & AUCTIONS",
+      href: ROUTES.icra.en,
+      title: "Debt Enforcement & Auction Cancellation",
+      desc: "Debt recovery, valuation objections, UYAP e-Sale auction audits, and Art. 134 auction cancellation applications.",
+    },
+    {
+      code: "03 / LABOR, LEASE & TOURISM",
+      href: ROUTES.isKira.en,
+      title: "Labor, Lease, Eviction & Tourism Law",
+      desc: "Hospitality employee claims, tenant eviction lawsuits, rent determination, and Law No. 7464 short-term rental rules.",
+    },
+  ]}
+  regionEyebrow="REGIONAL COURTS & PRACTICE"
+  regionHeading="Legal Proceedings Across Muğla and Istanbul"
+  regionalCourts={[
+    {
+      region: "Fethiye, Göcek, Seydikemer & Dalaman",
+      detail:
+        "Before the Fethiye Enforcement Office, Civil Court of Peace, and Civil Court of First Instance, shared farmland, partition (İzale-i Şuyu) sales, lease evictions, and valuation objections are frequently litigated.",
+    },
+    {
+      region: "Bodrum, Marmaris, Milas, Datça & Menteşe",
+      detail:
+        "Across Muğla Labor Courts and coastal district courts, hospitality/hotel labor claims, seasonal rental disputes, and mortgage enforcement proceedings represent key areas of practice.",
+    },
+    {
+      region: "Bakırköy / Istanbul & UYAP Coordination",
+      detail:
+        "Commercial and individual lawsuits in Istanbul are conducted from our Bakırköy office, alongside active hearing and site-inspection follow-up throughout Muğla ahead of our April 2027 Fethiye office transition.",
+    },
+  ]}
+  areaServedSchema={[
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Göcek" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Dalaman" },
+    { "@type": "City", name: "Seydikemer" },
+    { "@type": "City", name: "Ortaca" },
+    { "@type": "City", name: "Milas" },
+    { "@type": "City", name: "Datça" },
+    { "@type": "City", name: "Istanbul" },
+  ]}
+/>

@@ -16,6 +16,20 @@ const TBB_BANNED_PHRASES = [
   "ücretsiz danışmanlık",
   "rakipsiz",
   "hemen arayın",
+  "şubemiz",
+  "fethiye şubesi",
+  "branch office",
+  "best lawyer",
+  "100% guarantee",
+  "free consultation",
+  "лучший адвокат",
+  "бесплатная консультация",
+  "100% гарантия",
+  "филиал",
+  "bester anwalt",
+  "kostenlose beratung",
+  "erfolgsgarantie",
+  "zweigstelle",
 ];
 
 function findHtmlFiles(dir) {
@@ -180,6 +194,29 @@ for (const filePath of htmlFiles) {
       fail('404 sayfasında <meta name="robots" content="noindex, follow"> eksik.');
     }
   } else {
+    const robotsMeta = html.match(/<meta\s+name="robots"\s+content="([^"]*)"/i);
+    if (robotsMeta && /max-image-preview:\s*large/i.test(robotsMeta[1])) {
+      pass("robots max-image-preview:large aktif.");
+    } else {
+      fail('İndekslenen sayfada <meta name="robots" content="... max-image-preview:large"> eksik.');
+    }
+
+    const ogImageMeta = html.match(/<meta\s+property="og:image"\s+content="([^"]*)"/i);
+    if (ogImageMeta && ogImageMeta[1].startsWith("https://mustafaturgut.av.tr/")) {
+      pass(`og:image geçerli: ${ogImageMeta[1]}`);
+    } else {
+      fail("og:image eksik veya alan adı hatalı.");
+    }
+
+    const missingHreflang = ["tr", "en", "ru", "de", "x-default"].filter(
+      (code) => !new RegExp(`<link\\s+rel="alternate"\\s+hreflang="${code}"\\s+href="https://mustafaturgut\\.av\\.tr/`, "i").test(html)
+    );
+    if (missingHreflang.length === 0) {
+      pass("hreflang (tr, en, ru, de, x-default) eksiksiz.");
+    } else {
+      fail(`Eksik hreflang etiketleri: ${missingHreflang.join(", ")}`);
+    }
+
     const canonMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
     if (!canonMatch) {
       fail('<link rel="canonical"> etiketi eksik.');

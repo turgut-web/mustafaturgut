@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import AuthorBox from "../components/AuthorBox.astro";
 import ContactCta from "../components/ContactCta.astro";
 import { CONTACT, WHATSAPP_MESSAGES, getTelegramLink, getWhatsAppLink } from "../config/contact";
 
@@ -46,7 +47,8 @@ const articleSchema = {
   author: {
     "@type": "Person",
     name: CONTACT.lawyerName,
-    url: "https://mustafaturgut.av.tr/",
+    url: "https://mustafaturgut.av.tr/hakkimda/",
+    image: CONTACT.portraitImageUrl,
   },
   publisher: {
     "@type": "LegalService",
@@ -68,7 +70,7 @@ const legalServiceSchema = {
   name: CONTACT.officeName,
   url: pageUrl,
   logo: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
-  image: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
+  image: [CONTACT.portraitImageUrl, CONTACT.officeImageUrl],
   description: pageDescription,
   telephone: [CONTACT.landlineSchema, CONTACT.mobileSchema],
   areaServed: [
@@ -89,7 +91,7 @@ const legalServiceSchema = {
     { "@type": "City", name: "Kavaklıdere" },
     { "@type": "City", name: "İstanbul" },
   ],
-  availableLanguage: ["Turkish", "English"],
+  availableLanguage: ["Turkish", "English", "Russian", "German"],
   serviceType: [
     "İcra ve İflas Hukuku",
     "Alacak Tahsilatı ve Haciz Takibi",
@@ -204,8 +206,10 @@ const relatedAreas = [
   title={pageTitle}
   description={pageDescription}
   lang="tr"
+  pageKey="icra"
   canonical={pageUrl}
   ogType="article"
+  ogImage={CONTACT.portraitImage}
   whatsappMessage={WHATSAPP_MESSAGES.icra}
   jsonLd={[articleSchema, legalServiceSchema, faqPageSchema, breadcrumbSchema]}
 >
@@ -512,6 +516,8 @@ const relatedAreas = [
           çerçevesinde değerlendirilmelidir.
         </p>
       </section>
+
+      <AuthorBox lang="tr" />
     </article>
 
     <aside class="side-col" aria-label="Sayfa özeti ve hızlı bilgi">
@@ -842,9 +848,19 @@ const relatedAreas = [
     line-height: 1.65;
   }
 
+  .prose-col,
+  .side-col {
+    min-width: 0;
+  }
+  .prose-col {
+    overflow-wrap: break-word;
+  }
   /* Summary table */
   .table-wrap {
+    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     border: 1px solid var(--line);
     border-radius: 10px;
     background: #ffffff;
@@ -1107,7 +1123,7 @@ const relatedAreas = [
   /* Responsive */
   @media (max-width: 960px) {
     .layout-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 2.2rem;
     }
     .side-sticky {
@@ -1115,13 +1131,25 @@ const relatedAreas = [
     }
   }
   @media (max-width: 680px) {
+    .container {
+      padding: 0 1rem;
+    }
     .page-hero {
-      padding: 3.1rem 0 2.5rem;
+      padding: 2.8rem 0 2.3rem;
     }
     .cards-2col,
     .grounds-grid,
     .related-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .step {
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 0.85rem;
+      padding: 1rem;
+    }
+    .step-num {
+      width: 38px;
+      height: 38px;
     }
   }
   @media (prefers-reduced-motion: reduce) {

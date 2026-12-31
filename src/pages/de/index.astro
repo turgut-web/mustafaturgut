@@ -1,0 +1,90 @@
+---
+import HomePageView from "../../components/HomePageView.astro";
+import { WHATSAPP_MESSAGES } from "../../config/contact";
+import { ROUTES } from "../../config/i18n";
+---
+
+<HomePageView
+  lang="de"
+  pageTitle="Rechtsanwalt in Muğla & Istanbul | Av. Mustafa Turgut"
+  pageDescription="Kanzlei Av. Mustafa Turgut: Immobilienrecht (Tapu), Zwangsversteigerung, Miet- und Arbeitsrecht in Istanbul sowie Muğla (Fethiye, Bodrum, Marmaris)."
+  whatsappMessage={WHATSAPP_MESSAGES.de}
+  eyebrow="RECHTSANWALTSKANZLEI AV. MUSTAFA TURGUT"
+  h1="Strukturierte und lösungsorientierte Rechtsvertretung in Muğla & Istanbul"
+  lead="Mit unserem Kanzleisitz in Bakırköy/Istanbul — und dem für April 2027 geplanten physischen Kanzleiumzug nach Fethiye — vertreten wir in- und ausländische Mandanten in der gesamten Provinz Muğla sowie in Istanbul im Immobilien-, Vollstreckungs-, Versteigerungs-, Miet- und Arbeitsrecht."
+  primaryCtaLabel="Leitfaden Vollstreckung & Auktion"
+  primaryCtaHref={ROUTES.icra.de}
+  secondaryCtaLabel="Anwalt fragen"
+  secondaryCtaHref={ROUTES.contact.de}
+  panelTitle="Prozessführung & Rechtsberatung"
+  panelSubtitle="Persönliche & UYAP-gestützte Mandatsbearbeitung"
+  portraitAlt="Porträt von Rechtsanwalt Mustafa Turgut in Robe"
+  aboutLinkLabel="Über mich & Arbeitsweise →"
+  panelItems={[
+    {
+      label: "Gerichtsbezirke:",
+      text: "Gerichte in Istanbul und alle Bezirke von Muğla (Fethiye, Bodrum, Marmaris, Milas, Ortaca, Dalaman, Menteşe, Datça).",
+    },
+    {
+      label: "Verfahrensdisziplin:",
+      text: "Systematische Prüfung von Ausschlussfristen, Zustellungsnachweisen und elektronischen UYAP-Akten.",
+    },
+    {
+      label: "Ortsunabhängige Begleitung:",
+      text: "Direkte Kommunikation und klare Statusberichte für Grundbuch-, Versteigerungs- und Prozessmandate aus dem Ausland.",
+    },
+  ]}
+  areasEyebrow="TÄTIGKEITSBEREICHE"
+  areasHeading="Schwerpunkte und rechtliche Leitfäden"
+  areasSub="Jeder Einzelfall wird streng anhand seiner Unterlagen, des zuständigen Gerichts und der gesetzlichen Fristen bewertet."
+  areaLinkLabel="Leitfaden lesen →"
+  areas={[
+    {
+      code: "01 / IMMOBILIEN & TEILUNG",
+      href: ROUTES.gayrimenkul.de,
+      title: "Immobilienrecht, Tapu & Teilungsklagen",
+      desc: "Miteigentum, Agrarland (Gesetz Nr. 5403), Grundbuchklagen, Vorkaufsrecht (Şufa) und Teilungsklagen (İzale-i Şuyu).",
+    },
+    {
+      code: "02 / VOLLSTRECKUNG & AUKTION",
+      href: ROUTES.icra.de,
+      title: "Zwangsvollstreckung & Versteigerungsanfechtung",
+      desc: "Forderungseinzug, Schätzungseinwand, Prüfung von UYAP e-Satış Auktionen und Anfechtung nach Art. 134 İİK.",
+    },
+    {
+      code: "03 / ARBEIT, MIETE & TOURISMUS",
+      href: ROUTES.isKira.de,
+      title: "Arbeits-, Miet- & Tourismusrecht",
+      desc: "Arbeitnehmeransprüche im Tourismussektor, Räumungsklagen, Mietfestsetzung und Kurzzeitvermietung (Gesetz Nr. 7464).",
+    },
+  ]}
+  regionEyebrow="REGIONALE GERICHTSPRAXIS"
+  regionHeading="Verfahren vor den Gerichten in Muğla und Istanbul"
+  regionalCourts={[
+    {
+      region: "Fethiye, Göcek, Seydikemer & Dalaman",
+      detail:
+        "Vor dem Vollstreckungsamt, dem Friedenszivilgericht und dem Zivilgericht in Fethiye stehen geteilte Agrarflächen, Teilungsklagen (İzale-i Şuyu), Räumungen und Schätzungseinwände häufig im Mittelpunkt.",
+    },
+    {
+      region: "Bodrum, Marmaris, Milas, Datça & Menteşe",
+      detail:
+        "An den Arbeitsgerichten in Muğla und den Küstengerichten prägen saisonale Hotelarbeitsverhältnisse, Ferienimmobilien-Mieten und Hypothekenvollstreckungen die Praxis.",
+    },
+    {
+      region: "Bakırköy / Istanbul & UYAP-Koordination",
+      detail:
+        "Verfahren in Istanbul werden von unserem Sitz in Bakırköy geführt — flankiert von Terminen und Ortsterminen in Muğla bis zum für April 2027 geplanten Kanzleiumzug nach Fethiye.",
+    },
+  ]}
+  areaServedSchema={[
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Göcek" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Dalaman" },
+    { "@type": "City", name: "Seydikemer" },
+    { "@type": "City", name: "Istanbul" },
+  ]}
+/>

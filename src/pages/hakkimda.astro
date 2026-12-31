@@ -1,0 +1,98 @@
+---
+import AboutPageView from "../components/AboutPageView.astro";
+import { WHATSAPP_MESSAGES } from "../config/contact";
+import { ROUTES } from "../config/i18n";
+---
+
+<AboutPageView
+  lang="tr"
+  pageTitle="Hakkımda | Muğla ve İstanbul Hukuk | Av. Mustafa Turgut"
+  pageDescription="Av. Mustafa Turgut hakkında; İstanbul ve Muğla (Fethiye, Bodrum, Marmaris) adliyelerinde taşınmaz, icra, ihalenin feshi, kira ve iş hukuku çalışmaları."
+  whatsappMessage={WHATSAPP_MESSAGES.hakkimda}
+  homeLabel="Ana Sayfa"
+  crumbLabel="Hakkımda"
+  eyebrow="MESLEKİ PROFİL VE ÇALIŞMA İLKELERİ"
+  h1="Stratejik, Sistematik ve Çözüm Odaklı Hukuki Temsil"
+  heroLead="Yılları aşkın aktif avukatlık pratiğiyle İstanbul adliyeleri ve Fethiye, Bodrum, Marmaris başta olmak üzere Muğla genelinde; mevzuat ve Yargıtay içtihatlarına dayalı titiz dava ve icra takibi."
+  portraitAlt="Av. Mustafa Turgut cübbeli portre fotoğrafı"
+  portraitCaptionName="Av. Mustafa Turgut"
+  portraitCaptionRole="Kurucu Avukat • İstanbul & Muğla Yargı Çevresi"
+  introHeading="Mesleki Yaklaşım ve Uygulama Deneyimi"
+  introParagraphs={[
+    "Av. Mustafa Turgut, yılları aşkın aktif avukatlık pratiğini taşınmaz ve gayrimenkul hukuku, icra ve ihalenin feshi, kira ve tahliye uyuşmazlıkları ile iş ve turizm hukuku alanlarında yoğunlaştırmış olup her dosyayı kendi belgeleri, kanuni süreleri ve usuli riskleriyle birlikte stratejik bir bütün olarak ele almaktadır.",
+    "Türkiye Barolar Birliği (TBB) temel arabuluculuk eğitimine sahip olan yaklaşımımız, uyuşmazlıklara yalnızca yargısal çekişme penceresinden değil; müzakere edilebilirlik, maliyet-zaman dengesi ve hukuki sürdürülebilirlik açısından da bakılmasını sağlar. Bu sayede dava şartı arabuluculuk süreçlerinden karmaşık tapu ve ihale iptali davalarına kadar tutarlı ve şeffaf bir yol haritası oluşturulur.",
+    "Hukuki süreçlerin yürütülmesinde güncel mevzuat değişiklikleri ve yerleşik Yargıtay içtihatları temel dayanak alınır. Müvekkillerimiz, şehir içinde veya yurt dışında olsun, dosya safahatını düzenli ve anlaşılır biçimde takip edebilir.",
+  ]}
+  officeAlt="Av. Mustafa Turgut Hukuk Bürosu Bakırköy İstanbul çalışma ofisi"
+  officeEyebrow="BÜRO VE YARGI ÇEVRESİ"
+  officeHeading="İstanbul Merkez ve Muğla Genelinde Etkin Dava Takibi"
+  officeParagraphs={[
+    "Bakırköy/İstanbul adresindeki merkez ofisimiz üzerinden İstanbul adliyelerindeki ticari ve bireysel dava/icra dosyaları yürütülmektedir. Eşzamanlı olarak Fethiye, Göcek, Seydikemer, Dalaman, Ortaca, Bodrum, Marmaris, Milas, Datça ve Menteşe başta olmak üzere Muğla ilinin tüm ilçelerinde UYAP eşgüdümü ve fiili duruşma/keşif katılımıyla etkin hukuki temsil sağlanmaktadır.",
+    "Nisan 2027 itibarıyla planlanan Fethiye fiziki ofis yapılanmasıyla birlikte Ege Bölgesi'ndeki taşınmaz, icra ve turizm sektörü uyuşmazlıklarında yerinde erişim kapasitesi daha da güçlendirilecektir. Ön iletişim süreçlerinde Türkçe, İngilizce, Rusça ve Almanca dillerinde doğrudan ve hızlı erişim sunulmaktadır.",
+  ]}
+  officeFacts={[
+    { label: "Merkez Ofis", value: "Bakırköy / İstanbul" },
+    { label: "Muğla Çalışma Hattı", value: "Fethiye, Bodrum, Marmaris ve tüm ilçeler" },
+    { label: "Eğitim & Bakış Açısı", value: "TBB Temel Arabuluculuk Eğitimi" },
+    { label: "Ön İletişim Dilleri", value: "Türkçe, İngilizce, Rusça, Almanca" },
+  ]}
+  principlesEyebrow="ÇALIŞMA İLKELERİMİZ"
+  principlesHeading="Her Dosyada Gözetilen Temel Standartlar"
+  principles={[
+    {
+      tag: "01 / STRATEJİ",
+      title: "Mevzuat ve İçtihat Temelli Hazırlık",
+      text: "Dava veya takip açılmadan önce tapu kayıtları, tebligat mazbataları, süreler ve yerleşik Yargıtay içtihatları titizlikle incelenerek gerçekçi bir hukuki çerçeve çizilir.",
+    },
+    {
+      tag: "02 / MÜZAKERE VE YARGI",
+      title: "Yargısal ve Müzakereci Çift Bakış",
+      text: "TBB temel arabuluculuk eğitimi doğrultusunda; uzlaşmaya elverişli uyuşmazlıklarda hak kaybını önleyen anlaşma zemini, yargısal süreçte ise kararlı usul disiplini gözetilir.",
+    },
+    {
+      tag: "03 / ŞEFFAFLIK",
+      title: "Süreç Boyunca Anlaşılır Bilgilendirme",
+      text: "UYAP safahatı, bilirkişi raporları, duruşma tutanakları ve kritik hak düşürücü süreler karmaşık terimlerden arındırılmış, net ve düzenli notlarla paylaşılır.",
+    },
+    {
+      tag: "04 / ERİŞİLEBİLİRLİK",
+      title: "Çok Dilli ve Hızlı İlk İletişim",
+      text: "Türkiye içinden veya yurt dışından başvuran kişiler; Türkçe, İngilizce, Rusça ve Almanca ön iletişim kanallarıyla (WhatsApp ve Telegram) doğrudan irtibat kurabilir.",
+    },
+  ]}
+  areasEyebrow="ODAK ALANLARI"
+  areasHeading="Öncelikli Çalışma Başlıkları"
+  areaLinkLabel="Rehberi İncele →"
+  areas={[
+    {
+      code: "01 / TAŞINMAZ VE ORTAKLIK",
+      href: ROUTES.gayrimenkul.tr,
+      title: "Gayrimenkul ve İzale-i Şuyu",
+      desc: "Hisseli tarım arazileri, ortaklığın giderilmesi, tapu iptal-tescil, önalım (şufa) ve muhdesatın aidiyeti davaları.",
+    },
+    {
+      code: "02 / İCRA VE İHALE HUKUKU",
+      href: ROUTES.icra.tr,
+      title: "İcra Takibi ve İhalenin Feshi",
+      desc: "İlamsız ve kambiyo takipleri, kıymet takdirine itiraz, UYAP e-Satış denetimi ve İİK m. 134 ihalenin feshi başvuruları.",
+    },
+    {
+      code: "03 / İŞ, KİRA VE TURİZM",
+      href: ROUTES.isKira.tr,
+      title: "İş, Kira ve Turizm Uyuşmazlıkları",
+      desc: "Mevsimlik otel/turizm işçilik alacakları, kira tespiti, tahliye davaları ve 7464 sayılı Kanun kapsamında kısa süreli kiralama.",
+    },
+  ]}
+  disclaimer="Bu içerik genel bilgilendirme amaçlıdır; her somut olay kendi belgeleri ve süreleri çerçevesinde değerlendirilmelidir."
+  jobTitleSchema="Avukat"
+  areaServedSchema={[
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Göcek" },
+    { "@type": "City", name: "Dalaman" },
+    { "@type": "City", name: "Seydikemer" },
+    { "@type": "City", name: "İstanbul" },
+  ]}
+/>

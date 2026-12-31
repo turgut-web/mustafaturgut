@@ -1,0 +1,67 @@
+---
+import ContactPageView from "../../components/ContactPageView.astro";
+import { WHATSAPP_MESSAGES } from "../../config/contact";
+import { ROUTES } from "../../config/i18n";
+---
+
+<ContactPageView
+  lang="de"
+  pageTitle="Kontakt | Muğla, Fethiye & Istanbul | Av. Mustafa Turgut"
+  pageDescription="Kontakt zur Kanzlei Av. Mustafa Turgut in Bakırköy/Istanbul und Muğla (Fethiye, Bodrum, Marmaris): Kanzleitelefon, WhatsApp und Telegram für Anfragen."
+  whatsappMessage={WHATSAPP_MESSAGES.deContact}
+  homeLabel="Startseite"
+  crumbLabel="Kontakt"
+  eyebrow="DIREKTE KONTAKTKANÄLE"
+  h1="Kontakt und Kanzleiinformationen"
+  heroLead="Erreichen Sie unsere Kanzlei direkt per Telefon, WhatsApp oder Telegram zu Verfahren vor den Gerichten in Istanbul und der Provinz Muğla (Fethiye, Bodrum, Marmaris, Göcek, Dalaman, Seydikemer) — persönlich oder ortsunabhängig."
+  waTag="WHATSAPP & MOBILFUNK"
+  waDesc="Schildern Sie Ihr Anliegen kurz in einigen Sätzen. Für Mandanten aus anderen Städten oder dem Ausland ist eine reibungslose Abstimmung aus der Ferne möglich."
+  waBtn="Nachricht per WhatsApp"
+  callBtn="Mobil anrufen"
+  tgTag="TELEGRAM KONTAKT"
+  tgHeading="Ersteinschätzung per Telegram"
+  tgDesc="Senden Sie eine direkte Nachricht über Telegram für erste Informationen zu Vollstreckung, Versteigerung, Immobilien-, Miet- oder Arbeitsrecht."
+  tgBtn="Nachricht per Telegram"
+  officeTag="KANZLEISITZ & FESTNETZ"
+  officeLabel="Kanzlei Bakırköy / Istanbul:"
+  regionLabel="Region Muğla / Fethiye:"
+  regionText="Aktive UYAP- und Terminvertretung vor den Gerichten in Fethiye, Göcek, Seydikemer, Dalaman, Ortaca, Bodrum, Marmaris, Milas, Datça und Menteşe; physischer Kanzleiumzug nach Fethiye für April 2027 geplant."
+  kvkkNote="Die Kontaktaufnahme über WhatsApp oder Telegram begründet noch kein Mandatsverhältnis; bitte senden Sie in diesem ersten Schritt keine Ausweiskopien oder sensiblen Unterlagen."
+  officePhotoAlt="Kanzleiinnenraum von Av. Mustafa Turgut in Bakırköy, Istanbul"
+  officeCardEyebrow="KANZLEI & KOORDINATION"
+  officeCardHeading="Gerichtsbezirke Istanbul & Muğla"
+  officeCardText="Persönliche Termine finden an unserem Sitz in Bakırköy/Istanbul statt, während Mandate in Fethiye, Bodrum, Marmaris und ganz Muğla über UYAP und persönliche Gerichtstermine begleitet werden."
+  portraitAlt="Porträt von Rechtsanwalt Mustafa Turgut in Robe"
+  aboutLinkLabel="Über mich & Arbeitsweise →"
+  prepHeading="Hilfreiche Angaben für Ihre erste Anfrage"
+  prepItems={[
+    {
+      title: "1. Gegenstand der Sache",
+      text: "Kurze Einordnung wie Zwangsvollstreckung, Versteigerungsanfechtung, Teilungsklage (İzale-i Şuyu), Mieträumung oder arbeitsrechtlicher Anspruch.",
+    },
+    {
+      title: "2. Zustellungs- oder Auktionstermin",
+      text: "Da im Vollstreckungs- und Auktionsrecht strenge 5- und 7-Tages-Fristen gelten, ist das Zustellungsdatum eines Schreibens entscheidend.",
+    },
+    {
+      title: "3. Zuständiges Gericht / Bezirk",
+      text: "Ort der Immobilie bzw. zuständiges Gericht (z. B. Vollstreckungsamt Fethiye, Arbeitsgericht Muğla, Gericht Bakırköy).",
+    },
+  ]}
+  guidesLabel="Weiterführende Leitfäden:"
+  guides={[
+    { href: ROUTES.icra.de, label: "Vollstreckung & Versteigerung" },
+    { href: ROUTES.gayrimenkul.de, label: "Immobilien & Teilungsklagen" },
+    { href: ROUTES.isKira.de, label: "Arbeits-, Miet- & Tourismusrecht" },
+  ]}
+  areaServedSchema={[
+    "Muğla",
+    "Fethiye",
+    "Göcek",
+    "Bodrum",
+    "Marmaris",
+    "Dalaman",
+    "Seydikemer",
+    "Istanbul",
+  ]}
+/>

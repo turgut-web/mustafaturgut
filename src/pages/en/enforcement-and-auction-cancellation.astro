@@ -1,0 +1,227 @@
+---
+import GuidePageView from "../../components/GuidePageView.astro";
+import { WHATSAPP_MESSAGES } from "../../config/contact";
+import { ROUTES } from "../../config/i18n";
+---
+
+<GuidePageView
+  lang="en"
+  pageKey="icra"
+  pageTitle="Enforcement & Auction Cancellation | Av. Mustafa Turgut"
+  pageDescription="Legal guide to Turkish debt enforcement, valuation objections, UYAP e-Sale auctions, and Art. 134 auction cancellation in Muğla, Fethiye, and Istanbul."
+  headline="Debt Enforcement, Recovery Proceedings & Auction Cancellation in Turkey"
+  whatsappMessage={WHATSAPP_MESSAGES.enIcra}
+  homeLabel="Home"
+  crumbLabel="Enforcement & Auction Cancellation"
+  metaStrip={[
+    "EXECUTION & BANKRUPTCY CODE (İİK)",
+    "MUĞLA COURTS • ISTANBUL",
+    "UYAP e-SALE & AUCTION LAW",
+  ]}
+  heroLead="An objective legal guide to initiating debt enforcement proceedings, auditing attachment and property valuation stages, and challenging procedural irregularities in UYAP e-Sale judicial auctions under Article 134 of Law No. 2004."
+  directEyebrow="DIRECT ANSWER / CORE FRAMEWORK"
+  directAnswer={`<strong>Auction cancellation (<em>ihalenin feshi</em>)</strong> is a statutory complaint remedy used to annul an electronic judicial auction held by an enforcement office or partition sales officer when service of process, valuation, auction conditions, or bidding rules were violated. As a rule, the filing must be made within <strong>7 days from the auction date</strong> (or 7 days from learning where notice was never served, capped at 1 year) before the <strong>Enforcement Law Court (<em>İcra Hukuk Mahkemesi</em>)</strong> for enforcement sales or the <strong>Civil Court of Peace (<em>Sulh Hukuk Mahkemesi</em>)</strong> for partition sales; dismissal on the merits may trigger a fine of up to <strong>10% of the auction price</strong>.`}
+  tocHeading="ON THIS PAGE"
+  jumpPills={[
+    { id: "direct-summary", label: "Summary" },
+    { id: "proceedings", label: "Enforcement Paths" },
+    { id: "valuation", label: "Valuation & e-Sale" },
+    { id: "cancellation", label: "Auction Cancellation (Art. 134)" },
+    { id: "deadlines", label: "Deadlines & Documents" },
+    { id: "regional", label: "Regional Practice" },
+    { id: "faq", label: "FAQ" },
+    { id: "iletisim-kutusu", label: "Direct Contact" },
+  ]}
+  sections={[
+    {
+      id: "proceedings",
+      eyebrow: "01 / DEBT RECOVERY PROCEDURES",
+      heading: "Types of Enforcement Proceedings & Systematic Collection",
+      paragraphs: [
+        "Under the Turkish <strong>Execution and Bankruptcy Code (Law No. 2004 — İİK)</strong>, selecting the proper enforcement track based on the underlying document prevents unnecessary procedural delays and protects cost efficiency.",
+      ],
+      cards: [
+        {
+          title: "Non-Judgment & Negotiable Instrument Tracks",
+          text: "Claims based on invoices, contracts, or open accounts follow <strong>general non-judgment attachment proceedings</strong>. Checks, promissory notes, and bills of exchange follow the stricter <strong>negotiable instrument track</strong> with shortened objection periods.",
+        },
+        {
+          title: "Judgment Enforcement & Foreclosure",
+          text: "Court judgments and enforceable mediation settlement minutes proceed via <strong>judgment enforcement</strong>. Claims secured by mortgages or pledges must first follow the <strong>foreclosure of security</strong> track.",
+        },
+      ],
+    },
+    {
+      id: "valuation",
+      eyebrow: "02 / APPRAISAL & ELECTRONIC AUCTION",
+      heading: "Property Valuation Objections & UYAP e-Sale Stage",
+      paragraphs: [
+        "Before seized movable or immovable assets are listed for sale, an official <strong>valuation report (<em>kıymet takdiri</em>)</strong> must be prepared. An appraisal that departs substantially from real market conditions creates serious financial risks for both debtors and creditors.",
+      ],
+      steps: [
+        {
+          num: "01",
+          title: "Service of Valuation & 7-Day Objection Window",
+          text: "The valuation report is served on the parties. Within <strong>7 days of service</strong>, an objection seeking a new site inspection and expert report may be filed before the Enforcement Law Court (İİK Art. 128/a).",
+        },
+        {
+          num: "02",
+          title: "Sale Notice & Service Verification",
+          text: "The auction specification and notice must be validly served under Law No. 7201 on the debtor, creditor, and registered interested parties. Defective service remains one of the most frequent grounds for auction annulment.",
+        },
+        {
+          num: "03",
+          title: "Electronic Bidding via UYAP e-Sale",
+          text: "Following Law No. 7343 amendments, judicial sales run exclusively on the <strong>UYAP e-Sale Portal</strong>. To conclude a sale, the highest bid must cover at least <strong>50% of the appraised value</strong> plus senior liens and sale expenses (İİK Art. 129).",
+        },
+      ],
+    },
+    {
+      id: "cancellation",
+      eyebrow: "03 / ARTICLE 134 REVIEW",
+      heading: "Auction Cancellation: Grounds, Standing & Procedural Risks",
+      paragraphs: [
+        `An auction may be challenged for unlawfulness or procedural irregularity. In debt enforcement sales the competent forum is the <strong>Enforcement Law Court</strong>; in partition (<a href="${ROUTES.gayrimenkul.en}" class="inline-link">İzale-i Şuyu</a>) sales it is the <strong>Civil Court of Peace</strong> overseeing the sales officer.`,
+        "Under İİK Art. 134/2, standing belongs strictly to the creditor requesting the sale, the debtor, parties registered on the official deed/registry, limited real-right holders, and bidders participating in the auction, provided they demonstrate legal interest (detriment).",
+      ],
+      grounds: [
+        {
+          tag: "NOTICE / SERVICE",
+          text: "Failure to validly serve the sale notice on the debtor or registered stakeholders, or proceeding to sale before valuation becomes final or after its 2-year validity expires.",
+        },
+        {
+          tag: "BIDDING / e-SALE",
+          text: "Technical failures preventing bidding on the electronic portal, awarding a bid below the Art. 129 minimum threshold, or breaching the published auction specifications.",
+        },
+        {
+          tag: "COLLUSION / COMPETITION",
+          text: "Restricting participation, collusive bidding agreements, or any act undermining free competition during the auction.",
+        },
+        {
+          tag: "MATERIAL ERROR",
+          text: "Substantial discrepancies between the zoning status, surface area, title description, or physical attributes advertised and the property's actual condition.",
+        },
+      ],
+      callout: {
+        title: "Fine, Proportional Fee & Security Deposit:",
+        text: "Under current İİK Art. 134 rules, if an auction cancellation complaint is rejected on the merits, a fine of up to <strong>10% of the auction price</strong> may be imposed, and depending on the applicant's capacity, proportional court fees and a security deposit may apply. Reviewing all UYAP records, service receipts, and e-Sale logs prior to filing is vital.",
+      },
+    },
+  ]}
+  tableSection={{
+    id: "deadlines",
+    eyebrow: "04 / DEADLINES, COURTS & DOCUMENTS",
+    heading: "Summary Table: Statutory Periods, Competent Courts & Documents",
+    intro:
+      "Deadlines in Turkish enforcement law are matters of public order examined ex officio by the court.",
+    regionLabel: "Enforcement deadlines and competent courts table",
+    headers: ["Action / Legal Basis", "Deadline", "Competent Authority", "Key Documents"],
+    rows: [
+      {
+        code: "İİK Art. 62",
+        action: "Objection to Payment Order (Non-Judgment)",
+        period: "7 Days",
+        court: "Enforcement Office handling the file (e.g., Fethiye Enforcement Office)",
+        docs: "Payment order, service receipt, objection petition, payment/release proofs",
+      },
+      {
+        code: "İİK Art. 168",
+        action: "Negotiable Instrument Objection / Complaint",
+        period: "5 Days",
+        court: "Enforcement Law Court (İcra Hukuk Mahkemesi)",
+        docs: "Enforcement request, copy of check/note, signature or debt objection grounds",
+      },
+      {
+        code: "İİK Art. 128/a",
+        action: "Objection to Property Valuation",
+        period: "7 Days",
+        court: "Enforcement Law Court (Civil Court of Peace for partition)",
+        docs: "Valuation report, service record, comparable market/title data",
+      },
+      {
+        code: "İİK Art. 134",
+        action: "Auction Cancellation Complaint (Rule / Cap)",
+        period: "7 Days / 1 Year",
+        court: "Enforcement Law Court / Civil Court of Peace",
+        docs: "Sale notice, service receipts, UYAP e-Sale log, title deed record",
+      },
+    ],
+  }}
+  regionalSection={{
+    id: "regional",
+    eyebrow: "05 / REGIONAL COURT PRACTICE",
+    heading: "Enforcement & Auction Dynamics Across Muğla and Istanbul",
+    paragraphs: [
+      "Before the <strong>Fethiye Enforcement Office</strong>, <strong>Fethiye Enforcement Law Court</strong>, and <strong>Fethiye Civil Court of Peace</strong>, disputes frequently involve shared farmland appraisals and auction notices around Göcek, Seydikemer, and Dalaman. In <strong>Bodrum, Marmaris, Milas, Ortaca, Datça, and Menteşe</strong>, hospitality assets, holiday residences, and mortgage foreclosures are common.",
+      `<a href="${ROUTES.home.en}" class="inline-link">Av. Mustafa Turgut Law Office</a> coordinates Istanbul and Muğla enforcement files through UYAP and on-site hearings. For related guidance, see our <a href="${ROUTES.gayrimenkul.en}" class="inline-link">Real Estate &amp; Partition Lawsuits</a> and <a href="${ROUTES.isKira.en}" class="inline-link">Labor, Lease &amp; Tourism Disputes</a> pages.`,
+    ],
+  }}
+  faqSection={{
+    id: "faq",
+    eyebrow: "06 / FREQUENTLY ASKED QUESTIONS",
+    heading: "Frequently Asked Questions",
+    items: [
+      {
+        q: "What is the deadline and competent court for auction cancellation in Turkey?",
+        a: "Under İİK Art. 134, the complaint must generally be filed within 7 days of the auction before the Enforcement Law Court. Where the sale notice was not served or the defect was learned later, the 7-day period runs from knowledge, up to an absolute cap of 1 year from the auction date.",
+      },
+      {
+        q: "Can a rejected auction cancellation trigger a fine or deposit requirement?",
+        a: "Yes. Dismissal on the merits may result in a fine up to 10% of the auction price. Depending on the applicant's standing, proportional fees and a security deposit may also apply.",
+      },
+      {
+        q: "Which court handles cancellation of a partition (İzale-i Şuyu) sale?",
+        a: "Challenges to sales conducted by a partition sales officer are heard by the Civil Court of Peace overseeing that officer (e.g., Fethiye or Bodrum Civil Court of Peace), not the Enforcement Law Court.",
+      },
+      {
+        q: "Can an auction be annulled solely for low price without objecting to valuation first?",
+        a: "If a valid valuation report was properly served and no objection was filed within 7 days, low appraisal alone does not annul the auction. However, lack of service or an expired 2-year valuation report can constitute procedural defects.",
+      },
+      {
+        q: "How can foreign owners monitor Turkish enforcement files from abroad?",
+        a: "Through a notarized or consular power of attorney (with apostille), an attorney in Turkey can review UYAP records, verify service receipts, and file time-sensitive objections remotely.",
+      },
+    ],
+  }}
+  disclaimer="This content is for general informational purposes only; each concrete matter must be assessed based on its own documents and statutory deadlines."
+  sidebarMetricsHeading="CRITICAL DEADLINES"
+  sidebarMetrics={[
+    { value: "7 Days", label: "Auction cancellation & valuation objection" },
+    { value: "5 Days", label: "Check / promissory note objections" },
+    { value: "1 Year", label: "Absolute cap where notice was defective" },
+  ]}
+  sidebarMetricsNote="Each file must be assessed individually from service dates and UYAP records."
+  sidebarContactHeading="DIRECT CONTACT"
+  sidebarContactText="Reach our office directly for questions involving enforcement offices or judicial auctions in Muğla and Istanbul."
+  sidebarContactLinkLabel="Contact & Ask a Lawyer →"
+  relatedEyebrow="INTERNAL LINKS"
+  relatedHeading="Other Focus Practice Areas"
+  relatedLinkLabel="Read Guide →"
+  relatedAreas={[
+    {
+      code: "01 / REAL ESTATE & PARTITION",
+      href: ROUTES.gayrimenkul.en,
+      title: "Real Estate & Partition Lawsuits",
+      desc: "Shared title deeds, farmland restrictions (Law No. 5403), pre-emption, and İzale-i Şuyu procedures.",
+    },
+    {
+      code: "03 / LABOR, LEASE & TOURISM",
+      href: ROUTES.isKira.en,
+      title: "Labor, Lease & Tourism Disputes",
+      desc: "Enforcing labor judgments, rent arrears eviction tracks, and Law No. 7464 seasonal rental rules.",
+    },
+  ]}
+  serviceTypes={[
+    "Debt Enforcement Law",
+    "Property Valuation Objections",
+    "Judicial Auction Cancellation (İİK Art. 134)",
+    "UYAP e-Sale Legal Audits",
+  ]}
+  areaServedSchema={[
+    { "@type": "AdministrativeArea", name: "Muğla" },
+    { "@type": "City", name: "Fethiye" },
+    { "@type": "City", name: "Bodrum" },
+    { "@type": "City", name: "Marmaris" },
+    { "@type": "City", name: "Istanbul" },
+  ]}
+/>

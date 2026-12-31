@@ -15,13 +15,15 @@ export default defineConfig({
         locales: {
           tr: 'tr-TR',
           en: 'en-US',
+          ru: 'ru-RU',
+          de: 'de-DE',
         },
       },
     }),
   ],
   i18n: {
     defaultLocale: 'tr',
-    locales: ['tr', 'en'],
+    locales: ['tr', 'en', 'ru', 'de'],
     routing: {
       prefixDefaultLocale: false,
     },

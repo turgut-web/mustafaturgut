@@ -54,9 +54,16 @@ const legalServiceSchema = {
   name: CONTACT.officeName,
   url: siteUrl,
   logo: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
-  image: "https://mustafaturgut.av.tr/images/logo-mustafa-turgut.png",
+  image: [CONTACT.portraitImageUrl, CONTACT.officeImageUrl],
   description: pageDescription,
   telephone: [CONTACT.landlineSchema, CONTACT.mobileSchema],
+  founder: {
+    "@type": "Person",
+    "@id": "https://mustafaturgut.av.tr/#attorney",
+    name: CONTACT.lawyerName,
+    url: "https://mustafaturgut.av.tr/hakkimda/",
+    image: CONTACT.portraitImageUrl,
+  },
   address: {
     "@type": "PostalAddress",
     streetAddress: CONTACT.address.streetAddress,
@@ -82,13 +89,13 @@ const legalServiceSchema = {
     { "@type": "City", name: "Kavaklıdere" },
     { "@type": "City", name: "İstanbul" },
   ],
-  availableLanguage: ["Turkish", "English"],
+  availableLanguage: ["Turkish", "English", "Russian", "German"],
   contactPoint: [
     {
       "@type": "ContactPoint",
       telephone: CONTACT.mobileSchema,
       contactType: "office",
-      availableLanguage: ["Turkish", "English"],
+      availableLanguage: ["Turkish", "English", "Russian", "German"],
     },
     {
       "@type": "ContactPoint",
@@ -104,9 +111,9 @@ const legalServiceSchema = {
   title={pageTitle}
   description={pageDescription}
   lang="tr"
+  pageKey="home"
   canonical={siteUrl}
-  alternateTr="https://mustafaturgut.av.tr/"
-  alternateEn="https://mustafaturgut.av.tr/en/"
+  ogImage={CONTACT.portraitImage}
   whatsappMessage={WHATSAPP_MESSAGES.home}
   jsonLd={legalServiceSchema}
 >
@@ -130,15 +137,19 @@ const legalServiceSchema = {
       <aside class="hero-panel" aria-label="Büro genel çerçevesi">
         <div class="panel-head">
           <img
-            src="/images/logo-amblem.png"
-            alt="Av. Mustafa Turgut Hukuk Bürosu Amblemi"
-            width="44"
-            height="44"
+            src={CONTACT.portraitImage}
+            srcset={`${CONTACT.portraitImageSmall} 320w, ${CONTACT.portraitImage} 640w`}
+            sizes="(max-width: 680px) 88px, 96px"
+            alt="Av. Mustafa Turgut cübbeli portre fotoğrafı"
+            width="96"
+            height="96"
             decoding="async"
+            class="hero-portrait"
           />
           <div>
             <strong>Hukuki Danışmanlık ve Dava Takibi</strong>
             <span>Yüz Yüze ve UYAP Tabanlı Süreç Yönetimi</span>
+            <a href="/hakkimda/" class="panel-about-link">Hakkımda ve Çalışma İlkeleri →</a>
           </div>
         </div>
         <ul class="panel-list">
@@ -294,10 +305,20 @@ const legalServiceSchema = {
   .panel-head {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
+    gap: 1rem;
     padding-bottom: 1rem;
     margin-bottom: 1rem;
     border-bottom: 1px solid var(--line);
+  }
+  .hero-portrait {
+    width: 96px;
+    height: 96px;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center 14%;
+    flex-shrink: 0;
+    border: 2px solid var(--blue-soft);
+    background: var(--blue-soft);
   }
   .panel-head strong {
     display: block;
@@ -305,8 +326,20 @@ const legalServiceSchema = {
     color: var(--blue-dark);
   }
   .panel-head span {
+    display: block;
     font-size: 0.82rem;
     color: var(--muted);
+  }
+  .panel-about-link {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--blue);
+    text-decoration: none;
+  }
+  .panel-about-link:hover {
+    text-decoration: underline;
   }
   .panel-list {
     list-style: none;
@@ -434,11 +467,28 @@ const legalServiceSchema = {
     line-height: 1.65;
   }
 
+  .hero-copy,
+  .hero-panel {
+    min-width: 0;
+  }
   @media (max-width: 960px) {
     .hero-grid,
     .areas-grid,
     .region-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 680px) {
+    .container {
+      padding: 0 1rem;
+    }
+    .hero {
+      padding: 2.8rem 0 2.4rem;
+    }
+    .hero-portrait {
+      width: 88px;
+      height: 88px;
+      border-radius: 12px;
     }
   }
 </style>
