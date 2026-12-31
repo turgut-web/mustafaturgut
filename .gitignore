@@ -26,3 +26,6 @@ pnpm-debug.log*
 
 .wrangler/
 worker-configuration.d.ts
+
+# internal operations notebook (never commit to public repo)
+docs/ISLETME-NOT-DEFTERI.md
