@@ -15,11 +15,12 @@ export const CONTACT = {
   landlineTelHref: "tel:+902125432603",
   landlineSchema: "+90-212-543-26-03",
 
-  // Telegram (ileride BotFather bot bağlantısına tek satırdan geçiş için hazır)
-  telegramUsername: "turgut342",
+  // Telegram (BotFather bot bağlantısı aktif — şahsi hesap @turgut342 bildirim alıcısı olarak Worker'da tanımlı)
+  telegramUsername: "turguthukuk_bot",
   telegramUrl: "https://t.me/turgut342",
-  // İleride Telegram bot aktif edildiğinde aşağıdaki satırı doldurup getTelegramLink() içinden döndürmeniz yeterlidir:
-  telegramBotUrl: "" as string,
+  telegramBotUrl: "https://t.me/turguthukuk_bot" as string,
+  telegramSubTr: "TR / EN / RU / DE • Ön Bilgilendirme",
+  telegramSubEn: "TR / EN / RU / DE • Initial Inquiry",
 
   // Merkez Adres
   address: {

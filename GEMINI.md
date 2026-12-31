@@ -56,7 +56,7 @@
 - **Resmi İletişim Kanalları:**
   - **WhatsApp & Mobil:** `905324776634` (`0532 477 66 34` / `+90 532 477 66 34`)
   - **Sabit Ofis Hattı:** `(0212) 543 26 03`
-  - **Telegram:** `https://t.me/turgut342` (`@turgut342` — ileride BotFather bot bağlantısına `src/config/contact.ts` üzerinden tek satırdan geçilebilir)
+  - **Telegram:** `https://t.me/turguthukuk_bot` (`@turguthukuk_bot` — 4 dilli Cloudflare Worker ön-karşılama botu, şahsi bildirim alıcısı `@turgut342`; yönetim dosyası `src/config/contact.ts`)
 - **Tek Dilli İletişim Kutusu (`src/components/ContactCta.astro`):** Her dil sayfasında iletişim kutusu yalnızca o sayfanın dilinde olur; karışık dil (ör. Türkçe sayfada İngilizce paragraf) veya "planlanan diller" notu yazılmaz.
 - **İnsani ve TBB Uyumlu CTA Dili:** Soğuk/bürokratik ifadeler ("Yazılı Başvuru" vb.) yerine insani, anlaşılır ve TBB reklam yasağı sınırına uygun çağrılar ("Avukata Sor", "Ask a Lawyer", "WhatsApp'tan Yazın", "Telegram'dan Ulaşın") kullanılır.
 - **Zorunlu KVKK / Vekalet Notu:** İletişim bloklarının hemen altında iletişim kurmanın vekalet ilişkisi doğurmadığına ve ilk aşamada kimlik/hassas belge paylaşılmaması gerektiğine dair tek cümlelik sade not yer alır.

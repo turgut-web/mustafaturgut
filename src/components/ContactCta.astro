@@ -23,7 +23,7 @@ const copy = isEn
       waLabel: "Message on WhatsApp",
       waSub: CONTACT.mobileInternationalDisplay,
       tgLabel: "Message on Telegram",
-      tgSub: `@${CONTACT.telegramUsername}`,
+      tgSub: CONTACT.telegramSubEn,
       note: "Messages sent through these channels are for initial communication only and do not establish an attorney-client relationship. Please avoid sharing sensitive documents at this stage.",
     }
   : {
@@ -33,7 +33,7 @@ const copy = isEn
       waLabel: "WhatsApp'tan Yazın",
       waSub: CONTACT.mobileDisplay,
       tgLabel: "Telegram'dan Ulaşın",
-      tgSub: `@${CONTACT.telegramUsername}`,
+      tgSub: CONTACT.telegramSubTr,
       note: "Bu kanallardan gönderilen mesajlar ön bilgilendirme ve iletişim amaçlıdır; vekalet ilişkisi kurmaz. İlk aşamada kimlik veya hassas belge paylaşmayınız.",
     };
 ---
