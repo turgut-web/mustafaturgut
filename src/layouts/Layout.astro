@@ -11,6 +11,8 @@ interface Props {
   alternateTr?: string;
   alternateEn?: string;
   whatsappMessage?: string;
+  robots?: string;
+  omitCanonical?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -24,6 +26,8 @@ const {
   alternateTr,
   alternateEn,
   whatsappMessage,
+  robots = "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+  omitCanonical = false,
   jsonLd,
 } = Astro.props;
 
@@ -86,10 +90,10 @@ const nav = isEn
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#14378a" />
     <meta name="description" content={metaDescription} />
-    <link rel="canonical" href={canonicalUrl} />
+    {!omitCanonical && <link rel="canonical" href={canonicalUrl} />}
 
     {alternateTr && <link rel="alternate" hreflang="tr" href={alternateTr} />}
     {alternateEn && <link rel="alternate" hreflang="en" href={alternateEn} />}

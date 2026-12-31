@@ -1,0 +1,194 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { CONTACT, WHATSAPP_MESSAGES, getTelegramLink, getWhatsAppLink } from "../config/contact";
+
+const pageTitle = "Sayfa Bulunamadı (404) | Av. Mustafa Turgut";
+const pageDescription =
+  "Aradığınız sayfa kaldırılmış veya taşınmış olabilir. Av. Mustafa Turgut Hukuk Bürosu ana sayfasına ve güncel çalışma alanlarına buradan ulaşabilirsiniz.";
+
+const waHref = getWhatsAppLink(WHATSAPP_MESSAGES.home);
+const tgHref = getTelegramLink();
+
+const quickLinks = [
+  { href: "/", label: "Ana Sayfa", desc: "Büro genel bilgileri ve bölgesel yargı çevresi" },
+  {
+    href: "/icra-ve-ihalenin-feshi/",
+    label: "İcra Hukuku ve İhalenin Feshi",
+    desc: "Alacak tahsilatı, kıymet takdiri itirazı ve İİK m. 134 rehberi",
+  },
+  {
+    href: "/gayrimenkul-ve-izale-i-suyu/",
+    label: "Gayrimenkul ve İzale-i Şuyu",
+    desc: "Hisseli tarla, taşınmaz paylaşımı ve tapu davaları",
+  },
+  {
+    href: "/is-kira-ve-turizm-uyusmazliklari/",
+    label: "İş, Kira ve Turizm Uyuşmazlıkları",
+    desc: "İşçilik alacakları, tahliye davası ve 7464 sayılı Kanun",
+  },
+  { href: "/iletisim/", label: "İletişim", desc: "Bakırköy/İstanbul adresi, telefon ve ulaşım kanalları" },
+  { href: "/en/", label: "English Overview", desc: "Legal information for international clients in Turkey" },
+];
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  lang="tr"
+  robots="noindex, follow"
+  omitCanonical={true}
+  whatsappMessage={WHATSAPP_MESSAGES.home}
+>
+  <section class="nf-hero">
+    <div class="container">
+      <span class="nf-code">404 • SAYFA BULUNAMADI</span>
+      <h1>Aradığınız Sayfa Bulunamadı</h1>
+      <p class="nf-lead">
+        Ulaşmaya çalıştığınız bağlantı eski site yapısından kalmış, kaldırılmış veya adresi
+        değişmiş olabilir. Güncel hukuki bilgilendirme sayfalarına aşağıdan doğrudan geçebilirsiniz.
+      </p>
+      <div class="nf-actions">
+        <a href="/" class="btn-primary">Ana Sayfaya Dön</a>
+        <a href={waHref} target="_blank" rel="noopener noreferrer" class="btn-wa">
+          WhatsApp'tan Yazın ({CONTACT.mobileDisplay})
+        </a>
+        <a href={tgHref} target="_blank" rel="noopener noreferrer" class="btn-outline">
+          Telegram'dan Ulaşın (@{CONTACT.telegramUsername})
+        </a>
+      </div>
+      <p class="nf-note">
+        WhatsApp veya Telegram üzerinden iletişime geçilmesi vekalet ilişkisi doğurmaz; bu aşamada
+        kimlik veya hassas belge paylaşmayınız.
+      </p>
+    </div>
+  </section>
+
+  <section class="container nf-links-section">
+    <h2>Güncel Sayfalarımız</h2>
+    <div class="nf-grid">
+      {quickLinks.map((item) => (
+        <a href={item.href} class="nf-card">
+          <strong>{item.label}</strong>
+          <span>{item.desc}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .nf-hero {
+    padding: 4.25rem 0 3.5rem;
+    background: linear-gradient(180deg, #eef3fb 0%, #ffffff 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .nf-code {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--blue);
+    background: rgba(20, 55, 138, 0.09);
+    padding: 0.3rem 0.75rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: clamp(1.9rem, 4vw, 2.85rem);
+    color: var(--blue-dark);
+    margin: 0 0 1rem;
+  }
+  .nf-lead {
+    max-width: 64ch;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.7;
+    margin: 0 0 1.85rem;
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .btn-primary,
+  .btn-wa,
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.78rem 1.25rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: #ffffff;
+  }
+  .btn-wa {
+    background: #166534;
+    color: #ffffff;
+  }
+  .btn-outline {
+    background: #ffffff;
+    border: 1.5px solid var(--blue);
+    color: var(--blue);
+  }
+  .btn-primary:hover,
+  .btn-wa:hover,
+  .btn-outline:hover {
+    transform: translateY(-1px);
+  }
+  .nf-note {
+    margin: 1.1rem 0 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+    max-width: 70ch;
+  }
+  .nf-links-section {
+    padding: 3.2rem 1.5rem 1rem;
+  }
+  .nf-links-section h2 {
+    font-family: "Georgia", serif;
+    color: var(--blue-dark);
+    font-size: 1.55rem;
+    margin: 0 0 1.35rem;
+  }
+  .nf-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.1rem;
+  }
+  .nf-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.3rem 1.4rem;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--blue);
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .nf-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--blue);
+    box-shadow: 0 10px 24px rgba(20, 55, 138, 0.08);
+  }
+  .nf-card strong {
+    color: var(--blue-dark);
+    font-size: 1rem;
+  }
+  .nf-card span {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+</style>

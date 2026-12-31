@@ -65,6 +65,6 @@
 Bir yeni içerik veya SEO güncellemesi istendiğinde şu sırayı izle:
 1. Mevcut sayfa şablonunu, `src/content/` (veya `src/pages/`) yapısını ve mevcut iç link verilebilecek URL listesini oku.
 2. Yukarıdaki TBB, yerel SEO ve Astro kurallarına uygun taslak sayfayı oluştur.
-3. `npm run build` komutunu çalıştırarak sıfır derleme hatası, sıfır kırık iç link ve geçerli JSON-LD çıktısı olduğunu doğrula.
+3. Her içerik veya sayfa güncellemesinden sonra `npm run build` ve ardından `npm run seo:check` komutlarını çalıştırarak sıfır derleme hatası, sıfır kırık iç link, geçerli JSON-LD çıktısı, `sitemap-index.xml`/`robots.txt` varlığı ve TBB uyumluluğunu doğrula.
 4. Özet raporda eklenen dosyayı, iç linkleri ve `[AVUKAT NOTU]` ile `[DOĞRULANACAK]` alanlarını listele.
 5. **Kullanıcı açıkça onay vermeden `git push` veya canlı deploy komutu çalıştırma.**
